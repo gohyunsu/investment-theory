@@ -222,8 +222,41 @@ $D=\sigma_1^2\sigma_2^2-\sigma_{12}^2$라 두면 $\Omega^{-1}\mathbf e=D^{-1}(\s
 
 숫자 예시의 첫 비중은 $.00146/.003185\simeq.4584$다. 이 값이 앞 장의 직접 미분 해와 같아야 일반화한 행렬 공식이 일관적이다.
 
-## 04-mean-variance/17 | 시장청산에서 베타 관계까지
+## 05-capm/15 | 투자자별 수요가 시장 비중으로 합쳐지는 식
 
-공통 기대와 무위험 차입·대출을 가정하고 시장청산으로 접점 비중이 시장포트폴리오 $\mathbf w_M$와 같아졌다고 하자. 접점의 방향 조건 $\Omega\mathbf w_M=k(\boldsymbol\mu-r_f\mathbf1)$을 바꾸어 쓰면 $\boldsymbol\mu-r_f\mathbf1=\lambda\Omega\mathbf w_M$다. 양변에 $\mathbf w_M^\top$를 곱하면 $\mu_M-r_f=\lambda\sigma_M^2$이므로 $\lambda=(\mu_M-r_f)/\sigma_M^2$다.
+투자자 $h$의 재산을 $W_h$, 위험자산에 투입하는 비율을 $y_h$, 공통 내부 비중을 $w_{P,i}$라 하자. 자산 $i$의 전체 수요액은 $\sum_h W_hy_hw_{P,i}=w_{P,i}\sum_hW_hy_h$다. 시장청산으로 이 금액이 자산 $i$의 시가총액 $P_iQ_i$와 같고, 위험자산의 전체 시가총액이 $\sum_hW_hy_h$라면
 
-$i$번째 성분 $[\Omega\mathbf w_M]_i=\operatorname{Cov}(R_i,R_M)$을 쓰면 $\mu_i-r_f=\beta_i(\mu_M-r_f)$, $\beta_i=\operatorname{Cov}(R_i,R_M)/\sigma_M^2$가 나온다. 개별 자산의 총표준편차 대신 **시장과 함께 움직이는 위험**이 기대수익에 들어가는 이유가 이 최적화·시장청산 연결에 있다.
+$$
+w_{M,i}=\frac{P_iQ_i}{\sum_jP_jQ_j}=w_{P,i}.
+$$
+
+이 등식은 투자자들이 같은 내부 위험자산 비중을 택한다는 가정과 모든 위험자산의 시장청산을 사용한다. 투자자별 위험회피 정도가 달라 $y_h$가 달라도 공통 비중 $w_{P,i}$는 합산 과정에서 그대로 남는다.
+
+## 05-capm/16 | 한계 위험비용으로 CAPM 다시 유도하기
+
+투자자 $h$가 전체 재산 중 위험자산 비중 벡터 $\mathbf z_h$를 선택하고 평균·분산 목적함수 $r_f+\mathbf e^\top\mathbf z_h-\tfrac{a_h}{2}\mathbf z_h^\top\Omega\mathbf z_h$를 극대화한다고 하자. $a_h>0$는 위험회피 계수이고 $\mathbf e=\boldsymbol\mu-r_f\mathbf1$이다. 자산 $i$의 비중을 조금 늘릴 때 기대 초과수익의 한계 증가는 $e_i$, 분산 비용의 한계 증가는 $a_h[\Omega\mathbf z_h]_i$다. 내부 최적해의 일계조건은
+
+$$
+\mathbf e=a_h\Omega\mathbf z_h.
+$$
+
+모두 같은 접점 조합을 위험자산 내부에 보유하므로 $\mathbf z_h=y_h\mathbf w_P$다. 시장청산에서 $\mathbf w_P=\mathbf w_M$이고, $k=a_hy_h$라 쓰면 $\mathbf e=k\Omega\mathbf w_M$가 된다. 이 식은 어느 투자자의 일계조건을 사용해도 같은 $\mathbf e$를 주므로 $k$도 같다. 양변에 $\mathbf w_M^\top$를 곱하면 $\mu_M-r_f=k\sigma_M^2$, 따라서 $k=(\mu_M-r_f)/\sigma_M^2$다.
+
+이제 $i$번째 성분을 읽으면 $\mu_i-r_f=k\operatorname{Cov}(R_i,R_M)=\beta_i(\mu_M-r_f)$다. **개별 자산을 조금 더 보유할 때 시장 전체의 분산을 얼마나 늘리는지**가 위험 보상의 기준이라는 뜻이다. 고유 변동성은 시장포트폴리오와의 공분산에 들어가지 않으면 이 한계조건의 가격 항에 남지 않는다.
+
+## 05-capm/24 | 선형 투영의 beta와 잔차 직교성
+
+$X=R_M-r_f$, $Y=R_i-r_f$라 두고 $E[(Y-a-bX)^2]$를 $a,b$에 대해 최소화한다. $a$에 관한 일계조건은 $a=E[Y]-bE[X]$이고, 이를 $b$에 관한 조건에 넣으면 $\operatorname{Cov}(X,Y)-b\operatorname{Var}(X)=0$이다. 따라서 $b=\beta_i$이며 $\varepsilon_i=Y-a-\beta_iX$는 $E[\varepsilon_i]=0$, $\operatorname{Cov}(\varepsilon_i,X)=0$을 만족한다.
+
+이 직교성은 **선형 투영을 정의한 결과**다. CAPM의 균형 조건은 여기에 $a=0$이라는 추가 제약을 준다. 표본에서 추정한 회귀 절편이 0과 얼마나 다른지는 모형을 검토하는 하나의 방법이다.
+
+## 05-capm/26 | 고유충격 사이의 상관과 분산투자
+
+동일 비중 $n$종목의 고유충격 분산이 각각 $\sigma_\varepsilon^2$이고 서로 다른 두 종목의 고유충격 공분산이 $c$라면 평균 고유충격의 분산은
+
+$$
+\operatorname{Var}\!\left(\frac1n\sum_{i=1}^n\varepsilon_i\right)
+=\frac{\sigma_\varepsilon^2}{n}+\frac{n-1}{n}c.
+$$
+
+$c=0$이면 위험이 $1/n$로 줄지만, 공통 산업충격 등으로 $c>0$이면 $n$이 커져도 $c$에 가까운 부분이 남는다. '기업 고유'라고 분류한 충격이 실제로 서로 독립적인지 확인해야 분산효과를 평가할 수 있다.

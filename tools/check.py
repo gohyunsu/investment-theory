@@ -12,7 +12,7 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 slides = json.loads((root / "data.json").read_text(encoding="utf-8"))
 manifest = json.loads((root / "assets/slide-manifest.json").read_text(encoding="utf-8"))
-expected_counts = {"01-intro": 22, "02-risk-return": 22, "03-two-assets": 22, "04-mean-variance": 17}
+expected_counts = {"01-intro": 22, "02-risk-return": 22, "03-two-assets": 22, "04-mean-variance": 17, "05-capm": 31}
 expected_total = sum(expected_counts.values())
 assert len(slides) == len(manifest) == expected_total
 assert len({slide["id"] for slide in slides}) == expected_total
@@ -60,4 +60,17 @@ assert math.isclose(1.5*(-.20)-.5*.07, -.335, abs_tol=1e-12)
 assert math.isclose(2*.6*.4*.15*.20, .0144, abs_tol=1e-12)
 assert math.isclose(.5**2*.1**2+.3**2*.15**2+.2**2*.2**2+2*.5*.3*.003+2*.5*.2*.002+2*.3*.2*.009, .008505, abs_tol=1e-12)
 assert math.isclose((.04*.05-.006*.09)/((.04-.006)*.05+(.0225-.006)*.09), .45839874411302983, abs_tol=1e-12)
+omega_5 = ((.0256, .0096, .00448), (.0096, .0225, .0063), (.00448, .0063, .0196))
+w_5 = (.55536343, .27468659, .16994998)
+mu_5 = (.12, .10, .08)
+ow_5 = [sum(row[j] * w_5[j] for j in range(3)) for row in omega_5]
+mean_5 = sum(w_5[i] * mu_5[i] for i in range(3))
+var_5 = sum(w_5[i] * ow_5[i] for i in range(3))
+beta_5 = [value / var_5 for value in ow_5]
+assert math.isclose(sum(w_5), 1, abs_tol=1e-8)
+assert math.isclose(mean_5, .1077082690051257, abs_tol=1e-8)
+assert math.isclose(var_5, .014522426842588728, abs_tol=1e-8)
+assert all(math.isclose(.05 + beta_5[i] * (mean_5 - .05), mu_5[i], abs_tol=1e-8) for i in range(3))
+assert all(math.isclose(beta_5[i], expected, abs_tol=1e-7) for i, expected in enumerate((1.21299774, .86642696, .51985618)))
+assert all(math.isclose(omega_5[i][i] - beta_5[i] ** 2 * var_5, expected, abs_tol=1e-7) for i, expected in enumerate((.00423223, .01159808, .01567531)))
 print(f"{expected_total} slide mappings, selected expansions, image dimensions, publication exclusions and calculations passed")

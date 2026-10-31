@@ -15,8 +15,9 @@ CHAPTERS = [
     ("02-risk-return", "2부 · 수익률과 위험", "불확실성의 측정"),
     ("03-two-assets", "3부 · 두 자산 포트폴리오", "분산과 최적화"),
     ("04-mean-variance", "4부 · 여러 자산의 평균·분산 분석", "행렬과 효율적 프런티어"),
+    ("05-capm", "5부 · 자본자산가격결정모형", "시장균형과 위험의 가격"),
 ]
-EXPECTED_PAGES = {"01-intro": 22, "02-risk-return": 22, "03-two-assets": 22, "04-mean-variance": 17}
+EXPECTED_PAGES = {"01-intro": 22, "02-risk-return": 22, "03-two-assets": 22, "04-mean-variance": 17, "05-capm": 31}
 SLIDE_RE = re.compile(r"^## (\d+)\. (.+)$", re.MULTILINE)
 SUPPLEMENT_RE = re.compile(r"^## ([\w-]+/\d+) \| (.+)$", re.MULTILINE)
 DEEP_DIVE_RE = re.compile(r"^## ([\w-]+/\d+) \| (.+)$", re.MULTILINE)

@@ -27,6 +27,11 @@ CHAPTERS = [
         "tagline": "행렬·GMVP·접점 포트폴리오",
         "intro": "두 자산에서 익힌 평균·분산 분석을 여러 위험자산으로 확장한다. 벡터와 공분산행렬로 포트폴리오의 평균과 분산을 표현하고, 목표수익률별 최소분산 해에서 GMVP와 two-fund separation을 유도한다. 무위험자산을 추가한 뒤 접점 비중까지 구한다.",
     },
+    {
+        "slug": "05-capm", "number": "05", "title": "자본자산가격결정모형",
+        "tagline": "시장균형·beta·CML과 SML",
+        "intro": "세 위험자산의 접점 조합을 시장의 수요와 공급에 연결해 CAPM의 기대수익률 식을 유도한다. beta가 나타내는 시장위험을 수치로 검산하고, 수익률의 체계적·고유 부분을 분해한 뒤 CML과 SML의 적용 범위를 살펴본다.",
+    },
 ]
 
 REFERENCES = [
@@ -42,6 +47,8 @@ REFERENCES = [
     ("Markowitz (1952) · Portfolio Selection", "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x"),
     ("Merton (1972) · An Analytic Derivation of the Efficient Portfolio Frontier", "https://dspace.mit.edu/entities/publication/19e0da6f-0f19-4ec2-930d-8c53e8ddbb29"),
     ("미국 연방준비제도 · 위험 프리미엄", "https://www.federalreserve.gov/publications/may-2021-asset-valuations.htm"),
+    ("Sharpe (1964) · Capital Asset Prices", "https://doi.org/10.1111/j.1540-6261.1964.tb02865.x"),
+    ("Fama and French (1992) · The Cross-Section of Expected Stock Returns", "https://doi.org/10.1111/j.1540-6261.1992.tb04398.x"),
 ]
 
 
@@ -73,10 +80,10 @@ def home(slides: list[dict]) -> str:
     cards = []
     for i, chapter in enumerate(CHAPTERS):
         count = sum(s["chapter"] == chapter["slug"] for s in slides)
-        cards.append(f'''<a class="overview-card card-{('blue','teal','amber','purple')[i]}" href="lecture/{chapter['number']}.html"><div class="overview-card-top"><span>{chapter['number']}</span><span>{count}개 슬라이드</span></div><h3>{e(chapter['title'])}</h3><p>{e(chapter['tagline'])}</p><div class="card-arrow">학습하기 <span>↗</span></div></a>''')
+        cards.append(f'''<a class="overview-card card-{('blue','teal','amber','purple','rose')[i]}" href="lecture/{chapter['number']}.html"><div class="overview-card-top"><span>{chapter['number']}</span><span>{count}개 슬라이드</span></div><h3>{e(chapter['title'])}</h3><p>{e(chapter['tagline'])}</p><div class="card-arrow">학습하기 <span>↗</span></div></a>''')
     refs = ''.join(f'<li><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a></li>' for label, url in REFERENCES)
-    content = f'''<main id="main" class="home-main"><section class="home-hero"><div class="eyebrow">주식, 채권, 파생금융상품 1: 이론</div><h1>투자의 원리부터<br><em>포트폴리오 선택까지</em></h1><p>금융자산의 현금흐름을 이해하고, 수익률과 위험을 측정한 뒤, 두 자산에서 여러 자산으로 확장하는 포트폴리오 선택을 직접 유도한다. 각 슬라이드와 해설이 같은 자리에서 이어진다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><a class="pdf-link" href="guide.pdf" download>PDF 내려받기 ↓</a><span>{len(CHAPTERS)}개 장 · {len(slides)}개 슬라이드</span></div><div class="hero-formula" aria-label="포트폴리오 분산">$$\\sigma_p^2=\\mathbf{{w}}^\\top\\Sigma\\mathbf{{w}}$$</div></section>
-<section class="learning-path"><div class="section-kicker">학습 경로</div><h2>한 흐름으로 연결되는 네 장</h2><div class="path-line"><span>자산의 현금흐름</span><b>→</b><span>수익률과 위험</span><b>→</b><span>두 자산의 분산투자</span><b>→</b><span>여러 자산의 효율적 선택</span></div><div class="overview-grid">{''.join(cards)}</div></section>
+    content = f'''<main id="main" class="home-main"><section class="home-hero"><div class="eyebrow">주식, 채권, 파생금융상품 1: 이론</div><h1>투자의 원리부터<br><em>위험의 가격까지</em></h1><p>금융자산의 현금흐름과 수익률·위험을 이해하고, 최적 포트폴리오의 선택을 시장균형의 가격결정으로 연결한다. 각 슬라이드와 해설을 같은 자리에서 읽을 수 있다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><a class="pdf-link" href="guide.pdf" download>PDF 내려받기 ↓</a><span>{len(CHAPTERS)}개 장 · {len(slides)}개 슬라이드</span></div><div class="hero-formula" aria-label="포트폴리오 분산">$$\\sigma_p^2=\\mathbf{{w}}^\\top\\Sigma\\mathbf{{w}}$$</div></section>
+<section class="learning-path"><div class="section-kicker">학습 경로</div><h2>선택에서 가격결정까지</h2><div class="path-line"><span>자산의 현금흐름</span><b>→</b><span>수익률과 위험</span><b>→</b><span>분산투자</span><b>→</b><span>효율적 선택</span><b>→</b><span>시장균형과 CAPM</span></div><div class="overview-grid">{''.join(cards)}</div></section>
 <section class="home-note"><h2>읽는 방법</h2><p>왼쪽에서 슬라이드 화면을 확인하고 오른쪽 해설에서 개념의 배경, 계산 과정, 경제학적 의미를 따라가세요. 이미지를 눌러 확대할 수 있습니다. 추가 설명은 필요한 곳에서 펼쳐 읽을 수 있습니다.</p><details class="further-reading"><summary>더 읽을 자료</summary><ul>{refs}</ul></details></section>{footer('')}</main>'''
     return layout('', '전체 목차', f'투자와 금융자산, 수익률과 위험, 포트폴리오 선택을 {len(slides)}개 슬라이드에 따라 배우는 학습 가이드.', content)
 

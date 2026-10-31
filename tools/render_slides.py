@@ -19,6 +19,7 @@ SOURCES = [
     ("02-risk-return", "02_risk-return.pdf"),
     ("03-two-assets", "03_two-asset-portfolios.pdf"),
     ("04-mean-variance", "04_mean-variance-analysis.pdf"),
+    ("05-capm", "05_capital-asset-pricing.pdf"),
 ]
 
 
