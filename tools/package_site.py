@@ -12,8 +12,8 @@ if TARGET.parent != ROOT.resolve():
     raise RuntimeError("Unexpected publication directory")
 
 manifest = json.loads((ROOT / "assets/slide-manifest.json").read_text(encoding="utf-8"))
-if len(manifest) != 114:
-    raise RuntimeError("Expected exactly 114 slide images")
+if len(manifest) != 161:
+    raise RuntimeError("Expected exactly 161 slide images")
 
 allowed = [
     "index.html",
@@ -21,14 +21,14 @@ allowed = [
     "style.css",
     "app.js",
     "data.json",
-    "guide.pdf",
-    "guide.tex",
     ".nojekyll",
     "lecture/01.html",
     "lecture/02.html",
     "lecture/03.html",
     "lecture/04.html",
     "lecture/05.html",
+    "lecture/06.html",
+    "lecture/07.html",
 ]
 allowed += [entry["path"] for entry in manifest]
 if len(allowed) != len(set(allowed)):

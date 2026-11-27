@@ -84,7 +84,10 @@ $S_d<(1+r_f)S_0<S_u$이면 $0<\pi^*<1$이다. $\pi^*$는 실제 상승 확률을
 $$
 E[Z\mid Z\ge c]
 =\frac{\int_c^\infty z\phi(z)\,dz}{\alpha}
-=\frac{\phi(c)}{\alpha},\qquad
+=\frac{\phi(c)}{\alpha}.
+$$
+
+$$
 E[L\mid L\ge\operatorname{VaR}_{1-\alpha}]
 =-\mu+\sigma\frac{\phi(c)}{\alpha}.
 $$

@@ -11,6 +11,5 @@ __pycache__/
 /notes/
 *_original.txt
 *.pdf
-!guide.pdf
 /_build/
 /_site/

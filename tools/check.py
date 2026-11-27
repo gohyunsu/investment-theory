@@ -12,7 +12,7 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 slides = json.loads((root / "data.json").read_text(encoding="utf-8"))
 manifest = json.loads((root / "assets/slide-manifest.json").read_text(encoding="utf-8"))
-expected_counts = {"01-intro": 22, "02-risk-return": 22, "03-two-assets": 22, "04-mean-variance": 17, "05-capm": 31}
+expected_counts = {"01-intro": 22, "02-risk-return": 22, "03-two-assets": 22, "04-mean-variance": 17, "05-capm": 31, "06-goldman-sachs": 22, "07-fundamental-valuation": 25}
 expected_total = sum(expected_counts.values())
 assert len(slides) == len(manifest) == expected_total
 assert len({slide["id"] for slide in slides}) == expected_total
@@ -39,11 +39,14 @@ for chapter_number, (chapter_slug, expected) in enumerate(expected_counts.items(
     assert page.count('class="case-note"') == sum("case" in slide for slide in chapter_slides)
     assert page.count('class="deep-note"') == sum("deep" in slide for slide in chapter_slides)
     assert page.count('<details>') == sum("supplement" in slide for slide in chapter_slides)
+    assert "MATHPLACEHOLDER" not in page
+    assert "guide.pdf" not in page and "guide.tex" not in page
 assert (root / "index.html").read_text(encoding="utf-8").count('<a class="overview-card ') == len(expected_counts)
+assert "guide.pdf" not in (root / "index.html").read_text(encoding="utf-8")
 
 assert not list(root.rglob("*_original.txt"))
-pdfs = [path for path in root.rglob("*.pdf") if "_build" not in path.parts and "_site" not in path.parts]
-assert pdfs == [root / "guide.pdf"], pdfs
+assert not list(path for path in root.rglob("*.pdf") if "_build" not in path.parts and "_site" not in path.parts)
+assert not (root / "guide.tex").exists()
 assert not (root / "slides").exists()
 assert not (root / "scripts").exists()
 assert not (root / "notes").exists()
@@ -73,4 +76,20 @@ assert math.isclose(var_5, .014522426842588728, abs_tol=1e-8)
 assert all(math.isclose(.05 + beta_5[i] * (mean_5 - .05), mu_5[i], abs_tol=1e-8) for i in range(3))
 assert all(math.isclose(beta_5[i], expected, abs_tol=1e-7) for i, expected in enumerate((1.21299774, .86642696, .51985618)))
 assert all(math.isclose(omega_5[i][i] - beta_5[i] ** 2 * var_5, expected, abs_tol=1e-7) for i, expected in enumerate((.00423223, .01159808, .01567531)))
+omega_w_6 = [sum(row[j] * weight for j, weight in enumerate((.555, .275, .170))) for row in omega_5]
+sigma_6 = math.sqrt(sum(weight * covariance for weight, covariance in zip((.555, .275, .170), omega_w_6)))
+delta_6 = .4789 / sigma_6
+pi_6 = [.05 + delta_6 * covariance for covariance in omega_w_6]
+assert math.isclose(sigma_6, .1204917777, abs_tol=1e-9)
+assert all(math.isclose(actual, expected, abs_tol=1e-7) for actual, expected in zip(pi_6, (.11999015, .10002561, .08001139)))
+gain_6 = (.004 * omega_5[0][0]) / (.004 * omega_5[0][0] + .02**2)
+assert math.isclose(pi_6[0] + gain_6 * (.14 - pi_6[0]), .12406859, abs_tol=1e-7)
+assert math.isclose(81000 / 3841, 21.09, abs_tol=.01)
+assert math.isclose(58994 / 165751, .356, abs_tol=.001)
+book_value, roe, cost, growth = 100, .15, .10, .06
+price = book_value * (roe - growth) / (cost - growth)
+assets_in_place = book_value * roe / cost
+pvgo = book_value * growth * (roe - cost) / (cost * (cost - growth))
+assert math.isclose(price, 225) and math.isclose(assets_in_place, 150) and math.isclose(pvgo, 75)
+assert math.isclose(price, assets_in_place + pvgo)
 print(f"{expected_total} slide mappings, selected expansions, image dimensions, publication exclusions and calculations passed")

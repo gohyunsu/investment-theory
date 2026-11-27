@@ -1,0 +1,218 @@
+## 1. 시장균형에서 투자 견해와 성과평가로
+
+앞 장의 CAPM은 시장포트폴리오가 균형에서 선택된다는 조건으로 자산별 기대수익률을 설명했다. 이제 그 관계를 거꾸로 사용한다. 관측할 수 있는 **시장 비중**과 추정한 **공분산행렬**에서 균형 기대수익률을 역산하고, 투자자가 가진 별도 견해를 결합해 포트폴리오를 만든다. 장의 후반부에서는 결과가 좋았는지 판단할 때 어떤 위험을 기준으로 삼아야 하는지 다룬다.
+
+## 2. Black–Litterman 모형의 출발점
+
+Goldman Sachs 모형으로 소개된 Black–Litterman 접근은 예상수익률 벡터를 처음부터 각 자산별로 독립적으로 맞히는 대신, **시장 비중이 합리적인 기준점**이라는 가정에서 출발한다. 그 기준점이 주는 균형 기대수익률을 prior로 삼고 투자 견해(views)를 추가한다.
+
+시장 비중은 미래 수익률의 확정적 예언이 아니다. 역산에는 공분산, 무위험금리, 시장 위험회피계수라는 입력이 필요하고, 견해를 반영할 때는 그 견해의 불확실성도 지정해야 한다.
+
+## 3. 네 단계의 계산 순서
+
+계산은 (1) 시장 비중으로부터 균형 평균 $\boldsymbol\pi$를 역산하고, (2) 투자 견해를 $P\boldsymbol\mu\approx Q$로 표현하고, (3) prior와 견해의 불확실성을 비교해 새 평균 $\boldsymbol\mu_{GS}$를 구하고, (4) 그 평균으로 접점 포트폴리오를 다시 계산하는 순서다. **평균을 추정하는 단계와 비중을 최적화하는 단계**를 구분하면 식의 역할이 명확해진다.
+
+## 4. 평균·분산 최적화가 평균 추정에 민감한 이유
+
+무위험자산을 포함한 평균·분산 문제의 위험자산 수요는 $\mathbf w^*=\delta^{-1}\Omega^{-1}(\boldsymbol\mu-r_f\mathbf1)$이다. 공분산과 $\delta$를 고정한 채 평균 전망을 $\Delta\boldsymbol\mu$만큼 바꾸면
+
+$$
+\Delta\mathbf w^*=\delta^{-1}\Omega^{-1}\Delta\boldsymbol\mu.
+$$
+
+$\Omega$의 작은 고유값에 대응하는 방향에서는 역행렬의 고유값이 커진다. 두 자산의 수익률이 매우 비슷하면 그 둘의 **작은 예상수익률 차이**가 큰 롱·숏 비중을 만들 수 있다는 뜻이다. 평균을 다소 잘못 추정했을 때 최적 비중이 크게 달라지는 문제를 줄이려면 평균 벡터의 기준점과 정보의 신뢰도를 함께 설정해야 한다.
+
+## 5. 시장 비중을 평균 추정의 기준점으로 삼기
+
+시장 시가총액에서 얻은 비중을 $\mathbf w_{eq}$라 하자. 이 비중을 현재 균형에서 투자자들이 보유하려는 위험자산 조합으로 해석한다. 공분산 $\Omega$는 자산끼리 함께 움직이는 방식, $r_f$는 무위험 수익, $\delta>0$는 위험 한 단위에 요구하는 보상의 크기를 나타낸다. 그때 다음 단계에서 $\mathbf w_{eq}$와 일치하는 최적 수요를 만들어 주는 평균 $\boldsymbol\pi$를 찾는다.
+
+## 6. 수요에서 균형으로, 다시 새 수요로
+
+흐름을 식으로 쓰면 $\boldsymbol\pi\longrightarrow\mathbf w^*(\boldsymbol\pi)=\mathbf w_{eq}$, 이어서 $\boldsymbol\pi$와 견해를 결합한 $\boldsymbol\mu_{GS}\longrightarrow\mathbf w^*(\boldsymbol\mu_{GS})$다. 첫 화살표는 **시장청산을 만족하는 평균을 역산**하는 단계이고, 뒤 화살표는 **새 평균으로 개인의 포트폴리오를 선택**하는 단계다. 이 구분 덕분에 새 비중이 시장 비중에서 얼마나 벗어났는지도 해석할 수 있다.
+
+## 7. 균형 기대수익률과 위험회피계수 유도
+
+위험자산의 계좌 비중 $\mathbf w$는 합계가 1일 필요가 없다. 나머지 $1-\mathbf1^\top\mathbf w$가 무위험자산에 들어간다. $\boldsymbol\mu_e=\boldsymbol\mu-r_f\mathbf1$라 두고 평균·분산 효용 $\mathbf w^\top\boldsymbol\mu_e-\frac{\delta}{2}\mathbf w^\top\Omega\mathbf w$를 최대화하면 일계조건은 $\boldsymbol\mu_e-\delta\Omega\mathbf w=0$이다. $\Omega$가 양의 정부호이면 목적함수는 엄격히 오목하므로 이 해가 유일하다.
+
+$$
+\mathbf w^*=\delta^{-1}\Omega^{-1}\boldsymbol\mu_e,
+\qquad
+\boldsymbol\pi=r_f\mathbf1+\delta\Omega\mathbf w_{eq}.
+$$
+
+시장 평균을 $\mu_M=\mathbf w_{eq}^\top\boldsymbol\pi$, 분산을 $\sigma_M^2=\mathbf w_{eq}^\top\Omega\mathbf w_{eq}$라 하자. 두 번째 식에 $\mathbf w_{eq}^\top$를 곱하면 $\mu_M-r_f=\delta\sigma_M^2$다. 따라서 시장 Sharpe ratio $SR_M=(\mu_M-r_f)/\sigma_M$를 입력으로 택하면 $\delta=SR_M/\sigma_M$다. **위험회피계수를 높이면** 같은 공분산과 공급 비중을 지탱하기 위해 더 큰 균형 위험프리미엄이 필요하다.
+
+## 8. 역산한 평균으로 원래 시장 비중을 복원하기
+
+역산식에서 $\boldsymbol\pi-r_f\mathbf1=\delta\Omega\mathbf w_{eq}$이므로 이를 최적 수요식에 다시 넣으면
+
+$$
+\mathbf w^*(\boldsymbol\pi)
+=\delta^{-1}\Omega^{-1}(\boldsymbol\pi-r_f\mathbf1)
+=\mathbf w_{eq}.
+$$
+
+시장 비중을 그대로 보유하는 수동 포트폴리오가 기준 모형의 최적해라는 뜻이다. 이 식은 **모형 내부의 항등식**이며, 실제 시장 비중이 언제나 모든 투자자에게 최적이라는 실증적 보장은 아니다.
+
+## 9. 세 자산의 균형 평균을 숫자로 검산하기
+
+앞 장과 같은 세 자산의 공분산행렬을 쓰고, 시장 비중을 $\mathbf w_{eq}=(.555,.275,.170)^\top$, 무위험 수익률을 $r_f=.05$로 둔다. $\sigma_M=\sqrt{\mathbf w_{eq}^\top\Omega\mathbf w_{eq}}\simeq.12049$이고 선택한 $SR_M=.4789$이므로 $\delta\simeq3.9745$다.
+
+$$
+\Omega=\begin{pmatrix}.0256&.0096&.00448\\.0096&.0225&.0063\\.00448&.0063&.0196\end{pmatrix}.
+$$
+
+$$
+\boldsymbol\pi=.05\mathbf1+3.9745\Omega\mathbf w_{eq}
+\simeq\begin{pmatrix}.11999\\.10003\\.08001\end{pmatrix}.
+$$
+
+반올림하면 A·B·C의 균형 기대수익률은 12%·10%·8%다. 공분산이 큰 자산은 시장포트폴리오의 위험을 더 많이 늘리므로, 같은 $\delta$ 아래에서 더 높은 균형 위험프리미엄을 요구한다.
+
+## 10. 절대 견해와 상대 견해를 행렬로 표현하기
+
+견해가 $K$개, 자산이 $N$개라면 $P$는 $K\times N$ 행렬, $Q$는 $K\times1$ 벡터다. 견해 오차 $\boldsymbol\varepsilon\sim N(\mathbf0,\Sigma_v)$를 두고 $Q=P\boldsymbol\mu+\boldsymbol\varepsilon$로 모형화한다. 행렬 $P$의 각 행이 **어떤 평균의 조합을 전망하는지** 정하고, $\Sigma_v$의 대각 성분은 견해의 오차분산을 나타낸다.
+
+예를 들어 A의 평균이 14%라는 절대 견해는 $P=(1,0,0)$, $Q=.14$, 표준오차 2%이면 $\Sigma_v=(.02)^2$다. A가 B보다 2%포인트, B가 C보다 1%포인트 높다는 상대 견해는
+
+$$
+P=\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix},
+\qquad Q=\begin{pmatrix}.02\\.01\end{pmatrix}.
+$$
+
+$$
+\Sigma_v=\begin{pmatrix}.005^2&0\\0&.003^2\end{pmatrix}.
+$$
+
+견해 간 오차가 상관되어 있다면 $\Sigma_v$의 비대각 성분도 지정해야 한다. 작은 표준오차는 그 견해에 **높은 신뢰도**를 부여한다.
+
+## 11. 베이지안 결합식의 유도
+
+알 수 없는 기대수익률 벡터에 정규 prior $\boldsymbol\mu\sim N(\boldsymbol\pi,\tau\Omega)$를 둔다. $\tau>0$는 **평균 추정의 불확실성**을 조절한다. 실현 수익률의 공분산 $\Omega$와 평균에 대한 prior 공분산 $\tau\Omega$는 역할이 다르다. 견해의 오차가 prior와 독립이라고 가정하면, 사후분포의 음의 로그밀도에서 $\boldsymbol\mu$에 의존하는 항은
+
+$$
+\frac12(\boldsymbol\mu-\boldsymbol\pi)^\top(\tau\Omega)^{-1}(\boldsymbol\mu-\boldsymbol\pi)
++\frac12(Q-P\boldsymbol\mu)^\top\Sigma_v^{-1}(Q-P\boldsymbol\mu).
+$$
+
+이를 $\boldsymbol\mu$로 미분해 0으로 놓으면 $[(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P]\boldsymbol\mu=(\tau\Omega)^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}Q$다. 이차식의 헤시안이 양의 정부호이므로 해가 유일하고, 정규분포에서는 사후 최빈값과 평균이 같다.
+
+$$
+\boldsymbol\mu_{GS}
+=\left[(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P\right]^{-1}
+\left[(\tau\Omega)^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}Q\right].
+$$
+
+동일한 식을 $\boldsymbol\mu_{GS}=\boldsymbol\pi+\tau\Omega P^\top(P\tau\Omega P^\top+\Sigma_v)^{-1}(Q-P\boldsymbol\pi)$로 쓰면 **새 전망 = 균형 평균 + 견해와 기준점의 차이에 대한 조정**임이 보인다. $\tau$가 작을수록 prior가 강하고, $\Sigma_v$가 작을수록 견해의 영향이 커진다.
+
+## 12. 두 견해를 반영한 사후 평균의 계산
+
+앞 예에서 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. A의 14% 절대 견해는 prior의 A 평균 약 12%와 2%포인트 차이가 난다. 한 견해일 때 조정식은
+
+$$
+\boldsymbol\mu_{GS}-\boldsymbol\pi
+=\frac{\tau\Omega\mathbf e_A}{\tau\Omega_{AA}+.02^2}
+(.14-\pi_A),\qquad \mathbf e_A=(1,0,0)^\top.
+$$
+
+분모는 **prior가 이 견해에 부여한 분산 + 견해 오차분산**이다. A와 공분산이 있는 B·C의 평균도 함께 조정된다. 계산하면 첫 견해의 사후 평균은 약 $(.1241,.1016,.0807)^\top$이다. 두 상대 견해를 함께 넣으면 약 $(.1164,.0957,.0849)^\top$이다. 둘째 견해에서 B와 C의 prior 격차 약 2%포인트가 전망치 1%포인트 쪽으로 움직이는 점을 확인할 수 있다.
+
+## 13. 새 평균에서 접점 비중을 다시 구하기
+
+사후 평균을 얻은 뒤에는 앞 장의 접점 문제로 돌아간다. $\mathbf e_{GS}=\boldsymbol\mu_{GS}-r_f\mathbf1$라 하면 위험자산 내부의 접점 비중은
+
+$$
+\mathbf w_{GS}=
+\frac{\Omega^{-1}\mathbf e_{GS}}{\mathbf1^\top\Omega^{-1}\mathbf e_{GS}},
+\qquad \mathbf1^\top\mathbf w_{GS}=1.
+$$
+
+첫 견해에서 대략 $(.572,.264,.163)^\top$, 두 상대 견해에서 $(.527,.214,.259)^\top$을 얻는다. 첫 경우 A의 비중이 시장 기준 55.5%보다 높아진다. 둘째 경우 C의 비중도 높아지는데, 이는 상대 견해를 **모든 공분산을 고려한 공동 최적화**에 넣은 결과다. 표시된 숫자는 입력값 반올림에 따라 마지막 자리가 달라진다. 계좌 전체의 위험자산 투자액은 별도의 위험회피 정도로 결정한다.
+
+## 14. 성과평가에서는 비교 기준을 먼저 정한다
+
+같은 실현수익률이라도 총변동성, 시장 beta, 기준지수와의 차이 중 어느 위험을 부담했는지에 따라 평가가 달라진다. 여기서 $r_{p,t}$는 포트폴리오, $r_{b,t}$는 벤치마크, $r_{m,t}$는 시장 수익률이다. 사전에 예상한 $E[R]$와 실제 표본에서 계산한 평균 $\bar r$도 구분한다. 이후의 지표는 **과거 성과를 요약**하며 그 값만으로 운용 능력이 미래에도 지속된다고 결론낼 수 없다.
+
+## 15. 수동 운용과 능동 운용의 비교 대상
+
+수동 운용은 선택한 지수를 합리적인 비용으로 따라가는 것이 목표다. 능동 운용은 종목·업종 선택이나 시장 노출 시점의 변경으로 벤치마크보다 나은 성과를 추구한다. 전자는 **지수와 얼마나 비슷하게 움직였는지**, 후자는 **어떤 위험을 부담해 얼마의 초과수익을 냈는지**를 따져야 한다. 지수의 구성, 배당 재투자, 수수료, 환헤지 기준이 다르면 같은 이름의 지수를 비교해도 결과가 달라질 수 있다.
+
+## 16. 추적오차와 회귀 설명력은 다른 양이다
+
+활동수익률을 $a_t=r_{p,t}-r_{b,t}$라 하면 통상 **tracking error**는 $TE=\operatorname{sd}(a_t)$다. 분산의 전개식에서
+
+$$
+TE^2=\sigma_p^2+\sigma_b^2-2\operatorname{Cov}(R_p,R_b).
+$$
+
+지수를 설명변수로 한 단순회귀의 $R^2=\rho_{pb}^2$도 지수와의 동조성을 보여 주지만, 추적오차와 동일하지 않다. $R_p=2R_b$라면 $R^2=1$인데 $TE=\sigma_b$다. 복제의 정확성을 평가할 때는 평균 활동수익률(비용에 따른 지속적 괴리), $TE$, $R^2$를 각각 읽는다. 벤치마크 지수에 포함되지 않은 운용 제약이나 비용도 추적 차이를 만든다.
+
+## 17. Sharpe ratio: 총위험 대비 보상
+
+같은 기간의 실현 자료로 $\widehat{SR}_p=(\bar r_p-\bar r_f)/s_p$를 계산한다. 분모 $s_p$는 **총수익률의 표준편차**다. 앞 장의 CML에서는 효율적 계좌가 주어진 총위험에서 가장 높은 기대수익을 제공하므로, 같은 기준의 계좌와 기간을 비교할 때 Sharpe ratio가 유용하다.
+
+다만 큰 Sharpe ratio만으로 종목 선택 능력을 분리할 수는 없다. 차입, 옵션처럼 비선형인 수익, 평가가격의 평활화도 분자의 평균과 분모의 표준편차를 바꾼다. 표본이 짧거나 수익률에 자기상관이 있으면 추정 불확실성을 함께 고려한다.
+
+## 18. Jensen의 alpha: 시장위험을 감안한 초과수익
+
+CAPM의 SML은 $E[R_p]-r_f=\beta_p(E[R_M]-r_f)$다. 실현 표본에서 시장 초과수익을 $x_{m,t}=r_{m,t}-r_{f,t}$, 포트폴리오 초과수익을 $x_{p,t}=r_{p,t}-r_{f,t}$라 하고 절편을 포함해 회귀하면
+
+$$
+x_{p,t}=\alpha_p+\beta_p x_{m,t}+\varepsilon_t,
+\qquad
+\widehat\alpha_p=\bar x_p-\widehat\beta_p\bar x_m.
+$$
+
+회귀의 정규방정식에서 잔차 평균이 0이므로 두 번째 식이 나온다. $\widehat\alpha_p>0$은 **그 표본의 시장 beta로 설명한 평균을 웃돌았다**는 뜻이다. 그림에서 SML 위의 A와 아래의 B는 이러한 비교를 나타낸다. 유의한 능력인지 판단하려면 추정오차, 선택한 시장지수, 위험요인의 누락도 검토해야 한다.
+
+## 19. Information ratio: 활동위험 대비 활동수익
+
+같은 벤치마크 $b$를 기준으로 $a_t=r_{p,t}-r_{b,t}$라 정의하면 $\widehat{IR}=\bar a/s_a$다. 포트폴리오와 지수의 비중 차이를 $\mathbf d=\mathbf w_p-\mathbf w_b$라 하고 같은 자산집합의 수익률을 사용하면 $R_p-R_b=\mathbf d^\top\mathbf R$이므로
+
+$$
+IR=\frac{\mathbf d^\top\boldsymbol\mu}
+{\sqrt{\mathbf d^\top\Omega\mathbf d}}
+\quad\text{(사전 기대값 기준)}.
+$$
+
+분자는 **벤치마크 대비 초과수익**, 분모는 **벤치마크와 달라지는 위험**이다. Jensen의 alpha는 시장 beta를 조정한 회귀 절편이고, information ratio의 분자는 단순 활동수익이므로 일반적으로 같지 않다. 벤치마크와 측정 기간을 고정해야 두 운용의 IR을 비교할 수 있다.
+
+## 20. Treynor–Mazuy: 수익률 곡선의 볼록성
+
+시장 초과수익을 $x_t=r_{m,t}-r_{f,t}$라 하면 이 모형은 포트폴리오 초과수익을 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\gamma x_t^2+\varepsilon_t$로 회귀한다. 조건부 예측수익률의 시장 민감도는
+
+$$
+\frac{\partial E[r_{p,t}-r_{f,t}\mid x_t]}{\partial x_t}
+=\beta+2\gamma x_t.
+$$
+
+$$
+\frac{\partial^2 E[r_{p,t}-r_{f,t}\mid x_t]}{\partial x_t^2}=2\gamma.
+$$
+
+$\gamma>0$이면 시장수익률이 높을수록 기울기가 커지는 **볼록한 수익률 관계**다. 상승 전에 시장 노출을 키우고 하락 전에 줄이는 운용과 일치할 수 있다. 그러나 옵션 보유 같은 정적인 비선형 노출도 볼록성을 만들 수 있으므로 회귀계수만으로 시점 선택 능력을 확정할 수 없다.
+
+## 21. Henriksson–Merton: 상승·하락 구간의 두 beta
+
+같은 $x_t$에 대해 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\gamma\max(x_t,0)+\varepsilon_t$라 놓는다. $x_t<0$에서는 $\max(x_t,0)=0$이므로 예측수익의 기울기는 $\beta$다. $x_t>0$에서는 $(\beta+\gamma)x_t$가 되므로 기울기는 $\beta+\gamma$다.
+
+$$
+\beta_{\mathrm{down}}=\beta,
+\qquad
+\beta_{\mathrm{up}}=\beta+\gamma,
+\qquad
+\gamma=\beta_{\mathrm{up}}-\beta_{\mathrm{down}}.
+$$
+
+$\gamma>0$이면 시장 초과수익이 양수인 구간에서 beta가 더 크다. 절단점 $x=0$은 **시장수익률이 무위험 수익률과 같아지는 지점**이며, 단순히 달력상 상승장·하락장을 나누는 기준과 같지 않을 수 있다. 검정에는 표본 크기와 비선형 상품 노출을 함께 고려한다.
+
+## 22. 다음 단계: 현금흐름 전망과 가치평가
+
+여기까지는 미래 수익률의 평균과 공분산을 입력으로 포트폴리오를 선택했다. 기업 분석에서는 **미래에 얼마가 지급되는지**와 **그 지급액에 어떤 할인율을 적용하는지**를 따로 추정한다. 일정 성장 배당의 단순한 예에서 $D_t=D_1(1+g)^{t-1}$, 요구수익률 $r>g$라면 등비급수로
+
+$$
+P_0=\sum_{t=1}^{\infty}\frac{D_1(1+g)^{t-1}}{(1+r)^t}
+=\frac{D_1}{r-g}.
+$$
+
+분모의 $r$을 CAPM 같은 요구수익률 모형과 연결할 수 있지만, 가격은 배당 전망 $D_1,g$에도 민감하다. 수익률 모형과 기업의 현금흐름 분석이 만나는 지점이다.

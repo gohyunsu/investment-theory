@@ -34,8 +34,11 @@ $$
 공분산행렬 $\Omega$의 대각 원소는 각 자산의 분산 $\sigma_i^2$, 비대각 원소는 $\sigma_{ij}=\operatorname{Cov}(R_i,R_j)$이다. 공분산은 순서를 바꾸어도 같으므로 $\Omega$는 대칭행렬이다. 세 자산의 분산식은 다음과 같이 전개된다.
 
 $$
-\sigma_p^2=\mathbf w^\top\Omega\mathbf w
-=\sum_{i=1}^3w_i^2\sigma_i^2
+\sigma_p^2=\mathbf w^\top\Omega\mathbf w.
+$$
+
+$$
+\sigma_p^2=\sum_{i=1}^3w_i^2\sigma_i^2
 +2w_1w_2\sigma_{12}+2w_1w_3\sigma_{13}+2w_2w_3\sigma_{23}.
 $$
 
@@ -169,8 +172,11 @@ $$
 
 $$
 L=\tfrac12\mathbf w_c^\top\Omega\mathbf w_c
-+\theta(e_c-\mathbf e^\top\mathbf w_c),
-\qquad \nabla_{\mathbf w_c}L=\Omega\mathbf w_c-\theta\mathbf e=\mathbf0.
++\theta(e_c-\mathbf e^\top\mathbf w_c).
+$$
+
+$$
+\nabla_{\mathbf w_c}L=\Omega\mathbf w_c-\theta\mathbf e=\mathbf0.
 $$
 
 따라서 $\mathbf w_c=\theta\Omega^{-1}\mathbf e$다. 제약식 $\mathbf e^\top\mathbf w_c=e_c$에 대입하면 $\theta=e_c/(\mathbf e^\top\Omega^{-1}\mathbf e)$를 얻는다. 분모는 $\Omega$가 양의 정부호이고 $\mathbf e\ne\mathbf0$일 때 양수다. 목표 초과수익 $e_c$는 전체 크기만 바꾸고 위험자산 **서로 간의 비율**은 $\Omega^{-1}\mathbf e$가 정한다.

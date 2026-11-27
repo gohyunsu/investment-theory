@@ -32,6 +32,16 @@ CHAPTERS = [
         "tagline": "시장균형·beta·CML과 SML",
         "intro": "세 위험자산의 접점 조합을 시장의 수요와 공급에 연결해 CAPM의 기대수익률 식을 유도한다. beta가 나타내는 시장위험을 수치로 검산하고, 수익률의 체계적·고유 부분을 분해한 뒤 CML과 SML의 적용 범위를 살펴본다.",
     },
+    {
+        "slug": "06-goldman-sachs", "number": "06", "title": "Black–Litterman과 성과평가",
+        "tagline": "균형수익률·투자 견해·운용성과",
+        "intro": "시장 비중에서 균형 기대수익률을 역산하고, 투자 견해의 불확실성을 반영해 새 기대수익률과 접점 비중을 구한다. 이어서 추적오차, Sharpe ratio, Jensen의 alpha, information ratio와 시장 시점 선택 지표를 수식으로 구분한다.",
+    },
+    {
+        "slug": "07-fundamental-valuation", "number": "07", "title": "기업가치 평가",
+        "tagline": "비교기업·가격배수·성장기회",
+        "intro": "기업의 기존 사업과 성장기회를 구분한 뒤 비교기업·과거 거래의 가격배수로 주가를 추정한다. P/E와 P/B의 관계를 ROE로 풀고, Gordon 성장모형에서 배수와 성장기회의 경제적 의미를 유도한다.",
+    },
 ]
 
 REFERENCES = [
@@ -49,6 +59,9 @@ REFERENCES = [
     ("미국 연방준비제도 · 위험 프리미엄", "https://www.federalreserve.gov/publications/may-2021-asset-valuations.htm"),
     ("Sharpe (1964) · Capital Asset Prices", "https://doi.org/10.1111/j.1540-6261.1964.tb02865.x"),
     ("Fama and French (1992) · The Cross-Section of Expected Stock Returns", "https://doi.org/10.1111/j.1540-6261.1992.tb04398.x"),
+    ("Black and Litterman (1992) · Global Portfolio Optimization", "https://rpc.cfainstitute.org/research/financial-analysts-journal/1992/faj-v48-n5-28"),
+    ("Damodaran · Relative Valuation: First Principles", "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/multiples.pdf"),
+    ("IFRS · IAS 38 Intangible Assets", "https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/"),
 ]
 
 
@@ -65,7 +78,7 @@ def layout(prefix: str, title: str, description: str, content: str) -> str:
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <script defer src="{prefix}app.js"></script></head>
 <body data-prefix="{prefix}"><a class="skip" href="#main">본문으로 이동</a><div class="reading-progress" aria-hidden="true"></div>
-<header class="site-header"><a class="brand" href="{prefix}index.html"><span class="brand-mark">∑</span><span>주식, 채권, 파생금융상품 1: 이론</span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span><a class="pdf-link" href="{prefix}guide.pdf" download>PDF 가이드 ↓</a><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>
+<header class="site-header"><a class="brand" href="{prefix}index.html"><span class="brand-mark">∑</span><span>주식, 채권, 파생금융상품 1: 이론</span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>
 {content}
 <dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog>
 <dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드 제목과 설명을 함께 검색합니다. Esc로 닫기</p></div></dialog>
@@ -73,17 +86,17 @@ def layout(prefix: str, title: str, description: str, content: str) -> str:
 
 
 def footer(prefix: str) -> str:
-    return f'<footer class="site-footer">주식, 채권, 파생금융상품 1: 이론 · 2026-2 <span><a href="{prefix}guide.tex">LaTeX 원고</a></span></footer>'
+    return '<footer class="site-footer">주식, 채권, 파생금융상품 1: 이론 · 2026-2</footer>'
 
 
 def home(slides: list[dict]) -> str:
     cards = []
     for i, chapter in enumerate(CHAPTERS):
         count = sum(s["chapter"] == chapter["slug"] for s in slides)
-        cards.append(f'''<a class="overview-card card-{('blue','teal','amber','purple','rose')[i]}" href="lecture/{chapter['number']}.html"><div class="overview-card-top"><span>{chapter['number']}</span><span>{count}개 슬라이드</span></div><h3>{e(chapter['title'])}</h3><p>{e(chapter['tagline'])}</p><div class="card-arrow">학습하기 <span>↗</span></div></a>''')
+        cards.append(f'''<a class="overview-card card-{('blue','teal','amber','purple','rose','teal','amber')[i]}" href="lecture/{chapter['number']}.html"><div class="overview-card-top"><span>{chapter['number']}</span><span>{count}개 슬라이드</span></div><h3>{e(chapter['title'])}</h3><p>{e(chapter['tagline'])}</p><div class="card-arrow">학습하기 <span>↗</span></div></a>''')
     refs = ''.join(f'<li><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a></li>' for label, url in REFERENCES)
-    content = f'''<main id="main" class="home-main"><section class="home-hero"><div class="eyebrow">주식, 채권, 파생금융상품 1: 이론</div><h1>투자의 원리부터<br><em>위험의 가격까지</em></h1><p>금융자산의 현금흐름과 수익률·위험을 이해하고, 최적 포트폴리오의 선택을 시장균형의 가격결정으로 연결한다. 각 슬라이드와 해설을 같은 자리에서 읽을 수 있다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><a class="pdf-link" href="guide.pdf" download>PDF 내려받기 ↓</a><span>{len(CHAPTERS)}개 장 · {len(slides)}개 슬라이드</span></div><div class="hero-formula" aria-label="포트폴리오 분산">$$\\sigma_p^2=\\mathbf{{w}}^\\top\\Sigma\\mathbf{{w}}$$</div></section>
-<section class="learning-path"><div class="section-kicker">학습 경로</div><h2>선택에서 가격결정까지</h2><div class="path-line"><span>자산의 현금흐름</span><b>→</b><span>수익률과 위험</span><b>→</b><span>분산투자</span><b>→</b><span>효율적 선택</span><b>→</b><span>시장균형과 CAPM</span></div><div class="overview-grid">{''.join(cards)}</div></section>
+    content = f'''<main id="main" class="home-main"><section class="home-hero"><div class="eyebrow">주식, 채권, 파생금융상품 1: 이론</div><h1>투자의 원리부터<br><em>기업가치까지</em></h1><p>자산의 현금흐름을 수익률과 위험으로 비교하고, 최적 선택을 시장균형·운용성과·기업가치 평가로 연결한다. 각 슬라이드와 해설을 같은 자리에서 읽을 수 있다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><span>{len(CHAPTERS)}개 장 · {len(slides)}개 슬라이드</span></div><div class="hero-formula" aria-label="포트폴리오 분산">$$\\sigma_p^2=\\mathbf{{w}}^\\top\\Sigma\\mathbf{{w}}$$</div></section>
+<section class="learning-path"><div class="section-kicker">학습 경로</div><h2>선택에서 가치평가까지</h2><div class="path-line"><span>현금흐름</span><b>→</b><span>수익률과 위험</span><b>→</b><span>포트폴리오 선택</span><b>→</b><span>시장균형</span><b>→</b><span>견해와 성과</span><b>→</b><span>기업가치</span></div><div class="overview-grid">{''.join(cards)}</div></section>
 <section class="home-note"><h2>읽는 방법</h2><p>왼쪽에서 슬라이드 화면을 확인하고 오른쪽 해설에서 개념의 배경, 계산 과정, 경제학적 의미를 따라가세요. 이미지를 눌러 확대할 수 있습니다. 추가 설명은 필요한 곳에서 펼쳐 읽을 수 있습니다.</p><details class="further-reading"><summary>더 읽을 자료</summary><ul>{refs}</ul></details></section>{footer('')}</main>'''
     return layout('', '전체 목차', f'투자와 금융자산, 수익률과 위험, 포트폴리오 선택을 {len(slides)}개 슬라이드에 따라 배우는 학습 가이드.', content)
 

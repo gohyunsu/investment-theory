@@ -60,8 +60,11 @@ $$
 공분산행렬이 양의 정부호라면 역행렬이 존재한다. $\mathbf1=(1,1,1)^\top$을 이용해 앞 장의 계수를 계산하면
 
 $$
-A=\mathbf1^\top\Omega^{-1}\mathbf1\simeq85.2798,\quad
-B=\boldsymbol\mu^\top\Omega^{-1}\mathbf1\simeq8.2377,\quad
+A=\mathbf1^\top\Omega^{-1}\mathbf1\simeq85.2798.
+$$
+
+$$
+B=\boldsymbol\mu^\top\Omega^{-1}\mathbf1\simeq8.2377,\qquad
 C=\boldsymbol\mu^\top\Omega^{-1}\boldsymbol\mu\simeq.8399.
 $$
 
@@ -73,7 +76,10 @@ $$
 
 $$
 \gamma=\frac{Am-B}{\Delta},\qquad
-\lambda=\frac{C-Bm}{\Delta},\qquad
+\lambda=\frac{C-Bm}{\Delta}.
+$$
+
+$$
 \mathbf w(m)=\Omega^{-1}(\gamma\boldsymbol\mu+\lambda\mathbf1).
 $$
 
@@ -90,9 +96,11 @@ $$
 $r_f=.05$, $\mathbf e=\boldsymbol\mu-r_f\mathbf1$이라 두자. 공분산으로 길이를 잰 코시-슈바르츠 부등식은 $\mathbf w^\top\mathbf e/\sqrt{\mathbf w^\top\Omega\mathbf w}\le\sqrt{\mathbf e^\top\Omega^{-1}\mathbf e}$를 준다. 등호가 성립하는 방향은 $\mathbf w\propto\Omega^{-1}\mathbf e$다. 이 예시에서 $\mathbf1^\top\Omega^{-1}\mathbf e=B-Ar_f\simeq3.9737>0$이므로 그 방향을 합계 1로 정규화한 $\mathbf w_P=\Omega^{-1}\mathbf e/(B-Ar_f)$가 접점 포트폴리오다. 계산 결과
 
 $$
-\mathbf w_P\simeq(.55536,.27469,.16995)^\top,\quad
-\mu_P\simeq.107708,\quad
-\sigma_P\simeq.120509.
+\mathbf w_P\simeq(.55536,.27469,.16995)^\top.
+$$
+
+$$
+\mu_P\simeq.107708,\qquad \sigma_P\simeq.120509.
 $$
 
 즉 위험자산 안에서 A 55.5%, B 27.5%, C 17.0%를 보유한다. $S_P=(\mu_P-r_f)/\sigma_P\simeq.47887$이며, A의 예상 수익률이 가장 높다는 사실만으로 A를 100% 보유하는 것이 최적이 되지는 않는다. B와 C는 공분산을 통해 조합의 위험을 낮춘다.

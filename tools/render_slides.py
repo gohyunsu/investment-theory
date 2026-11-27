@@ -20,6 +20,8 @@ SOURCES = [
     ("03-two-assets", "03_two-asset-portfolios.pdf"),
     ("04-mean-variance", "04_mean-variance-analysis.pdf"),
     ("05-capm", "05_capital-asset-pricing.pdf"),
+    ("06-goldman-sachs", "06_goldman-sachs.pdf"),
+    ("07-fundamental-valuation", "07_fundamental-valuation-1.pdf"),
 ]
 
 
@@ -33,7 +35,15 @@ def main() -> None:
     destination = Path("assets/slides")
     destination.mkdir(parents=True, exist_ok=True)
     manifest = []
+    requested = set(sys.argv[2:])
+    if requested and requested - {slug for slug, _ in SOURCES}:
+        raise ValueError(f"Unknown chapter: {requested}")
+    previous = Path("assets/slide-manifest.json")
+    if requested and previous.exists():
+        manifest = [item for item in json.loads(previous.read_text(encoding="utf-8")) if item["chapter"] not in requested]
     for slug, name in SOURCES:
+        if requested and slug not in requested:
+            continue
         pdf = source / name
         count = page_count(pdf)
         with tempfile.TemporaryDirectory() as temporary:
@@ -48,7 +58,9 @@ def main() -> None:
                     image.convert("RGB").save(target, "WEBP", quality=88, method=6)
                 manifest.append({"chapter": slug, "page": number, "path": str(target).replace("\\", "/")})
         print(f"{name}: {count} pages")
-    Path("assets/slide-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    order = {slug: index for index, (slug, _) in enumerate(SOURCES)}
+    manifest.sort(key=lambda item: (order[item["chapter"]], item["page"]))
+    previous.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -120,7 +120,6 @@ details p{padding:13px 2px 15px;font-size:14px;color:#3e5361;margin:0!important}
 .card-blue .overview-card-top,.card-blue .card-arrow{color:#356185}
 .card-purple .overview-card-top,.card-purple .card-arrow{color:#68519a}
 .card-rose .overview-card-top,.card-rose .card-arrow{color:#9a5364}
-.card-rose{grid-column:1/-1;min-height:185px}
 .home-note{border-top:1px solid var(--line);padding:35px 0 75px}
 .home-note p{max-width:760px;color:var(--muted);font-size:15px}
 .slide-dialog{width:min(96vw,1700px);max-width:none;max-height:94vh;padding:22px;border:none;border-radius:12px;background:#fff;box-shadow:0 20px 70px rgba(0,0,0,.28)}
