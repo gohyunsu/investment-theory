@@ -1,4 +1,4 @@
-"""Build the public study site from the same slide records as the PDF guide."""
+"""Build the slide-by-slide study site from structured content."""
 from __future__ import annotations
 
 import html

@@ -88,31 +88,48 @@ $$
 
 ## 11. 베이지안 결합식의 유도
 
-알 수 없는 기대수익률 벡터에 정규 prior $\boldsymbol\mu\sim N(\boldsymbol\pi,\tau\Omega)$를 둔다. $\tau>0$는 **평균 추정의 불확실성**을 조절한다. 실현 수익률의 공분산 $\Omega$와 평균에 대한 prior 공분산 $\tau\Omega$는 역할이 다르다. 견해의 오차가 prior와 독립이라고 가정하면, 사후분포의 음의 로그밀도에서 $\boldsymbol\mu$에 의존하는 항은
+알 수 없는 기대수익률 벡터에 정규 prior $\boldsymbol\mu\sim N(\boldsymbol\pi,\tau\Omega)$를 둔다. $\tau>0$는 **평균 추정의 불확실성**을 조절한다. 실현 수익률의 공분산 $\Omega$와 평균에 대한 prior 공분산 $\tau\Omega$는 역할이 다르다. 견해의 오차가 prior와 독립이라고 가정하고, 사후분포의 음의 로그밀도에서 $\boldsymbol\mu$에 의존하는 항을 $\ell(\boldsymbol\mu)$라 두면
 
 $$
-\frac12(\boldsymbol\mu-\boldsymbol\pi)^\top(\tau\Omega)^{-1}(\boldsymbol\mu-\boldsymbol\pi)
-+\frac12(Q-P\boldsymbol\mu)^\top\Sigma_v^{-1}(Q-P\boldsymbol\mu).
+\begin{aligned}
+\ell(\boldsymbol\mu)
+={}&\frac12(\boldsymbol\mu-\boldsymbol\pi)^\top
+(\tau\Omega)^{-1}(\boldsymbol\mu-\boldsymbol\pi)\\
+&+\frac12(Q-P\boldsymbol\mu)^\top
+\Sigma_v^{-1}(Q-P\boldsymbol\mu).
+\end{aligned}
 $$
 
-이를 $\boldsymbol\mu$로 미분해 0으로 놓으면 $[(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P]\boldsymbol\mu=(\tau\Omega)^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}Q$다. 이차식의 헤시안이 양의 정부호이므로 해가 유일하고, 정규분포에서는 사후 최빈값과 평균이 같다.
+이를 $\boldsymbol\mu$로 미분해 0으로 놓으면 왼쪽의 prior와 오른쪽의 견해가 각각 **불확실성의 역행렬로 가중**된다. 두 가중합을
 
 $$
-\boldsymbol\mu_{GS}
-=\left[(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P\right]^{-1}
-\left[(\tau\Omega)^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}Q\right].
+\Lambda=(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P,
 $$
 
-동일한 식을 $\boldsymbol\mu_{GS}=\boldsymbol\pi+\tau\Omega P^\top(P\tau\Omega P^\top+\Sigma_v)^{-1}(Q-P\boldsymbol\pi)$로 쓰면 **새 전망 = 균형 평균 + 견해와 기준점의 차이에 대한 조정**임이 보인다. $\tau$가 작을수록 prior가 강하고, $\Sigma_v$가 작을수록 견해의 영향이 커진다.
+$$
+\mathbf h=(\tau\Omega)^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}Q
+$$
+
+라 쓰면 일계조건은 $\Lambda\boldsymbol\mu=\mathbf h$이고 사후 평균은 $\boldsymbol\mu_{GS}=\Lambda^{-1}\mathbf h$다. $\Lambda$가 양의 정부호이므로 해가 유일하며, 정규분포에서는 사후 최빈값과 평균이 같다. $\Lambda^{-1}$은 사후 공분산이다.
+
+같은 결과를 균형 평균에서 출발하는 형태로도 쓸 수 있다. 조정행렬을 $K=\tau\Omega P^\top(P\tau\Omega P^\top+\Sigma_v)^{-1}$로 정의하면
+
+$$
+\boldsymbol\mu_{GS}=\boldsymbol\pi+K(Q-P\boldsymbol\pi).
+$$
+
+즉 **새 전망 = 균형 평균 + 견해와 기준점의 차이에 대한 조정**이다. $\tau$가 작을수록 prior가 강하고, $\Sigma_v$가 작을수록 견해의 영향이 커진다.
 
 ## 12. 두 견해를 반영한 사후 평균의 계산
 
-앞 예에서 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. A의 14% 절대 견해는 prior의 A 평균 약 12%와 2%포인트 차이가 난다. 한 견해일 때 조정식은
+앞 예에서 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. A의 14% 절대 견해는 prior의 A 평균 약 12%와 2%포인트 차이가 난다. $\mathbf e_A=(1,0,0)^\top$라 두면 한 견해에 대한 조정계수 벡터와 사후 평균은
 
 $$
-\boldsymbol\mu_{GS}-\boldsymbol\pi
-=\frac{\tau\Omega\mathbf e_A}{\tau\Omega_{AA}+.02^2}
-(.14-\pi_A),\qquad \mathbf e_A=(1,0,0)^\top.
+\mathbf k_A=\frac{\tau\Omega\mathbf e_A}{\tau\Omega_{AA}+.02^2}.
+$$
+
+$$
+\boldsymbol\mu_{GS}=\boldsymbol\pi+\mathbf k_A(.14-\pi_A).
 $$
 
 분모는 **prior가 이 견해에 부여한 분산 + 견해 오차분산**이다. A와 공분산이 있는 B·C의 평균도 함께 조정된다. 계산하면 첫 견해의 사후 평균은 약 $(.1241,.1016,.0807)^\top$이다. 두 상대 견해를 함께 넣으면 약 $(.1164,.0957,.0849)^\top$이다. 둘째 견해에서 B와 C의 prior 격차 약 2%포인트가 전망치 1%포인트 쪽으로 움직이는 점을 확인할 수 있다.
@@ -158,8 +175,10 @@ $$
 CAPM의 SML은 $E[R_p]-r_f=\beta_p(E[R_M]-r_f)$다. 실현 표본에서 시장 초과수익을 $x_{m,t}=r_{m,t}-r_{f,t}$, 포트폴리오 초과수익을 $x_{p,t}=r_{p,t}-r_{f,t}$라 하고 절편을 포함해 회귀하면
 
 $$
-x_{p,t}=\alpha_p+\beta_p x_{m,t}+\varepsilon_t,
-\qquad
+x_{p,t}=\alpha_p+\beta_p x_{m,t}+\varepsilon_t.
+$$
+
+$$
 \widehat\alpha_p=\bar x_p-\widehat\beta_p\bar x_m.
 $$
 
@@ -197,10 +216,11 @@ $\gamma>0$이면 시장수익률이 높을수록 기울기가 커지는 **볼록
 같은 $x_t$에 대해 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\gamma\max(x_t,0)+\varepsilon_t$라 놓는다. $x_t<0$에서는 $\max(x_t,0)=0$이므로 예측수익의 기울기는 $\beta$다. $x_t>0$에서는 $(\beta+\gamma)x_t$가 되므로 기울기는 $\beta+\gamma$다.
 
 $$
-\beta_{\mathrm{down}}=\beta,
-\qquad
-\beta_{\mathrm{up}}=\beta+\gamma,
-\qquad
+\beta_{\mathrm{down}}=\beta,\qquad
+\beta_{\mathrm{up}}=\beta+\gamma.
+$$
+
+$$
 \gamma=\beta_{\mathrm{up}}-\beta_{\mathrm{down}}.
 $$
 

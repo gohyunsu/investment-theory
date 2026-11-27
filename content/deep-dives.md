@@ -21,11 +21,15 @@
 연복리 수익률이 모든 만기에 같고 현금흐름이 $CF_t\ge0$인 쿠폰채는 $P(y)=\sum_{t=1}^T CF_t(1+y)^{-t}$다. 각 항을 미분한 뒤 가격으로 나누면 다음의 수정듀레이션이 나온다.
 
 $$
--\frac{P'(y)}{P(y)}=\frac{1}{1+y}\sum_{t=1}^T t\frac{CF_t/(1+y)^t}{P(y)}
-=\frac{D_{\mathrm{Mac}}}{1+y}.
+\omega_t=\frac{CF_t/(1+y)^t}{P(y)}.
 $$
 
-괄호 안의 비중은 각 지급액 현재가치가 채권가격에서 차지하는 몫이며 합이 1이다. 따라서 $D_{\mathrm{Mac}}$은 지급시점의 현재가치 가중평균이다. 테일러 전개로 $\Delta P/P\approx-D_{\mathrm{mod}}\Delta y+\tfrac12[P''(y)/P(y)](\Delta y)^2$다. 일차항은 가격 변화의 방향과 크기를, 이차항은 큰 금리 변화에서 직선 근사가 빗나가는 정도를 설명한다.
+$$
+-\frac{P'(y)}{P(y)}
+=\frac{1}{1+y}\sum_{t=1}^T t\,\omega_t.
+$$
+
+$\omega_t$는 각 지급액의 현재가치가 채권가격에서 차지하는 몫이며 합이 1이다. 따라서 $D_{\mathrm{Mac}}=\sum_t t\omega_t$는 지급시점의 현재가치 가중평균이고, 수정듀레이션은 $D_{\mathrm{mod}}=D_{\mathrm{Mac}}/(1+y)$다. 테일러 전개로 $\Delta P/P\approx-D_{\mathrm{mod}}\Delta y+\tfrac12[P''(y)/P(y)](\Delta y)^2$다. 일차항은 가격 변화의 방향과 크기를, 이차항은 큰 금리 변화에서 직선 근사가 빗나가는 정도를 설명한다.
 
 ## 01-intro/13 | 지급액과 순손익을 구별하기
 
@@ -36,15 +40,21 @@ $$
 옵션의 가격이 기대 주가를 단순 할인한 값이 아닌 이유를 한 기간 복제로 볼 수 있다. 배당·거래비용이 없는 주식의 현재 가격이 $S_0$이고 다음 기간에 $S_u>S_d$의 두 값만 가능하다고 하자. 콜의 지급액은 $C_u=\max(S_u-K,0)$, $C_d=\max(S_d-K,0)$이다. 주식 $\delta$주와 무위험자산 $B$원의 기말 지급을 두 상태에서 각각 맞추면
 
 $$
-\delta S_u+(1+r_f)B=C_u,\qquad
+\delta S_u+(1+r_f)B=C_u.
+$$
+
+$$
 \delta S_d+(1+r_f)B=C_d.
 $$
 
 두 식을 빼서 $\delta=(C_u-C_d)/(S_u-S_d)$를 얻고, 이를 되넣으면 $B=(S_uC_d-S_dC_u)/[(1+r_f)(S_u-S_d)]$다. 두 상태에서 지급액이 콜과 같으므로 무차익 가격은 $C_0=\delta S_0+B$다. 이를 정리하면
 
 $$
-C_0=\frac{\pi^*C_u+(1-\pi^*)C_d}{1+r_f},\qquad
-\pi^*=\frac{(1+r_f)S_0-S_d}{S_u-S_d}.
+\pi^*=\frac{(1+r_f)S_0-S_d}{S_u-S_d},
+$$
+
+$$
+C_0=\frac{\pi^*C_u+(1-\pi^*)C_d}{1+r_f}.
 $$
 
 $S_d<(1+r_f)S_0<S_u$이면 $0<\pi^*<1$이다. $\pi^*$는 실제 상승 확률을 추정한 값이 아니라 **두 자산의 가격과 무차익 조건으로 계산한 가중치**다. 실제 확률이 달라도 동일한 지급액의 복제비용은 같아야 한다.
@@ -158,6 +168,16 @@ $$
 
 둘째 자산의 분산이 더 크면 공분산 전망이 높아질수록 첫째 자산의 최소분산 비중도 높아진다. 두 자산이 비슷하게 움직인다는 정보가 강해질수록 상대적으로 덜 흔들리는 자산에 기댄다는 해석이다. $A$가 작으면 분모가 작아져 비중이 입력 오차에 민감해진다.
 
+## 03-two-assets/16 | 평균·분산 목적식과 기대효용의 연결
+
+기말 부 $W_T=W_0(1+R_p)\sim N(m_W,s_W^2)$이고 투자자의 효용이 $u(W_T)=-\exp(-\gamma W_T)$, $\gamma>0$라고 하자. 정규분포의 지수적률 $E[e^{tW_T}]=e^{tm_W+t^2s_W^2/2}$에 $t=-\gamma$를 대입하면
+
+$$
+E[u(W_T)]=-\exp(-\gamma m_W+\tfrac12\gamma^2s_W^2).
+$$
+
+$m_W=W_0(1+\mu_p)$, $s_W^2=W_0^2\sigma_p^2$다. 음의 지수함수는 지수 안의 값이 작을수록 커지므로 기대효용을 최대화하는 비중은 $\mu_p-(\gamma W_0/2)\sigma_p^2$를 최대화하는 비중과 같다. 따라서 본문의 위험회피계수는 $a=\gamma W_0$다. 정규성과 지수효용 중 하나라도 없으면 일반적으로 이 정확한 등가는 성립하지 않는다.
+
 ## 03-two-assets/21 | 접점 공식의 중간 계산까지 전개하기
 
 슬라이드 20의 접선 조건을 첫째 자산의 비중까지 풀어 보자. $e(w)=e_2+(e_1-e_2)w$, $v(w)=Aw^2+2(c-\sigma_2^2)w+\sigma_2^2$라 두면 $S(w)=e(w)/\sqrt{v(w)}$의 도함수는
@@ -183,13 +203,24 @@ $\mathbf w^\top\Omega\mathbf w=\sum_i\sum_j w_i\sigma_{ij}w_j$를 $w_k$로 미�
 
 실제로 총비중 1을 유지하려면 자산 $k$를 늘린 만큼 다른 자산 $j$를 줄여야 한다. $w_k$를 $\varepsilon$만큼 늘리고 $w_j$를 줄일 때 분산의 일차 변화는 $2\varepsilon[(\Omega\mathbf w)_k-(\Omega\mathbf w)_j]$다. 따라서 제약을 무시한 한계위험 $2(\Omega\mathbf w)_k$와 **예산 제약 아래 교체 거래의 한계위험**은 다르다. 최적화에서 제약식을 함께 미분하는 이유가 여기에 있다.
 
-## 04-mean-variance/8 | $\Delta$가 왜 양수인지
+## 04-mean-variance/8 | $\Delta$와 최소해의 조건
 
 $\Omega$가 양의 정부호이면 $\langle\mathbf x,\mathbf y\rangle=\mathbf x^\top\Omega^{-1}\mathbf y$가 내적을 정의한다. 이 내적에서 $A$와 $C$는 각각 $\mathbf1$과 $\boldsymbol\mu$의 길이 제곱, $B$는 둘 사이의 내적이다. 코시-슈바르츠 부등식은 $B^2\le AC$를 준다. 기대수익률 벡터가 모든 성분에서 같지 않으면 두 벡터가 비례하지 않아 $\Delta=AC-B^2>0$이다.
 
 이를 분산 식에 직접 연결하면 $\Delta/A=(\boldsymbol\mu-\mu_G\mathbf1)^\top\Omega^{-1}(\boldsymbol\mu-\mu_G\mathbf1)$이다. 오른쪽은 모든 자산의 기대수익이 같은 값 $\mu_G$에서 벗어난 정도를 $\Omega^{-1}$로 측정한 제곱 길이다. 이것이 0이면 목표 평균을 바꾸는 독립적인 방향이 사라진다.
 
 평균이 거의 같아 $\Delta$가 0에 가까우면 승수 $\gamma=(Am-B)/\Delta$가 크게 변할 수 있다. 매우 비슷한 예상 평균의 차이로 높은 목표수익을 만들려면 매수와 공매도 비중을 크게 상쇄해야 할 수 있다. 이때 **역행렬 해의 숫자 안정성**과 공매도 가능성을 함께 확인한다.
+
+### 일계조건의 해가 전역 최소인 이유
+
+본문의 해를 $\mathbf w_*$라 하고 같은 비중 합과 목표 평균을 만족하는 다른 비중을 $\mathbf w_*+\mathbf u$라 쓰자. 두 제약 때문에 $\mathbf1^\top\mathbf u=\boldsymbol\mu^\top\mathbf u=0$이다. 분산을 전개하면
+
+$$
+(\mathbf w_*+\mathbf u)^\top\Omega(\mathbf w_*+\mathbf u)
+=\mathbf w_*^\top\Omega\mathbf w_*+\mathbf u^\top\Omega\mathbf u.
+$$
+
+교차항은 일계조건 $\Omega\mathbf w_*=\gamma\boldsymbol\mu+\lambda\mathbf1$ 때문에 0이다. $\Omega$가 양의 정부호이면 $\mathbf u\ne0$에서 마지막 항이 양수이므로 다른 모든 허용 비중은 더 큰 분산을 낸다.
 
 ## 04-mean-variance/9 | 목표수익률의 한계위험
 

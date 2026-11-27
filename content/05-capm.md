@@ -33,8 +33,10 @@
 한 기간 뒤의 주당 가격을 $P_{i,1}$, 그 사이 배당을 $D_{i,1}$이라 하면 오늘 가격 $P_{i,0}$을 기준으로 한 수익률은 $R_i=(P_{i,1}+D_{i,1})/P_{i,0}-1$이다. 따라서
 
 $$
-\mu_i=\frac{E[P_{i,1}+D_{i,1}]}{P_{i,0}}-1,
-\qquad
+\mu_i=\frac{E[P_{i,1}+D_{i,1}]}{P_{i,0}}-1.
+$$
+
+$$
 P_{i,0}=\frac{E[P_{i,1}+D_{i,1}]}{1+\mu_i}.
 $$
 
@@ -45,7 +47,10 @@ $$
 주식 A·B·C의 기대수익률은 각각 12%, 10%, 8%, 표준편차는 16%, 15%, 14%다. 상관계수는 $\rho_{AB}=.4$, $\rho_{AC}=.2$, $\rho_{BC}=.3$이다. $\operatorname{Cov}(R_i,R_j)=\rho_{ij}\sigma_i\sigma_j$를 적용하면
 
 $$
-\boldsymbol\mu=\begin{pmatrix}.12\\.10\\.08\end{pmatrix},\qquad
+\boldsymbol\mu=\begin{pmatrix}.12\\.10\\.08\end{pmatrix}.
+$$
+
+$$
 \Omega=\begin{pmatrix}
 .0256&.0096&.00448\\
 .0096&.0225&.0063\\
@@ -64,7 +69,10 @@ A=\mathbf1^\top\Omega^{-1}\mathbf1\simeq85.2798.
 $$
 
 $$
-B=\boldsymbol\mu^\top\Omega^{-1}\mathbf1\simeq8.2377,\qquad
+B=\boldsymbol\mu^\top\Omega^{-1}\mathbf1\simeq8.2377.
+$$
+
+$$
 C=\boldsymbol\mu^\top\Omega^{-1}\boldsymbol\mu\simeq.8399.
 $$
 
@@ -116,8 +124,10 @@ $$
 전체 계좌 중 $y$를 접점 조합에 넣고 $1-y$를 무위험자산에 넣으면 $R_c=(1-y)r_f+yR_P$이다. $y\ge0$에서 $\mu_c=r_f+y(\mu_P-r_f)$, $\sigma_c=y\sigma_P$이므로
 
 $$
-\mu_c=.05+\frac{.107708-.05}{.120509}\sigma_c
-\simeq.05+.47887\sigma_c.
+\begin{aligned}
+\mu_c&=.05+\frac{.107708-.05}{.120509}\sigma_c\\
+&\simeq.05+.47887\sigma_c.
+\end{aligned}
 $$
 
 모든 투자자가 같은 **위험자산 내부 비중** $\mathbf w_P$를 쓰고, 위험 선호에 따라 $y$를 고르는 것이 무위험자산과 접점 포트폴리오의 두 펀드 분리다. 예를 들어 $y=.5$이면 전체 계좌에서 A의 비중은 $.5(.55536)\simeq27.77\%$다.
@@ -215,8 +225,10 @@ CAPM은 **기대수익률**에 관한 균형식이다. 실제 기간수익률에
 앞의 분해에서 $r_f$가 확정되어 있고 $\operatorname{Cov}(\varepsilon_i,R_M)=0$이면 분산의 교차항 $2\beta_i\operatorname{Cov}(R_M,\varepsilon_i)$가 0이다. 또 $\beta_i=\rho_{iM}\sigma_i/\sigma_M$이므로
 
 $$
-\sigma_i^2=\beta_i^2\sigma_M^2+\sigma_{\varepsilon_i}^2,
-\qquad
+\sigma_i^2=\beta_i^2\sigma_M^2+\sigma_{\varepsilon_i}^2.
+$$
+
+$$
 R_{\mathrm{reg},i}^2\equiv\frac{\beta_i^2\sigma_M^2}{\sigma_i^2}
 =\rho_{iM}^2.
 $$
@@ -249,23 +261,29 @@ $$
 
 ## 30. 두 가격선의 식과 적용 범위
 
-시장의 기대수익률을 $\mu_M$, 표준편차를 $\sigma_M$라 하면 CML과 SML은 각각
+시장의 기대수익률을 $\mu_M$, 표준편차를 $\sigma_M$라 하면 효율적 계좌에 적용하는 CML은
 
 $$
-\underbrace{\mu_c=r_f+\frac{\mu_M-r_f}{\sigma_M}\sigma_c}_{\text{CML: 효율적 계좌}},
-\qquad
-\underbrace{\mu_i=r_f+\beta_i(\mu_M-r_f)}_{\text{SML: 모든 자산}}.
+\mu_c=r_f+\frac{\mu_M-r_f}{\sigma_M}\sigma_c.
 $$
 
-CML의 기울기는 **총위험 한 단위당** 시장 위험프리미엄이고, SML의 기울기는 **beta 한 단위당** 시장 위험프리미엄이다. CML은 효율적 계좌의 위험·수익 관계를, SML은 개별 주식을 포함한 모든 자산과 포트폴리오의 균형 기대수익률을 나타낸다.
+개별 주식을 포함한 모든 자산과 포트폴리오의 균형 기대수익률을 나타내는 SML은
+
+$$
+\mu_i=r_f+\beta_i(\mu_M-r_f).
+$$
+
+CML의 기울기는 **총위험 한 단위당** 시장 위험프리미엄이고, SML의 기울기는 **beta 한 단위당** 시장 위험프리미엄이다. 같은 시장 위험프리미엄이지만 가로축과 적용 대상이 다르다.
 
 ## 31. 효율적 계좌에서 CML과 SML이 일치하는지
 
 효율적 계좌 $C$에 전체 재산의 $y\ge0$을 시장포트폴리오에 넣으면 $R_C=(1-y)r_f+yR_M$이다. 따라서 $\sigma_C=y\sigma_M$이고 $\operatorname{Cov}(R_C,R_M)=y\sigma_M^2$이므로 $\beta_C=y=\sigma_C/\sigma_M$다. 이를 SML에 넣으면
 
 $$
-\mu_C=r_f+\beta_C(\mu_M-r_f)
-=r_f+\frac{\sigma_C}{\sigma_M}(\mu_M-r_f),
+\begin{aligned}
+\mu_C&=r_f+\beta_C(\mu_M-r_f)\\
+&=r_f+\frac{\sigma_C}{\sigma_M}(\mu_M-r_f),
+\end{aligned}
 $$
 
 곧 CML 식을 얻는다. 두 직선은 효율적 계좌에 대해 **같은 균형 기대수익률**을 준다. $y<0$인 시장 공매도 계좌에는 $\sigma_C=|y|\sigma_M$이므로 beta의 부호를 남기는 SML과 표준편차만 쓰는 CML의 위쪽 가지를 같은 식으로 읽지 않는다.

@@ -26,22 +26,29 @@
 <p>쿠폰채는 여러 날짜의 지급액을 더한 것이므로 각 현금흐름에 같은 논리를 적용해 가중평균한다. 다만 듀레이션은 작은 금리 변화의 <strong>일차 근사</strong>다. 변화 폭이 커지면 가격 곡선의 굽음, 곧 컨벡시티를 고려해야 한다. 채권을 만기까지 보유할 계획이라도 중간에 팔거나 담보로 쓸 가능성이 있다면 시가 변동은 중요하다.</p>
 <p>연복리 수익률이 모든 만기에 같고 현금흐름이 $CF_t\ge0$인 쿠폰채는 $P(y)=\sum_{t=1}^T CF_t(1+y)^{-t}$다. 각 항을 미분한 뒤 가격으로 나누면 다음의 수정듀레이션이 나온다.</p>
 <p>$$
--\frac{P'(y)}{P(y)}=\frac{1}{1+y}\sum_{t=1}^T t\frac{CF_t/(1+y)^t}{P(y)}
-=\frac{D_{\mathrm{Mac}}}{1+y}.
+\omega_t=\frac{CF_t/(1+y)^t}{P(y)}.
 $$</p>
-<p>괄호 안의 비중은 각 지급액 현재가치가 채권가격에서 차지하는 몫이며 합이 1이다. 따라서 $D_{\mathrm{Mac}}$은 지급시점의 현재가치 가중평균이다. 테일러 전개로 $\Delta P/P\approx-D_{\mathrm{mod}}\Delta y+\tfrac12[P''(y)/P(y)](\Delta y)^2$다. 일차항은 가격 변화의 방향과 크기를, 이차항은 큰 금리 변화에서 직선 근사가 빗나가는 정도를 설명한다.</p></details><details class="case-note"><summary>쿠폰율과 매입 수익률의 차이</summary><p>액면 100, 1년 뒤 쿠폰 5와 원금 100을 주는 채권을 95에 샀다면 만기까지 보유할 때 약정 지급액 105를 받는다. 단순 만기수익률은 $105/95-1\simeq10.53\%$다. 쿠폰율 5%는 <strong>액면 대비 쿠폰</strong>이고, 투자 수익률은 <strong>실제 매입가격 대비 총지급액</strong>을 사용한다. 부도나 매매비용이 없다는 조건도 함께 적어야 한다.</p></details></div></div></section><section class="slide" id="s12" data-slide="12"><div class="slide-heading"><span class="slide-index">01 / 12</span><h2>금리 그래프의 독해</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/01-intro-12.webp" data-zoom-label="투자와 금융자산 · 슬라이드 12" aria-label="슬라이드 12 이미지 확대"><img src="../assets/slides/01-intro-12.webp" alt="투자와 금융자산 슬라이드 12: 금리 그래프의 독해" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 12</figcaption></figure><div class="explanation"><p>국가별 10년물 금리에는 향후 단기금리 경로에 대한 예상과 긴 만기의 채권을 보유하는 데 필요한 <strong>기간 프리미엄</strong>이 담긴다. 물가 기대, 성장 전망, 안전자산 수요가 두 요소를 움직인다.</p>
+<p>$$
+-\frac{P'(y)}{P(y)}
+=\frac{1}{1+y}\sum_{t=1}^T t\,\omega_t.
+$$</p>
+<p>$\omega_t$는 각 지급액의 현재가치가 채권가격에서 차지하는 몫이며 합이 1이다. 따라서 $D_{\mathrm{Mac}}=\sum_t t\omega_t$는 지급시점의 현재가치 가중평균이고, 수정듀레이션은 $D_{\mathrm{mod}}=D_{\mathrm{Mac}}/(1+y)$다. 테일러 전개로 $\Delta P/P\approx-D_{\mathrm{mod}}\Delta y+\tfrac12[P''(y)/P(y)](\Delta y)^2$다. 일차항은 가격 변화의 방향과 크기를, 이차항은 큰 금리 변화에서 직선 근사가 빗나가는 정도를 설명한다.</p></details><details class="case-note"><summary>쿠폰율과 매입 수익률의 차이</summary><p>액면 100, 1년 뒤 쿠폰 5와 원금 100을 주는 채권을 95에 샀다면 만기까지 보유할 때 약정 지급액 105를 받는다. 단순 만기수익률은 $105/95-1\simeq10.53\%$다. 쿠폰율 5%는 <strong>액면 대비 쿠폰</strong>이고, 투자 수익률은 <strong>실제 매입가격 대비 총지급액</strong>을 사용한다. 부도나 매매비용이 없다는 조건도 함께 적어야 한다.</p></details></div></div></section><section class="slide" id="s12" data-slide="12"><div class="slide-heading"><span class="slide-index">01 / 12</span><h2>금리 그래프의 독해</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/01-intro-12.webp" data-zoom-label="투자와 금융자산 · 슬라이드 12" aria-label="슬라이드 12 이미지 확대"><img src="../assets/slides/01-intro-12.webp" alt="투자와 금융자산 슬라이드 12: 금리 그래프의 독해" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 12</figcaption></figure><div class="explanation"><p>국가별 10년물 금리에는 향후 단기금리 경로에 대한 예상과 긴 만기의 채권을 보유하는 데 필요한 <strong>기간 프리미엄</strong>이 담긴다. 물가 기대, 성장 전망, 안전자산 수요가 두 요소를 움직인다.</p>
 <p>2000~2009년 그림에서 한국 10년물 금리는 대체로 미국보다 높고 일본은 낮다. 2008년 전후 미국 금리의 하락은 경기 전망과 통화정책 변화가 장기채 가격에 반영된 사례다. 국가 간 수익률을 투자 성과로 비교할 때는 앞 슬라이드의 환율 변환과 채권의 만기·신용위험을 함께 적용한다.</p></div></div></section><section class="slide" id="s13" data-slide="13"><div class="slide-heading"><span class="slide-index">01 / 13</span><h2>파생상품의 핵심 역할</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/01-intro-13.webp" data-zoom-label="투자와 금융자산 · 슬라이드 13" aria-label="슬라이드 13 이미지 확대"><img src="../assets/slides/01-intro-13.webp" alt="투자와 금융자산 슬라이드 13: 파생상품의 핵심 역할" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 13</figcaption></figure><div class="explanation"><p>선도·선물은 미래 거래가격을 오늘 정하고, 옵션은 정해진 가격에 사고팔 수 있는 권리를 제공한다. 콜옵션의 만기 지급액은 $\max(S_T-K,0)$, 풋옵션은 $\max(K-S_T,0)$다. 단순한 두 상태 모형에서는 같은 만기 지급액을 만드는 주식·무위험자산 조합의 비용이 옵션가격을 정한다.</p>
 <p>국내의 코스피200 선물은 지수 노출을 조절하는 구체적 예다. 주식 포트폴리오를 팔지 않고 선물의 매도 포지션으로 시장 하락에 대한 민감도를 줄일 수 있다. 다만 헤지 대상과 선물 기초지수의 차이, 증거금, 만기 교체 비용이 남는다.</p><details class="deep-note"><summary>지급액과 순손익을 구별하기</summary><p>행사가격 $K=100$인 콜옵션을 프리미엄 8에 샀다면 만기 주가 $S_T=120$에서 지급액은 20이지만 프리미엄을 뺀 만기 단순 순손익은 12다. $S_T=80$이면 행사하지 않아 지급액은 0이고 프리미엄 8을 잃는다. <strong>지급액</strong> $\max(S_T-K,0)$과 <strong>초기 비용을 반영한 손익</strong>을 구분해야 손익분기점을 정확히 읽을 수 있다.</p>
 <p>선물 매도 헤지는 보유 주식의 시장 하락 손실을 일부 상쇄할 수 있지만, 주식 포트폴리오와 선물의 기초지수가 정확히 같이 움직인다는 보장은 없다. 헤지를 설계할 때는 계약 승수, 포트폴리오의 지수 민감도, 만기, 증거금 유동성을 함께 정한다.</p>
 <p>옵션의 가격이 기대 주가를 단순 할인한 값이 아닌 이유를 한 기간 복제로 볼 수 있다. 배당·거래비용이 없는 주식의 현재 가격이 $S_0$이고 다음 기간에 $S_u&gt;S_d$의 두 값만 가능하다고 하자. 콜의 지급액은 $C_u=\max(S_u-K,0)$, $C_d=\max(S_d-K,0)$이다. 주식 $\delta$주와 무위험자산 $B$원의 기말 지급을 두 상태에서 각각 맞추면</p>
 <p>$$
-\delta S_u+(1+r_f)B=C_u,\qquad
+\delta S_u+(1+r_f)B=C_u.
+$$</p>
+<p>$$
 \delta S_d+(1+r_f)B=C_d.
 $$</p>
 <p>두 식을 빼서 $\delta=(C_u-C_d)/(S_u-S_d)$를 얻고, 이를 되넣으면 $B=(S_uC_d-S_dC_u)/[(1+r_f)(S_u-S_d)]$다. 두 상태에서 지급액이 콜과 같으므로 무차익 가격은 $C_0=\delta S_0+B$다. 이를 정리하면</p>
 <p>$$
-C_0=\frac{\pi^*C_u+(1-\pi^*)C_d}{1+r_f},\qquad
-\pi^*=\frac{(1+r_f)S_0-S_d}{S_u-S_d}.
+\pi^*=\frac{(1+r_f)S_0-S_d}{S_u-S_d},
+$$</p>
+<p>$$
+C_0=\frac{\pi^*C_u+(1-\pi^*)C_d}{1+r_f}.
 $$</p>
 <p>$S_d&lt;(1+r_f)S_0&lt;S_u$이면 $0&lt;\pi^*&lt;1$이다. $\pi^*$는 실제 상승 확률을 추정한 값이 아니라 <strong>두 자산의 가격과 무차익 조건으로 계산한 가중치</strong>다. 실제 확률이 달라도 동일한 지급액의 복제비용은 같아야 한다.</p>
 <p>예를 들어 $S_0=100$, $(S_u,S_d)=(120,80)$, $K=100$, $r_f=5\%$이면 $(C_u,C_d)=(20,0)$, $\delta=.5$, $B=-38.095$다. 콜 한 개는 주식 반 주를 사고 약 38.095를 빌린 포지션과 두 상태에서 같은 지급액을 내므로 $C_0=50-38.095\simeq11.905$다. 같은 값이 $\pi^*=.625$를 써서 $[.625(20)+.375(0)]/1.05$로도 나온다.</p></details><details class="case-note"><summary>선물 증거금과 계약 규모의 차이</summary><p>코스피200 선물은 지수 변화에 따른 손익을 주는 계약이다. 처음에 기초 주식 전체의 매입대금을 내지 않아도 지수가 반대 방향으로 움직이면 계약 규모에 비례한 손실이 난다. 증거금은 거래 이행을 위한 담보이며, 손실 규모는 기초지수의 변동과 계약 규모에 달려 있다. 주식 1억원의 시장 노출을 줄이려고 선물을 매도했다면 계약 수량과 기존 포트폴리오의 지수 민감도를 함께 계산해야 한다.</p></details></div></div></section><section class="slide" id="s14" data-slide="14"><div class="slide-heading"><span class="slide-index">01 / 14</span><h2>소비와 저축에서 투자로</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/01-intro-14.webp" data-zoom-label="투자와 금융자산 · 슬라이드 14" aria-label="슬라이드 14 이미지 확대"><img src="../assets/slides/01-intro-14.webp" alt="투자와 금융자산 슬라이드 14: 소비와 저축에서 투자로" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 14</figcaption></figure><div class="explanation"><p>오늘 100을 투자해 1년 뒤 110을 받으면 명목 수익률은 10%다. 같은 기간 물가도 10% 상승했다면 구매력은 그대로다. 미래 소비를 목표로 할 때는 명목 금액을 해당 시점의 물가 수준으로 환산한다.</p>

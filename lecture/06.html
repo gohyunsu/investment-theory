@@ -41,22 +41,34 @@ $$</p>
 <p>$$
 \Sigma_v=\begin{pmatrix}.005^2&amp;0\\0&amp;.003^2\end{pmatrix}.
 $$</p>
-<p>견해 간 오차가 상관되어 있다면 $\Sigma_v$의 비대각 성분도 지정해야 한다. 작은 표준오차는 그 견해에 <strong>높은 신뢰도</strong>를 부여한다.</p></div></div></section><section class="slide" id="s11" data-slide="11"><div class="slide-heading"><span class="slide-index">06 / 11</span><h2>베이지안 결합식의 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-11.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 11" aria-label="슬라이드 11 이미지 확대"><img src="../assets/slides/06-goldman-sachs-11.webp" alt="Black–Litterman과 성과평가 슬라이드 11: 베이지안 결합식의 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 11</figcaption></figure><div class="explanation"><p>알 수 없는 기대수익률 벡터에 정규 prior $\mathbf\mu\sim N(\mathbf\pi,\tau\Omega)$를 둔다. $\tau&gt;0$는 <strong>평균 추정의 불확실성</strong>을 조절한다. 실현 수익률의 공분산 $\Omega$와 평균에 대한 prior 공분산 $\tau\Omega$는 역할이 다르다. 견해의 오차가 prior와 독립이라고 가정하면, 사후분포의 음의 로그밀도에서 $\mathbf\mu$에 의존하는 항은</p>
+<p>견해 간 오차가 상관되어 있다면 $\Sigma_v$의 비대각 성분도 지정해야 한다. 작은 표준오차는 그 견해에 <strong>높은 신뢰도</strong>를 부여한다.</p></div></div></section><section class="slide" id="s11" data-slide="11"><div class="slide-heading"><span class="slide-index">06 / 11</span><h2>베이지안 결합식의 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-11.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 11" aria-label="슬라이드 11 이미지 확대"><img src="../assets/slides/06-goldman-sachs-11.webp" alt="Black–Litterman과 성과평가 슬라이드 11: 베이지안 결합식의 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 11</figcaption></figure><div class="explanation"><p>알 수 없는 기대수익률 벡터에 정규 prior $\mathbf\mu\sim N(\mathbf\pi,\tau\Omega)$를 둔다. $\tau&gt;0$는 <strong>평균 추정의 불확실성</strong>을 조절한다. 실현 수익률의 공분산 $\Omega$와 평균에 대한 prior 공분산 $\tau\Omega$는 역할이 다르다. 견해의 오차가 prior와 독립이라고 가정하고, 사후분포의 음의 로그밀도에서 $\mathbf\mu$에 의존하는 항을 $\ell(\mathbf\mu)$라 두면</p>
 <p>$$
-\frac12(\mathbf\mu-\mathbf\pi)^\top(\tau\Omega)^{-1}(\mathbf\mu-\mathbf\pi)
-+\frac12(Q-P\mathbf\mu)^\top\Sigma_v^{-1}(Q-P\mathbf\mu).
+\begin{aligned}
+\ell(\mathbf\mu)
+={}&amp;\frac12(\mathbf\mu-\mathbf\pi)^\top
+(\tau\Omega)^{-1}(\mathbf\mu-\mathbf\pi)\\
+&amp;+\frac12(Q-P\mathbf\mu)^\top
+\Sigma_v^{-1}(Q-P\mathbf\mu).
+\end{aligned}
 $$</p>
-<p>이를 $\mathbf\mu$로 미분해 0으로 놓으면 $[(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P]\mathbf\mu=(\tau\Omega)^{-1}\mathbf\pi+P^\top\Sigma_v^{-1}Q$다. 이차식의 헤시안이 양의 정부호이므로 해가 유일하고, 정규분포에서는 사후 최빈값과 평균이 같다.</p>
+<p>이를 $\mathbf\mu$로 미분해 0으로 놓으면 왼쪽의 prior와 오른쪽의 견해가 각각 <strong>불확실성의 역행렬로 가중</strong>된다. 두 가중합을</p>
 <p>$$
-\mathbf\mu_{GS}
-=\left[(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P\right]^{-1}
-\left[(\tau\Omega)^{-1}\mathbf\pi+P^\top\Sigma_v^{-1}Q\right].
+\Lambda=(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P,
 $$</p>
-<p>동일한 식을 $\mathbf\mu_{GS}=\mathbf\pi+\tau\Omega P^\top(P\tau\Omega P^\top+\Sigma_v)^{-1}(Q-P\mathbf\pi)$로 쓰면 <strong>새 전망 = 균형 평균 + 견해와 기준점의 차이에 대한 조정</strong>임이 보인다. $\tau$가 작을수록 prior가 강하고, $\Sigma_v$가 작을수록 견해의 영향이 커진다.</p></div></div></section><section class="slide" id="s12" data-slide="12"><div class="slide-heading"><span class="slide-index">06 / 12</span><h2>두 견해를 반영한 사후 평균의 계산</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-12.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 12" aria-label="슬라이드 12 이미지 확대"><img src="../assets/slides/06-goldman-sachs-12.webp" alt="Black–Litterman과 성과평가 슬라이드 12: 두 견해를 반영한 사후 평균의 계산" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 12</figcaption></figure><div class="explanation"><p>앞 예에서 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. A의 14% 절대 견해는 prior의 A 평균 약 12%와 2%포인트 차이가 난다. 한 견해일 때 조정식은</p>
 <p>$$
-\mathbf\mu_{GS}-\mathbf\pi
-=\frac{\tau\Omega\mathbf e_A}{\tau\Omega_{AA}+.02^2}
-(.14-\pi_A),\qquad \mathbf e_A=(1,0,0)^\top.
+\mathbf h=(\tau\Omega)^{-1}\mathbf\pi+P^\top\Sigma_v^{-1}Q
+$$</p>
+<p>라 쓰면 일계조건은 $\Lambda\mathbf\mu=\mathbf h$이고 사후 평균은 $\mathbf\mu_{GS}=\Lambda^{-1}\mathbf h$다. $\Lambda$가 양의 정부호이므로 해가 유일하며, 정규분포에서는 사후 최빈값과 평균이 같다. $\Lambda^{-1}$은 사후 공분산이다.</p>
+<p>같은 결과를 균형 평균에서 출발하는 형태로도 쓸 수 있다. 조정행렬을 $K=\tau\Omega P^\top(P\tau\Omega P^\top+\Sigma_v)^{-1}$로 정의하면</p>
+<p>$$
+\mathbf\mu_{GS}=\mathbf\pi+K(Q-P\mathbf\pi).
+$$</p>
+<p>즉 <strong>새 전망 = 균형 평균 + 견해와 기준점의 차이에 대한 조정</strong>이다. $\tau$가 작을수록 prior가 강하고, $\Sigma_v$가 작을수록 견해의 영향이 커진다.</p></div></div></section><section class="slide" id="s12" data-slide="12"><div class="slide-heading"><span class="slide-index">06 / 12</span><h2>두 견해를 반영한 사후 평균의 계산</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-12.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 12" aria-label="슬라이드 12 이미지 확대"><img src="../assets/slides/06-goldman-sachs-12.webp" alt="Black–Litterman과 성과평가 슬라이드 12: 두 견해를 반영한 사후 평균의 계산" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 12</figcaption></figure><div class="explanation"><p>앞 예에서 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. A의 14% 절대 견해는 prior의 A 평균 약 12%와 2%포인트 차이가 난다. $\mathbf e_A=(1,0,0)^\top$라 두면 한 견해에 대한 조정계수 벡터와 사후 평균은</p>
+<p>$$
+\mathbf k_A=\frac{\tau\Omega\mathbf e_A}{\tau\Omega_{AA}+.02^2}.
+$$</p>
+<p>$$
+\mathbf\mu_{GS}=\mathbf\pi+\mathbf k_A(.14-\pi_A).
 $$</p>
 <p>분모는 <strong>prior가 이 견해에 부여한 분산 + 견해 오차분산</strong>이다. A와 공분산이 있는 B·C의 평균도 함께 조정된다. 계산하면 첫 견해의 사후 평균은 약 $(.1241,.1016,.0807)^\top$이다. 두 상대 견해를 함께 넣으면 약 $(.1164,.0957,.0849)^\top$이다. 둘째 견해에서 B와 C의 prior 격차 약 2%포인트가 전망치 1%포인트 쪽으로 움직이는 점을 확인할 수 있다.</p></div></div></section><section class="slide" id="s13" data-slide="13"><div class="slide-heading"><span class="slide-index">06 / 13</span><h2>새 평균에서 접점 비중을 다시 구하기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-13.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 13" aria-label="슬라이드 13 이미지 확대"><img src="../assets/slides/06-goldman-sachs-13.webp" alt="Black–Litterman과 성과평가 슬라이드 13: 새 평균에서 접점 비중을 다시 구하기" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 13</figcaption></figure><div class="explanation"><p>사후 평균을 얻은 뒤에는 앞 장의 접점 문제로 돌아간다. $\mathbf e_{GS}=\mathbf\mu_{GS}-r_f\mathbf1$라 하면 위험자산 내부의 접점 비중은</p>
 <p>$$
@@ -71,8 +83,9 @@ $$</p>
 <p>지수를 설명변수로 한 단순회귀의 $R^2=\rho_{pb}^2$도 지수와의 동조성을 보여 주지만, 추적오차와 동일하지 않다. $R_p=2R_b$라면 $R^2=1$인데 $TE=\sigma_b$다. 복제의 정확성을 평가할 때는 평균 활동수익률(비용에 따른 지속적 괴리), $TE$, $R^2$를 각각 읽는다. 벤치마크 지수에 포함되지 않은 운용 제약이나 비용도 추적 차이를 만든다.</p></div></div></section><section class="slide" id="s17" data-slide="17"><div class="slide-heading"><span class="slide-index">06 / 17</span><h2>Sharpe ratio: 총위험 대비 보상</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-17.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 17" aria-label="슬라이드 17 이미지 확대"><img src="../assets/slides/06-goldman-sachs-17.webp" alt="Black–Litterman과 성과평가 슬라이드 17: Sharpe ratio: 총위험 대비 보상" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 17</figcaption></figure><div class="explanation"><p>같은 기간의 실현 자료로 $\widehat{SR}_p=(\bar r_p-\bar r_f)/s_p$를 계산한다. 분모 $s_p$는 <strong>총수익률의 표준편차</strong>다. 앞 장의 CML에서는 효율적 계좌가 주어진 총위험에서 가장 높은 기대수익을 제공하므로, 같은 기준의 계좌와 기간을 비교할 때 Sharpe ratio가 유용하다.</p>
 <p>다만 큰 Sharpe ratio만으로 종목 선택 능력을 분리할 수는 없다. 차입, 옵션처럼 비선형인 수익, 평가가격의 평활화도 분자의 평균과 분모의 표준편차를 바꾼다. 표본이 짧거나 수익률에 자기상관이 있으면 추정 불확실성을 함께 고려한다.</p></div></div></section><section class="slide" id="s18" data-slide="18"><div class="slide-heading"><span class="slide-index">06 / 18</span><h2>Jensen의 alpha: 시장위험을 감안한 초과수익</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-18.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 18" aria-label="슬라이드 18 이미지 확대"><img src="../assets/slides/06-goldman-sachs-18.webp" alt="Black–Litterman과 성과평가 슬라이드 18: Jensen의 alpha: 시장위험을 감안한 초과수익" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 18</figcaption></figure><div class="explanation"><p>CAPM의 SML은 $E[R_p]-r_f=\beta_p(E[R_M]-r_f)$다. 실현 표본에서 시장 초과수익을 $x_{m,t}=r_{m,t}-r_{f,t}$, 포트폴리오 초과수익을 $x_{p,t}=r_{p,t}-r_{f,t}$라 하고 절편을 포함해 회귀하면</p>
 <p>$$
-x_{p,t}=\alpha_p+\beta_p x_{m,t}+\varepsilon_t,
-\qquad
+x_{p,t}=\alpha_p+\beta_p x_{m,t}+\varepsilon_t.
+$$</p>
+<p>$$
 \widehat\alpha_p=\bar x_p-\widehat\beta_p\bar x_m.
 $$</p>
 <p>회귀의 정규방정식에서 잔차 평균이 0이므로 두 번째 식이 나온다. $\widehat\alpha_p&gt;0$은 <strong>그 표본의 시장 beta로 설명한 평균을 웃돌았다</strong>는 뜻이다. 그림에서 SML 위의 A와 아래의 B는 이러한 비교를 나타낸다. 유의한 능력인지 판단하려면 추정오차, 선택한 시장지수, 위험요인의 누락도 검토해야 한다.</p></div></div></section><section class="slide" id="s19" data-slide="19"><div class="slide-heading"><span class="slide-index">06 / 19</span><h2>Information ratio: 활동위험 대비 활동수익</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-19.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 19" aria-label="슬라이드 19 이미지 확대"><img src="../assets/slides/06-goldman-sachs-19.webp" alt="Black–Litterman과 성과평가 슬라이드 19: Information ratio: 활동위험 대비 활동수익" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 19</figcaption></figure><div class="explanation"><p>같은 벤치마크 $b$를 기준으로 $a_t=r_{p,t}-r_{b,t}$라 정의하면 $\widehat{IR}=\bar a/s_a$다. 포트폴리오와 지수의 비중 차이를 $\mathbf d=\mathbf w_p-\mathbf w_b$라 하고 같은 자산집합의 수익률을 사용하면 $R_p-R_b=\mathbf d^\top\mathbf R$이므로</p>
@@ -91,10 +104,10 @@ $$</p>
 $$</p>
 <p>$\gamma&gt;0$이면 시장수익률이 높을수록 기울기가 커지는 <strong>볼록한 수익률 관계</strong>다. 상승 전에 시장 노출을 키우고 하락 전에 줄이는 운용과 일치할 수 있다. 그러나 옵션 보유 같은 정적인 비선형 노출도 볼록성을 만들 수 있으므로 회귀계수만으로 시점 선택 능력을 확정할 수 없다.</p></div></div></section><section class="slide" id="s21" data-slide="21"><div class="slide-heading"><span class="slide-index">06 / 21</span><h2>Henriksson–Merton: 상승·하락 구간의 두 beta</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-21.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 21" aria-label="슬라이드 21 이미지 확대"><img src="../assets/slides/06-goldman-sachs-21.webp" alt="Black–Litterman과 성과평가 슬라이드 21: Henriksson–Merton: 상승·하락 구간의 두 beta" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 21</figcaption></figure><div class="explanation"><p>같은 $x_t$에 대해 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\gamma\max(x_t,0)+\varepsilon_t$라 놓는다. $x_t&lt;0$에서는 $\max(x_t,0)=0$이므로 예측수익의 기울기는 $\beta$다. $x_t&gt;0$에서는 $(\beta+\gamma)x_t$가 되므로 기울기는 $\beta+\gamma$다.</p>
 <p>$$
-\beta_{\mathrm{down}}=\beta,
-\qquad
-\beta_{\mathrm{up}}=\beta+\gamma,
-\qquad
+\beta_{\mathrm{down}}=\beta,\qquad
+\beta_{\mathrm{up}}=\beta+\gamma.
+$$</p>
+<p>$$
 \gamma=\beta_{\mathrm{up}}-\beta_{\mathrm{down}}.
 $$</p>
 <p>$\gamma&gt;0$이면 시장 초과수익이 양수인 구간에서 beta가 더 크다. 절단점 $x=0$은 <strong>시장수익률이 무위험 수익률과 같아지는 지점</strong>이며, 단순히 달력상 상승장·하락장을 나누는 기준과 같지 않을 수 있다. 검정에는 표본 크기와 비선형 상품 노출을 함께 고려한다.</p></div></div></section><section class="slide" id="s22" data-slide="22"><div class="slide-heading"><span class="slide-index">06 / 22</span><h2>다음 단계: 현금흐름 전망과 가치평가</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-22.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 22" aria-label="슬라이드 22 이미지 확대"><img src="../assets/slides/06-goldman-sachs-22.webp" alt="Black–Litterman과 성과평가 슬라이드 22: 다음 단계: 현금흐름 전망과 가치평가" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 22</figcaption></figure><div class="explanation"><p>여기까지는 미래 수익률의 평균과 공분산을 입력으로 포트폴리오를 선택했다. 기업 분석에서는 <strong>미래에 얼마가 지급되는지</strong>와 <strong>그 지급액에 어떤 할인율을 적용하는지</strong>를 따로 추정한다. 일정 성장 배당의 단순한 예에서 $D_t=D_1(1+g)^{t-1}$, 요구수익률 $r&gt;g$라면 등비급수로</p>

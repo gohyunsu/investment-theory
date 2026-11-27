@@ -86,6 +86,9 @@ gain_6 = (.004 * omega_5[0][0]) / (.004 * omega_5[0][0] + .02**2)
 assert math.isclose(pi_6[0] + gain_6 * (.14 - pi_6[0]), .12406859, abs_tol=1e-7)
 assert math.isclose(81000 / 3841, 21.09, abs_tol=.01)
 assert math.isclose(58994 / 165751, .356, abs_tol=.001)
+assert round(3.93 * 64118, -2) == 252000
+assert round(21.09 * (11.04 / 17.03) * 6561, -2) == 89700
+assert round(2.07 * (3.93 / 1.66) * 64118, -2) == 314200
 book_value, roe, cost, growth = 100, .15, .10, .06
 price = book_value * (roe - growth) / (cost - growth)
 assets_in_place = book_value * roe / cost

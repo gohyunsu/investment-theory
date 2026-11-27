@@ -21,7 +21,10 @@
 $n$개 자산의 기대수익률을 열벡터 $\boldsymbol\mu=(\mu_1,\ldots,\mu_n)^\top$, 비중을 $\mathbf w=(w_1,\ldots,w_n)^\top$로 쓴다. 전치 $\mathbf w^\top$는 $n\times1$ 열벡터를 $1\times n$ 행벡터로 바꾼다. 그러므로 행벡터와 열벡터의 곱은 하나의 숫자인 내적이 된다.
 
 $$
-\mu_p=\mathbf w^\top\boldsymbol\mu=\sum_{i=1}^n w_i\mu_i,\qquad
+\mu_p=\mathbf w^\top\boldsymbol\mu=\sum_{i=1}^n w_i\mu_i.
+$$
+
+$$
 \mathbf 1^\top\mathbf w=\sum_{i=1}^n w_i=1.
 $$
 
@@ -38,8 +41,10 @@ $$
 $$
 
 $$
-\sigma_p^2=\sum_{i=1}^3w_i^2\sigma_i^2
-+2w_1w_2\sigma_{12}+2w_1w_3\sigma_{13}+2w_2w_3\sigma_{23}.
+\begin{aligned}
+\sigma_p^2&=\sum_{i=1}^3w_i^2\sigma_i^2+2w_1w_2\sigma_{12}\\
+&\quad+2w_1w_3\sigma_{13}+2w_2w_3\sigma_{23}.
+\end{aligned}
 $$
 
 공분산 항의 계수 2는 $(w_1X_1+w_2X_2+w_3X_3)^2$를 전개할 때 $X_iX_j$와 $X_jX_i$가 함께 나오기 때문이다. $\Omega\mathbf w$의 $i$번째 성분은 $\sum_jw_j\operatorname{Cov}(R_i,R_j)=\operatorname{Cov}(R_i,R_p)$다. 대칭행렬의 이차형식을 미분하면 $\nabla_{\mathbf w}(\mathbf w^\top\Omega\mathbf w)=(\Omega+\Omega^\top)\mathbf w=2\Omega\mathbf w$다. 따라서 $2\Omega\mathbf w$는 다른 비중을 고정한 한계위험이다. 라그랑지안에 $\tfrac12\mathbf w^\top\Omega\mathbf w$를 쓰면 미분 결과가 $\Omega\mathbf w$로 간결해진다.
@@ -52,8 +57,10 @@ $$
 
 $$
 \begin{aligned}
-\sigma_p^2={}&(.5)^2(.10)^2+(.3)^2(.15)^2+(.2)^2(.20)^2\\
-&+2(.5)(.3)(.003)+2(.5)(.2)(.002)+2(.3)(.2)(.009)\\
+\sigma_p^2={}&(.5)^2(.10)^2+(.3)^2(.15)^2\\
+&+(.2)^2(.20)^2\\
+&+2(.5)(.3)(.003)+2(.5)(.2)(.002)\\
+&+2(.3)(.2)(.009)\\
 ={}&.008505,\qquad \sigma_p\simeq9.22\%.
 \end{aligned}
 $$
@@ -71,9 +78,11 @@ $$
 목표 기대수익률을 $m$이라고 하자. 총비중 $\mathbf 1^\top\mathbf w=1$과 평균 $\boldsymbol\mu^\top\mathbf w=m$을 동시에 만족하면서 $\tfrac12\mathbf w^\top\Omega\mathbf w$를 최소화한다. 두 제약의 승수 $\lambda,\gamma$를 둔 라그랑지안은 다음과 같다.
 
 $$
-L=\tfrac12\mathbf w^\top\Omega\mathbf w
-+\gamma(m-\boldsymbol\mu^\top\mathbf w)
-+\lambda(1-\mathbf 1^\top\mathbf w).
+\begin{aligned}
+L&=\tfrac12\mathbf w^\top\Omega\mathbf w
++\gamma(m-\boldsymbol\mu^\top\mathbf w)\\
+&\quad+\lambda(1-\mathbf 1^\top\mathbf w).
+\end{aligned}
 $$
 
 비중에 대한 일계조건은 $\Omega\mathbf w-\gamma\boldsymbol\mu-\lambda\mathbf1=0$이다. $\Omega$가 역행렬을 가지면 $\mathbf w=\Omega^{-1}(\gamma\boldsymbol\mu+\lambda\mathbf1)$을 얻는다. 이 비중은 반드시 **두 제약**을 만족해야 하므로 다시 평균식과 합계식에 대입한다. $A=\mathbf1^\top\Omega^{-1}\mathbf1$, $B=\boldsymbol\mu^\top\Omega^{-1}\mathbf1$, $C=\boldsymbol\mu^\top\Omega^{-1}\boldsymbol\mu$라 두면
@@ -88,28 +97,26 @@ $$
 
 $$
 \Delta=AC-B^2,\qquad
-\gamma=\frac{Am-B}{\Delta},\qquad
+\gamma=\frac{Am-B}{\Delta}.
+$$
+
+$$
 \lambda=\frac{C-Bm}{\Delta}
 $$
 
 를 얻는다. $A,B,C$는 긴 행렬 곱을 세 숫자로 요약한 표기다. 공분산행렬이 양의 정부호이고 자산들의 기대수익률이 모두 같지 않으면 $\Delta>0$이다. 이 조건은 목표 평균과 비중 합계가 독립적인 제약임을 보장한다.
 
-이로써 $\mathbf w(m)=\Omega^{-1}(\gamma\boldsymbol\mu+\lambda\mathbf1)$의 모든 계수가 정해졌다. 일계조건의 해를 $\mathbf w_*$라 하고 같은 두 제약을 만족하는 다른 비중을 $\mathbf w_*+\mathbf u$라 쓰면 $\mathbf1^\top\mathbf u=\boldsymbol\mu^\top\mathbf u=0$이다. 따라서
-
-$$
-(\mathbf w_*+\mathbf u)^\top\Omega(\mathbf w_*+\mathbf u)
-=\mathbf w_*^\top\Omega\mathbf w_*+\mathbf u^\top\Omega\mathbf u.
-$$
-
-교차항은 $\Omega\mathbf w_*=\gamma\boldsymbol\mu+\lambda\mathbf1$ 때문에 0이다. $\Omega$가 양의 정부호면 $\mathbf u\ne0$에 대해 마지막 항이 양수다. 그러므로 이 해는 공매도를 허용한 제약집합에서 **유일한 전역 최소해**다.
+이로써 $\mathbf w(m)=\Omega^{-1}(\gamma\boldsymbol\mu+\lambda\mathbf1)$의 모든 계수가 정해졌다. $\Omega$가 양의 정부호이므로 목적함수는 엄격히 볼록하고, 두 제약을 만족하는 이 해가 **유일한 전역 최소해**다. 일계조건에서 이 결론이 왜 따르는지는 아래에서 비중의 변화를 직접 대입해 확인한다.
 
 ## 9. 평균·분산 경계의 방정식을 끝까지 유도하기
 
 앞에서 구한 $\mathbf w$에 $\Omega$를 곱하면 $\Omega\mathbf w=\gamma\boldsymbol\mu+\lambda\mathbf1$이다. 왼쪽에 $\mathbf w^\top$를 곱하면 분산이 $\sigma_p^2=\gamma\mathbf w^\top\boldsymbol\mu+\lambda\mathbf w^\top\mathbf1=\gamma m+\lambda$가 된다. 승수 값을 대입해 정리하면
 
 $$
-\sigma_p^2(m)=\frac{Am^2-2Bm+C}{\Delta}
-=\frac1A+\frac{A}{\Delta}\left(m-\frac BA\right)^2.
+\begin{aligned}
+\sigma_p^2(m)&=\frac{Am^2-2Bm+C}{\Delta}\\
+&=\frac1A+\frac{A}{\Delta}\left(m-\frac BA\right)^2.
+\end{aligned}
 $$
 
 전개를 거꾸로 확인하면 $Am^2-2Bm+C=A(m-B/A)^2+(AC-B^2)/A$다. 분모 $\Delta=AC-B^2$를 적용할 때 상수항이 $1/A$가 되는 과정을 생략하지 않는 이유다.
@@ -137,8 +144,11 @@ GMVP 비중은 주어진 공분산행렬만으로 결정된다. 기대수익률 
 목표 평균을 거치지 않고도 같은 해를 증명할 수 있다. $\tfrac12\mathbf w^\top\Omega\mathbf w+\lambda(1-\mathbf1^\top\mathbf w)$를 미분하면 $\Omega\mathbf w=\lambda\mathbf1$이고, 합계 조건으로 $\lambda=1/A$다. 총비중만 1인 임의의 다른 비중을 $\mathbf w_G+\mathbf u$로 쓰면 $\mathbf1^\top\mathbf u=0$이고
 
 $$
+\begin{aligned}
 (\mathbf w_G+\mathbf u)^\top\Omega(\mathbf w_G+\mathbf u)
-=\frac1A+\mathbf u^\top\Omega\mathbf u\ge\frac1A.
+&=\frac1A+\mathbf u^\top\Omega\mathbf u\\
+&\ge\frac1A.
+\end{aligned}
 $$
 
 교차항은 $\Omega\mathbf w_G=\mathbf1/A$와 $\mathbf1^\top\mathbf u=0$ 때문에 사라진다. 기대수익률을 쓰지 않고도 GMVP가 전역 최소라는 점이 드러난다.
@@ -148,8 +158,10 @@ $$
 슬라이드 8의 승수를 모으면 $\mathbf w(m)=\mathbf w_G+(m-\mu_G)\mathbf h$로 쓸 수 있다. 여기서 $\mathbf h=\Omega^{-1}(A\boldsymbol\mu-B\mathbf1)/\Delta$이며 $\mathbf1^\top\mathbf h=0$, $\boldsymbol\mu^\top\mathbf h=1$이다. 따라서 목표 평균을 $d$만큼 높이면 비중은 $d\mathbf h$만큼 바뀐다. 서로 다른 목표수익률 $m_a,m_b$의 경계 포트폴리오를 알면 다른 $m$의 비중도 두 비중의 선형결합으로 표현된다.
 
 $$
-\mathbf w(m)=t\mathbf w(m_a)+(1-t)\mathbf w(m_b),
-\qquad t=\frac{m_b-m}{m_b-m_a}.
+\begin{aligned}
+\mathbf w(m)&=t\mathbf w(m_a)+(1-t)\mathbf w(m_b),\\
+t&=\frac{m_b-m}{m_b-m_a}.
+\end{aligned}
 $$
 
 $t m_a+(1-t)m_b=m$이므로 이 결합은 합계 비중 1과 목표 평균 $m$을 동시에 만족한다. 더구나 $\mathbf w(m)$ 자체가 $m$의 일차함수이므로 결합한 비중이 바로 목표별 최소분산 해다. 서로 다른 두 **경계 포트폴리오**로 경계의 다른 점을 만들 수 있다는 성질이 **two-fund separation**이다. $m$이 두 기준 평균 밖이면 계수 하나가 음수가 되어 해당 기준 포트폴리오의 공매도가 필요하다.
@@ -199,15 +211,24 @@ $B-Ar_f<0$이면 분모로 나누는 순간 $\Omega^{-1}\mathbf e$의 방향이 
 
 ## 15. 두 위험자산 공식과 같은 답인지 검산하기
 
-두 자산이면 $\mathbf e=(e_1,e_2)^\top$이고 $\Omega=\begin{pmatrix}\sigma_1^2&\sigma_{12}\\\sigma_{12}&\sigma_2^2\end{pmatrix}$이다. 역행렬에 $\mathbf e$를 곱한 뒤 두 성분의 합으로 나누면 첫 자산의 접점 비중은
+두 자산이면 $\mathbf e=(e_1,e_2)^\top$이고 $\Omega=\begin{pmatrix}\sigma_1^2&\sigma_{12}\\\sigma_{12}&\sigma_2^2\end{pmatrix}$이다. 역행렬에 $\mathbf e$를 곱하면 공통 분모를 제외한 두 성분은
 
 $$
-w_{P,1}=\frac{\sigma_2^2e_1-\sigma_{12}e_2}
-{(\sigma_2^2-\sigma_{12})e_1+(\sigma_1^2-\sigma_{12})e_2},
-\qquad w_{P,2}=1-w_{P,1}.
+q_1=\sigma_2^2e_1-\sigma_{12}e_2.
 $$
 
-예를 들어 $\mu=(.10,.14)$, $r_f=.05$, $\sigma_1=.15$, $\sigma_2=.20$, $\rho=.20$이면 $\sigma_{12}=.006$이고 $e_1=.05,e_2=.09$다. 분자는 $.04(.05)-.006(.09)=.00146$, 분모는 $.034(.05)+.0165(.09)=.003185$이므로 $w_{P,1}\simeq45.84\%$, $w_{P,2}\simeq54.16\%$다. 두 자산에서 직접 미분해 얻은 비중과 일치한다. 역행렬 식의 공통 분모 $\sigma_1^2\sigma_2^2-\sigma_{12}^2$는 정규화 과정에서 약분된다.
+$$
+q_2=\sigma_1^2e_2-\sigma_{12}e_1.
+$$
+
+이를 성분의 합으로 나누면 접점 비중이다.
+
+$$
+w_{P,1}=\frac{q_1}{q_1+q_2},\qquad
+w_{P,2}=\frac{q_2}{q_1+q_2}.
+$$
+
+예를 들어 $\mu=(.10,.14)$, $r_f=.05$, $\sigma_1=.15$, $\sigma_2=.20$, $\rho=.20$이면 $\sigma_{12}=.006$이고 $e_1=.05,e_2=.09$다. $q_1=.04(.05)-.006(.09)=.00146$, $q_1+q_2=.034(.05)+.0165(.09)=.003185$이므로 $w_{P,1}\simeq45.84\%$, $w_{P,2}\simeq54.16\%$다. 두 자산에서 직접 미분해 얻은 비중과 일치한다. 역행렬 식의 공통 분모 $\sigma_1^2\sigma_2^2-\sigma_{12}^2$는 정규화 과정에서 약분된다.
 
 ## 16. 두 프런티어를 한 그림에서 비교하기
 
@@ -215,7 +236,10 @@ $$
 
 $$
 \mu_c=r_f+\frac{\mu_P-r_f}{\sigma_P}\,\sigma_c
-\quad(y\ge0),\qquad
+\quad(y\ge0).
+$$
+
+$$
 \frac{\mu_c-r_f}{\sigma_c}=\frac{\mu_P-r_f}{\sigma_P}.
 $$
 

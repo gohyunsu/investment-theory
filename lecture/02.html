@@ -19,7 +19,10 @@ $$</p>
 <p>양의 왜도는 큰 이익 쪽, 음의 왜도는 큰 손실 쪽의 비대칭을 나타낸다. 높은 초과첨도는 극단값이 자주 나타나는 분포와 연결된다. 손실 위험을 볼 때는 왜도·첨도와 함께 왼쪽 꼬리의 분위수를 확인한다.</p></div></div></section><section class="slide" id="s06" data-slide="06"><div class="slide-heading"><span class="slide-index">02 / 06</span><h2>기대수익, 변동성, 손실 측도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/02-risk-return-06.webp" data-zoom-label="수익률과 위험 · 슬라이드 06" aria-label="슬라이드 06 이미지 확대"><img src="../assets/slides/02-risk-return-06.webp" alt="수익률과 위험 슬라이드 06: 기대수익, 변동성, 손실 측도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 06</figcaption></figure><div class="explanation"><p>기대수익 $\mu=E[R]$은 가능한 수익률의 확률가중 평균이다. 분산은 $\sigma^2=E[(R-\mu)^2]$, 표준편차는 $\sigma=\sqrt{\sigma^2}$이다. 제곱 후 평균을 내므로 예상보다 높은 수익도 변동성에 기여한다. 같은 평균이어도 $\sigma$가 큰 투자는 결과가 더 넓게 퍼진다.</p>
 <p>손실변수 $L=-R$를 정의하면 신뢰수준 $1-\alpha$의 VaR는 $L$의 $1-\alpha$ 분위수다. 연속분포에서는 $\operatorname{VaR}_{1-\alpha}(L)=-q_\alpha(R)$이므로 수익률의 왼쪽 꼬리를 양의 손실 기준으로 바꾸어 읽을 수 있다. VaR에는 보유기간과 신뢰수준을 함께 적는다.</p></div></div></section><section class="slide" id="s07" data-slide="07"><div class="slide-heading"><span class="slide-index">02 / 07</span><h2>정규분포 VaR와 숫자 점검</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/02-risk-return-07.webp" data-zoom-label="수익률과 위험 · 슬라이드 07" aria-label="슬라이드 07 이미지 확대"><img src="../assets/slides/02-risk-return-07.webp" alt="수익률과 위험 슬라이드 07: 정규분포 VaR와 숫자 점검" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 07</figcaption></figure><div class="explanation"><p>$R\sim N(0.10,0.15^2)$이면 2.5% 왼쪽 분위수는 표준정규분포의 $z_{0.025}\simeq-1.96$을 이용해 계산한다.</p>
 <p>$$
-q_{0.025}(R)=\mu+z_{0.025}\sigma=0.10-1.96(0.15)=-0.194.
+\begin{aligned}
+q_{0.025}(R)&amp;=\mu+z_{0.025}\sigma\\
+&amp;=0.10-1.96(0.15)=-0.194.
+\end{aligned}
 $$</p>
 <p>따라서 왼쪽 2.5% 수익률 분위수는 <strong>-19.4%</strong>, 같은 경계를 손실로 표시한 97.5% VaR는 <strong>19.4%</strong>다. 이 경계를 넘는 손실의 평균은 뒤의 ES로 계산한다.</p>
 <p>일반적으로 $R=\mu+\sigma Z$, $Z\sim N(0,1)$이고 $\Phi(z_\alpha)=\alpha$라면 $P(R\le\mu+\sigma z_\alpha)=\alpha$다. 그러므로 손실 $L=-R$의 신뢰수준 $1-\alpha$ VaR는, 연속분포일 때, 다음처럼 수익률 분위수의 부호를 바꾼 값이다.</p>
@@ -57,7 +60,10 @@ $$</p>
 \mu=\sum_{s=1}^{5}h(s)R(s).
 $$</p>
 <p>$$
-\mu=(-.005)+(.010)+(.060)+(.050)+(.035)=.150.
+\begin{aligned}
+\mu&amp;=(-.005)+(.010)+(.060)\\
+&amp;\quad+(.050)+(.035)=.150.
+\end{aligned}
 $$</p>
 <p>평균에서의 편차는 $(-.20,-.10,0,.10,.20)$이다. 따라서 $\sigma^2=.1(.20)^2+.2(.10)^2+.4(0)^2+.2(.10)^2+.1(.20)^2=.012$, $\sigma=\sqrt{.012}\simeq10.95\%$다. 이 계산은 실제 상태확률을 알고 있다는 <strong>모집단</strong> 설정이다.</p><details class="case-note"><summary>드문 큰 손실이 평균에 미치는 영향</summary><p>90% 확률로 10%를 벌고 10% 확률로 40%를 잃으면 기대수익률은 $0.9(10\%)+0.1(-40\%)=5\%$다. 평균이 양수여도 열 번 중 한 번꼴 큰 손실이 있을 수 있다. 기대값만으로 투자 여부를 판단하지 않는 이유다. 특히 손실 때 빚을 갚아야 하는 사람에게는 같은 평균이라도 훨씬 부담스럽다.</p></details></div></div></section><section class="slide" id="s15" data-slide="15"><div class="slide-heading"><span class="slide-index">02 / 15</span><h2>표본평균과 표본분산은 왜 다른가</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/02-risk-return-15.webp" data-zoom-label="수익률과 위험 · 슬라이드 15" aria-label="슬라이드 15 이미지 확대"><img src="../assets/slides/02-risk-return-15.webp" alt="수익률과 위험 슬라이드 15: 표본평균과 표본분산은 왜 다른가" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 15</figcaption></figure><div class="explanation"><p>같은 다섯 수익률을 각각 한 번씩 관측했다면 각 관측치에 $1/5$의 가중치를 주는 표본평균은 $\bar R=.15$다. 이는 앞 장의 상태확률이 다섯 값에 균등하지 않았다는 점과 다르다. 표본분산은 다음과 같다.</p>
 <p>$$
@@ -96,9 +102,12 @@ $$</p>
 <p>구체적으로 세 자산의 모든 쌍에 상관 $-.9$를 적으면 각 숫자는 $[-1,1]$에 들어가지만, $\mathbf a=(1,1,1)^\top$에 대해 $\mathbf a^\top C\mathbf a=3+6(-.9)=-2.4$다. 이는 세 수익률을 합친 표준화 포트폴리오의 분산이 음수라는 불가능한 결론이다. <strong>쌍별 범위 검사와 행렬 전체의 양의 준정부호 검사는 별개</strong>다.</p></details></div></div></section><section class="slide" id="s21" data-slide="21"><div class="slide-heading"><span class="slide-index">02 / 21</span><h2>포트폴리오 분산식의 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/02-risk-return-21.webp" data-zoom-label="수익률과 위험 · 슬라이드 21" aria-label="슬라이드 21 이미지 확대"><img src="../assets/slides/02-risk-return-21.webp" alt="수익률과 위험 슬라이드 21: 포트폴리오 분산식의 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 21</figcaption></figure><div class="explanation"><p>상수 $a,b$에 대해 $E[aR_i+bR_j]=a\mu_i+b\mu_j$다. 평균에서의 편차를 $X=R_i-\mu_i$, $Y=R_j-\mu_j$라 두면 다음처럼 제곱을 전개한다.</p>
 <p>$$
 \begin{aligned}
-\operatorname{Var}(aR_i+bR_j)&amp;=E[(aX+bY)^2]\\
-&amp;=a^2E[X^2]+b^2E[Y^2]+2abE[XY]\\
-&amp;=a^2\sigma_i^2+b^2\sigma_j^2+2ab\sigma_{ij}.
+\operatorname{Var}(aR_i+bR_j)
+&amp;=E[(aX+bY)^2]\\
+&amp;=a^2E[X^2]+b^2E[Y^2]\\
+&amp;\quad+2abE[XY]\\
+&amp;=a^2\sigma_i^2+b^2\sigma_j^2\\
+&amp;\quad+2ab\sigma_{ij}.
 \end{aligned}
 $$</p>
 <p>마지막 교차항이 두 자산을 함께 보유할 때 생기는 효과다. 공분산이 작을수록 같은 개별 위험과 비중에서 전체 분산이 작다. $\operatorname{Cov}(aR_i+bR_j,R_k)=a\operatorname{Cov}(R_i,R_k)+b\operatorname{Cov}(R_j,R_k)$도 기대값의 선형성에서 곧바로 나온다.</p><details class="deep-note"><summary>독립 자산 두 개의 분산효과</summary><p>비중이 각각 절반이고 두 자산의 분산이 같은 $\sigma^2$라면 $\sigma_p^2=.5\sigma^2+.5\operatorname{Cov}(R_1,R_2)$다. 두 자산이 독립이면 공분산이 0이어서 분산은 $\sigma^2/2$, 표준편차는 $\sigma/\sqrt2$가 된다. 두 자산이 완전히 같은 방향으로 움직이면 공분산이 $\sigma^2$여서 전체 분산도 $\sigma^2$다. 같은 자산 수를 보유해도 <strong>공동 움직임</strong>에 따라 분산효과가 달라진다.</p></details></div></div></section><section class="slide" id="s22" data-slide="22"><div class="slide-heading"><span class="slide-index">02 / 22</span><h2>두 자산 배분으로 넘어가기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/02-risk-return-22.webp" data-zoom-label="수익률과 위험 · 슬라이드 22" aria-label="슬라이드 22 이미지 확대"><img src="../assets/slides/02-risk-return-22.webp" alt="수익률과 위험 슬라이드 22: 두 자산 배분으로 넘어가기" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 22</figcaption></figure><div class="explanation"><p>두 자산의 비중을 $w$와 $1-w$로 놓으면 앞의 통계량이 선택변수 $w$의 함수가 된다. 기대수익은 $w\mu_1+(1-w)\mu_2$, 분산은 $w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\sigma_{12}$다.</p>
