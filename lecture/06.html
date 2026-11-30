@@ -32,7 +32,7 @@ $$</p>
 \mathbf\pi=.05\mathbf1+3.9745\Omega\mathbf w_{eq}
 \simeq\begin{pmatrix}.11999\\.10003\\.08001\end{pmatrix}.
 $$</p>
-<p>반올림하면 A·B·C의 균형 기대수익률은 12%·10%·8%다. 공분산이 큰 자산은 시장포트폴리오의 위험을 더 많이 늘리므로, 같은 $\delta$ 아래에서 더 높은 균형 위험프리미엄을 요구한다.</p></div></div></section><section class="slide" id="s10" data-slide="10"><div class="slide-heading"><span class="slide-index">06 / 10</span><h2>절대 견해와 상대 견해를 행렬로 표현하기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-10.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 10" aria-label="슬라이드 10 이미지 확대"><img src="../assets/slides/06-goldman-sachs-10.webp" alt="Black–Litterman과 성과평가 슬라이드 10: 절대 견해와 상대 견해를 행렬로 표현하기" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 10</figcaption></figure><div class="explanation"><p>견해가 $K$개, 자산이 $N$개라면 $P$는 $K\times N$ 행렬, $Q$는 $K\times1$ 벡터다. 견해 오차 $\mathbf\varepsilon\sim N(\mathbf0,\Sigma_v)$를 두고 $Q=P\mathbf\mu+\mathbf\varepsilon$로 모형화한다. 행렬 $P$의 각 행이 <strong>어떤 평균의 조합을 전망하는지</strong> 정하고, $\Sigma_v$의 대각 성분은 견해의 오차분산을 나타낸다.</p>
+<p>반올림하면 A·B·C의 균형 기대수익률은 12%·10%·8%다. $[\Omega\mathbf w_{eq}]_i=\operatorname{Cov}(R_i,R_M)$이므로 <strong>시장과의 공분산</strong>이 큰 자산일수록 같은 $\delta$ 아래에서 더 높은 균형 위험프리미엄이 필요하다. 이는 앞 장의 CAPM을 수요식으로 다시 읽은 결과다.</p></div></div></section><section class="slide" id="s10" data-slide="10"><div class="slide-heading"><span class="slide-index">06 / 10</span><h2>절대 견해와 상대 견해를 행렬로 표현하기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-10.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 10" aria-label="슬라이드 10 이미지 확대"><img src="../assets/slides/06-goldman-sachs-10.webp" alt="Black–Litterman과 성과평가 슬라이드 10: 절대 견해와 상대 견해를 행렬로 표현하기" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 10</figcaption></figure><div class="explanation"><p>견해가 $K$개, 자산이 $N$개라면 $P$는 $K\times N$ 행렬, $Q$는 $K\times1$ 벡터다. 견해 오차 $\mathbf\varepsilon\sim N(\mathbf0,\Sigma_v)$를 두고 $Q=P\mathbf\mu+\mathbf\varepsilon$로 모형화한다. 행렬 $P$의 각 행이 <strong>어떤 평균의 조합을 전망하는지</strong> 정하고, $\Sigma_v$의 대각 성분은 견해의 오차분산을 나타낸다.</p>
 <p>예를 들어 A의 평균이 14%라는 절대 견해는 $P=(1,0,0)$, $Q=.14$, 표준오차 2%이면 $\Sigma_v=(.02)^2$다. A가 B보다 2%포인트, B가 C보다 1%포인트 높다는 상대 견해는</p>
 <p>$$
 P=\begin{pmatrix}1&amp;-1&amp;0\\0&amp;1&amp;-1\end{pmatrix},
@@ -41,7 +41,7 @@ $$</p>
 <p>$$
 \Sigma_v=\begin{pmatrix}.005^2&amp;0\\0&amp;.003^2\end{pmatrix}.
 $$</p>
-<p>견해 간 오차가 상관되어 있다면 $\Sigma_v$의 비대각 성분도 지정해야 한다. 작은 표준오차는 그 견해에 <strong>높은 신뢰도</strong>를 부여한다.</p></div></div></section><section class="slide" id="s11" data-slide="11"><div class="slide-heading"><span class="slide-index">06 / 11</span><h2>베이지안 결합식의 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-11.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 11" aria-label="슬라이드 11 이미지 확대"><img src="../assets/slides/06-goldman-sachs-11.webp" alt="Black–Litterman과 성과평가 슬라이드 11: 베이지안 결합식의 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 11</figcaption></figure><div class="explanation"><p>알 수 없는 기대수익률 벡터에 정규 prior $\mathbf\mu\sim N(\mathbf\pi,\tau\Omega)$를 둔다. $\tau&gt;0$는 <strong>평균 추정의 불확실성</strong>을 조절한다. 실현 수익률의 공분산 $\Omega$와 평균에 대한 prior 공분산 $\tau\Omega$는 역할이 다르다. 견해의 오차가 prior와 독립이라고 가정하고, 사후분포의 음의 로그밀도에서 $\mathbf\mu$에 의존하는 항을 $\ell(\mathbf\mu)$라 두면</p>
+<p>견해 간 오차가 상관되어 있다면 $\Sigma_v$의 비대각 성분도 지정해야 한다. 작은 표준오차는 그 견해에 <strong>높은 신뢰도</strong>를 부여한다.</p></div></div></section><section class="slide" id="s11" data-slide="11"><div class="slide-heading"><span class="slide-index">06 / 11</span><h2>베이지안 결합식의 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-11.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 11" aria-label="슬라이드 11 이미지 확대"><img src="../assets/slides/06-goldman-sachs-11.webp" alt="Black–Litterman과 성과평가 슬라이드 11: 베이지안 결합식의 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 11</figcaption></figure><div class="explanation"><p>알 수 없는 기대수익률 벡터에 정규 prior $\mathbf\mu\sim N(\mathbf\pi,\tau\Omega)$를 둔다. $\tau&gt;0$는 <strong>평균 추정의 불확실성</strong>을 조절한다. 실현 수익률의 공분산 $\Omega$와 평균에 대한 prior 공분산 $\tau\Omega$는 역할이 다르다. 이 유도에서는 $\Omega$와 견해 오차 공분산 $\Sigma_v$가 양의 정부호라고 둔다. 견해 오차가 prior와 독립이면 사후밀도는 prior 밀도와 견해의 조건부 밀도를 곱한 것에 비례한다. 정규밀도의 지수부에 있는 제곱 오차를 음의 로그로 옮기면 $\mathbf\mu$에 따라 달라지는 부분은</p>
 <p>$$
 \begin{aligned}
 \ell(\mathbf\mu)
@@ -51,7 +51,15 @@ $$</p>
 \Sigma_v^{-1}(Q-P\mathbf\mu).
 \end{aligned}
 $$</p>
-<p>이를 $\mathbf\mu$로 미분해 0으로 놓으면 왼쪽의 prior와 오른쪽의 견해가 각각 <strong>불확실성의 역행렬로 가중</strong>된다. 두 가중합을</p>
+<p>이를 $\mathbf\mu$로 미분하면</p>
+<p>$$
+\begin{aligned}
+\nabla\ell
+={}&amp;(\tau\Omega)^{-1}(\mathbf\mu-\mathbf\pi)\\
+&amp;-P^\top\Sigma_v^{-1}(Q-P\mathbf\mu).
+\end{aligned}
+$$</p>
+<p>첫 항은 prior에서, 둘째 항은 견해에서 벗어난 정도를 각각 <strong>불확실성의 역행렬로 가중</strong>한다. 이 도함수를 0으로 놓기 위해 두 가중합을</p>
 <p>$$
 \Lambda=(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P,
 $$</p>
@@ -63,7 +71,15 @@ $$</p>
 <p>$$
 \mathbf\mu_{GS}=\mathbf\pi+K(Q-P\mathbf\pi).
 $$</p>
-<p>즉 <strong>새 전망 = 균형 평균 + 견해와 기준점의 차이에 대한 조정</strong>이다. $\tau$가 작을수록 prior가 강하고, $\Sigma_v$가 작을수록 견해의 영향이 커진다.</p></div></div></section><section class="slide" id="s12" data-slide="12"><div class="slide-heading"><span class="slide-index">06 / 12</span><h2>두 견해를 반영한 사후 평균의 계산</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-12.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 12" aria-label="슬라이드 12 이미지 확대"><img src="../assets/slides/06-goldman-sachs-12.webp" alt="Black–Litterman과 성과평가 슬라이드 12: 두 견해를 반영한 사후 평균의 계산" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 12</figcaption></figure><div class="explanation"><p>앞 예에서 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. A의 14% 절대 견해는 prior의 A 평균 약 12%와 2%포인트 차이가 난다. $\mathbf e_A=(1,0,0)^\top$라 두면 한 견해에 대한 조정계수 벡터와 사후 평균은</p>
+<p>즉 <strong>새 전망 = 균형 평균 + 견해와 기준점의 차이에 대한 조정</strong>이다. $\tau$가 작을수록 prior가 강하고, $\Sigma_v$가 작을수록 견해의 영향이 커진다.</p><details class="deep-note"><summary>균형 평균에서 출발하는 조정식 검산</summary><p>본문의 두 사후 평균 식이 같은지 일계조건으로 확인할 수 있다. $H=\tau\Omega$, $V=PHP^\top+\Sigma_v$, $d=Q-P\mathbf\pi$라 두면 조정행렬은 $K=HP^\top V^{-1}$이다. 정밀도 행렬 $\Lambda=H^{-1}+P^\top\Sigma_v^{-1}P$에 $HP^\top$를 곱해 정리하면</p>
+<p>$$
+\Lambda HP^\top=P^\top\Sigma_v^{-1}V.
+$$</p>
+<p>따라서 $\Lambda K=P^\top\Sigma_v^{-1}$다. 한편 $\mathbf h=H^{-1}\mathbf\pi+P^\top\Sigma_v^{-1}Q$이므로 $\Lambda\mathbf\pi-\mathbf h=-P^\top\Sigma_v^{-1}d$다. 두 결과를 더하면</p>
+<p>$$
+\Lambda(\mathbf\pi+Kd)-\mathbf h=0.
+$$</p>
+<p>$\Lambda$가 양의 정부호여서 해는 유일하다. 결국 $\Lambda^{-1}\mathbf h=\mathbf\pi+K(Q-P\mathbf\pi)$다. 견해 $Q$가 균형 예측 $P\mathbf\pi$와 같다면 $d=0$이므로 사후 평균도 균형 평균 그대로다.</p></details></div></div></section><section class="slide" id="s12" data-slide="12"><div class="slide-heading"><span class="slide-index">06 / 12</span><h2>두 견해를 반영한 사후 평균의 계산</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/06-goldman-sachs-12.webp" data-zoom-label="Black–Litterman과 성과평가 · 슬라이드 12" aria-label="슬라이드 12 이미지 확대"><img src="../assets/slides/06-goldman-sachs-12.webp" alt="Black–Litterman과 성과평가 슬라이드 12: 두 견해를 반영한 사후 평균의 계산" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 12</figcaption></figure><div class="explanation"><p>앞 예에서 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. 관측기간이 길수록 평균 추정의 불확실성을 작게 두려는 이 예시의 선택이며, 모형이 강제하는 값은 아니다. A의 14% 절대 견해는 prior의 A 평균 약 12%와 2%포인트 차이가 난다. $\mathbf e_A=(1,0,0)^\top$라 두면 한 견해에 대한 조정계수 벡터와 사후 평균은</p>
 <p>$$
 \mathbf k_A=\frac{\tau\Omega\mathbf e_A}{\tau\Omega_{AA}+.02^2}.
 $$</p>

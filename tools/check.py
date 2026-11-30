@@ -95,4 +95,6 @@ assets_in_place = book_value * roe / cost
 pvgo = book_value * growth * (roe - cost) / (cost * (cost - growth))
 assert math.isclose(price, 225) and math.isclose(assets_in_place, 150) and math.isclose(pvgo, 75)
 assert math.isclose(price, assets_in_place + pvgo)
+no_growth_price = book_value * roe / cost
+assert no_growth_price / book_value > 1 and math.isclose(no_growth_price - assets_in_place, 0)
 print(f"{expected_total} slide mappings, selected expansions, image dimensions, publication exclusions and calculations passed")

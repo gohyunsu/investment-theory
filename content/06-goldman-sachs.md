@@ -67,7 +67,7 @@ $$
 \simeq\begin{pmatrix}.11999\\.10003\\.08001\end{pmatrix}.
 $$
 
-반올림하면 A·B·C의 균형 기대수익률은 12%·10%·8%다. 공분산이 큰 자산은 시장포트폴리오의 위험을 더 많이 늘리므로, 같은 $\delta$ 아래에서 더 높은 균형 위험프리미엄을 요구한다.
+반올림하면 A·B·C의 균형 기대수익률은 12%·10%·8%다. $[\Omega\mathbf w_{eq}]_i=\operatorname{Cov}(R_i,R_M)$이므로 **시장과의 공분산**이 큰 자산일수록 같은 $\delta$ 아래에서 더 높은 균형 위험프리미엄이 필요하다. 이는 앞 장의 CAPM을 수요식으로 다시 읽은 결과다.
 
 ## 10. 절대 견해와 상대 견해를 행렬로 표현하기
 
@@ -88,7 +88,7 @@ $$
 
 ## 11. 베이지안 결합식의 유도
 
-알 수 없는 기대수익률 벡터에 정규 prior $\boldsymbol\mu\sim N(\boldsymbol\pi,\tau\Omega)$를 둔다. $\tau>0$는 **평균 추정의 불확실성**을 조절한다. 실현 수익률의 공분산 $\Omega$와 평균에 대한 prior 공분산 $\tau\Omega$는 역할이 다르다. 견해의 오차가 prior와 독립이라고 가정하고, 사후분포의 음의 로그밀도에서 $\boldsymbol\mu$에 의존하는 항을 $\ell(\boldsymbol\mu)$라 두면
+알 수 없는 기대수익률 벡터에 정규 prior $\boldsymbol\mu\sim N(\boldsymbol\pi,\tau\Omega)$를 둔다. $\tau>0$는 **평균 추정의 불확실성**을 조절한다. 실현 수익률의 공분산 $\Omega$와 평균에 대한 prior 공분산 $\tau\Omega$는 역할이 다르다. 이 유도에서는 $\Omega$와 견해 오차 공분산 $\Sigma_v$가 양의 정부호라고 둔다. 견해 오차가 prior와 독립이면 사후밀도는 prior 밀도와 견해의 조건부 밀도를 곱한 것에 비례한다. 정규밀도의 지수부에 있는 제곱 오차를 음의 로그로 옮기면 $\boldsymbol\mu$에 따라 달라지는 부분은
 
 $$
 \begin{aligned}
@@ -100,7 +100,17 @@ $$
 \end{aligned}
 $$
 
-이를 $\boldsymbol\mu$로 미분해 0으로 놓으면 왼쪽의 prior와 오른쪽의 견해가 각각 **불확실성의 역행렬로 가중**된다. 두 가중합을
+이를 $\boldsymbol\mu$로 미분하면
+
+$$
+\begin{aligned}
+\nabla\ell
+={}&(\tau\Omega)^{-1}(\boldsymbol\mu-\boldsymbol\pi)\\
+&-P^\top\Sigma_v^{-1}(Q-P\boldsymbol\mu).
+\end{aligned}
+$$
+
+첫 항은 prior에서, 둘째 항은 견해에서 벗어난 정도를 각각 **불확실성의 역행렬로 가중**한다. 이 도함수를 0으로 놓기 위해 두 가중합을
 
 $$
 \Lambda=(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P,
@@ -122,7 +132,7 @@ $$
 
 ## 12. 두 견해를 반영한 사후 평균의 계산
 
-앞 예에서 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. A의 14% 절대 견해는 prior의 A 평균 약 12%와 2%포인트 차이가 난다. $\mathbf e_A=(1,0,0)^\top$라 두면 한 견해에 대한 조정계수 벡터와 사후 평균은
+앞 예에서 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. 관측기간이 길수록 평균 추정의 불확실성을 작게 두려는 이 예시의 선택이며, 모형이 강제하는 값은 아니다. A의 14% 절대 견해는 prior의 A 평균 약 12%와 2%포인트 차이가 난다. $\mathbf e_A=(1,0,0)^\top$라 두면 한 견해에 대한 조정계수 벡터와 사후 평균은
 
 $$
 \mathbf k_A=\frac{\tau\Omega\mathbf e_A}{\tau\Omega_{AA}+.02^2}.

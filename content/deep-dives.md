@@ -178,24 +178,23 @@ $$
 
 $m_W=W_0(1+\mu_p)$, $s_W^2=W_0^2\sigma_p^2$다. 음의 지수함수는 지수 안의 값이 작을수록 커지므로 기대효용을 최대화하는 비중은 $\mu_p-(\gamma W_0/2)\sigma_p^2$를 최대화하는 비중과 같다. 따라서 본문의 위험회피계수는 $a=\gamma W_0$다. 정규성과 지수효용 중 하나라도 없으면 일반적으로 이 정확한 등가는 성립하지 않는다.
 
-## 03-two-assets/21 | 접점 공식의 중간 계산까지 전개하기
+## 03-two-assets/21 | 여러 자산에서도 성립하는 접점의 상한
 
-슬라이드 20의 접선 조건을 첫째 자산의 비중까지 풀어 보자. $e(w)=e_2+(e_1-e_2)w$, $v(w)=Aw^2+2(c-\sigma_2^2)w+\sigma_2^2$라 두면 $S(w)=e(w)/\sqrt{v(w)}$의 도함수는
-
-$$
-S'(w)=\frac{2(e_1-e_2)v(w)-e(w)v'(w)}{2v(w)^{3/2}}=0.
-$$
-
-$v'(w)=2Aw+2(c-\sigma_2^2)$를 넣고 $w^2$항을 소거하면 $(\sigma_2^2e_1-ce_2)-w[(\sigma_2^2-c)e_1+(\sigma_1^2-c)e_2]=0$이 된다. 따라서 분모가 0이 아니고 양의 접점 방향을 선택할 수 있을 때
+두 자산의 미분 결과는 자산이 늘어도 같은 원리로 확장된다. 공분산행렬 $\Sigma$가 양의 정부호이고 초과수익 벡터 $\boldsymbol e=\boldsymbol\mu-r_f\mathbf1$이 0이 아니라고 하자. $\Sigma^{1/2}$는 제곱하면 $\Sigma$가 되는 대칭행렬이며, $\Sigma^{-1/2}$는 그 역행렬이다. $\mathbf a=\Sigma^{1/2}\mathbf w$, $\mathbf b=\Sigma^{-1/2}\boldsymbol e$로 놓으면 $\mathbf a^\top\mathbf b=\mathbf w^\top\boldsymbol e$, $\|\mathbf a\|^2=\mathbf w^\top\Sigma\mathbf w$다. 코시–슈바르츠 부등식에 따라
 
 $$
-w_T=\frac{\sigma_2^2e_1-ce_2}
-{(\sigma_2^2-c)e_1+(\sigma_1^2-c)e_2}.
+\frac{\mathbf w^\top\boldsymbol e}{\sqrt{\mathbf w^\top\Sigma\mathbf w}}
+\le\sqrt{\boldsymbol e^\top\Sigma^{-1}\boldsymbol e}.
 $$
 
-일계조건만으로 전역 최대를 결론 내리지 않는다. 본문의 코시-슈바르츠 상한과 등호 조건이 그 최적성을 보장한다.
+등호는 $\mathbf a$가 $\mathbf b$의 **양의 배수**일 때 성립한다. 즉 $\mathbf w=k\Sigma^{-1}\boldsymbol e$, $k>0$이다. 위험자산 내부 비중의 합을 1로 맞추려면 $d=\mathbf1^\top\Sigma^{-1}\boldsymbol e>0$에서 $k=1/d$를 택한다. 따라서
 
-숫자를 넣으면 공통 분모를 제외한 두 성분은 각각 $.04(.05)-.006(.09)=.001460$과 $.0225(.09)-.006(.05)=.001725$다. 합 $.003185$로 나누면 $(.45840,.54160)$이 된다. 그 비중으로 평균과 분산을 **원래의 두 자산 식에 다시 대입**해 $\mu_T\simeq.121664$, $\sigma_T\simeq.139429$를 확인한다. 둘째 자산 비중은 $.54160$, 조합의 샤프비율은 $.51398$이다.
+$$
+\mathbf w_T=\frac{\Sigma^{-1}\boldsymbol e}{d},
+\qquad d=\mathbf1^\top\Sigma^{-1}\boldsymbol e.
+$$
+
+$d\le0$이면 합계 1이라는 제약과 상한을 달성하는 양의 방향이 맞지 않는다. 이 경우 위의 정규화식을 접점 최대해로 읽을 수 없다. 두 자산 예에서는 $d>0$이며, 이 행렬식은 본문의 $(.45840,.54160)$과 일치한다.
 
 ## 04-mean-variance/5 | 분산의 미분을 성분별로 검산하기
 
@@ -286,3 +285,19 @@ $$
 $$
 
 $c=0$이면 위험이 $1/n$로 줄지만, 공통 산업충격 등으로 $c>0$이면 $n$이 커져도 $c$에 가까운 부분이 남는다. '기업 고유'라고 분류한 충격이 실제로 서로 독립적인지 확인해야 분산효과를 평가할 수 있다.
+
+## 06-goldman-sachs/11 | 균형 평균에서 출발하는 조정식 검산
+
+본문의 두 사후 평균 식이 같은지 일계조건으로 확인할 수 있다. $H=\tau\Omega$, $V=PHP^\top+\Sigma_v$, $d=Q-P\boldsymbol\pi$라 두면 조정행렬은 $K=HP^\top V^{-1}$이다. 정밀도 행렬 $\Lambda=H^{-1}+P^\top\Sigma_v^{-1}P$에 $HP^\top$를 곱해 정리하면
+
+$$
+\Lambda HP^\top=P^\top\Sigma_v^{-1}V.
+$$
+
+따라서 $\Lambda K=P^\top\Sigma_v^{-1}$다. 한편 $\mathbf h=H^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}Q$이므로 $\Lambda\boldsymbol\pi-\mathbf h=-P^\top\Sigma_v^{-1}d$다. 두 결과를 더하면
+
+$$
+\Lambda(\boldsymbol\pi+Kd)-\mathbf h=0.
+$$
+
+$\Lambda$가 양의 정부호여서 해는 유일하다. 결국 $\Lambda^{-1}\mathbf h=\boldsymbol\pi+K(Q-P\boldsymbol\pi)$다. 견해 $Q$가 균형 예측 $P\boldsymbol\pi$와 같다면 $d=0$이므로 사후 평균도 균형 평균 그대로다.

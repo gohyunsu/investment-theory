@@ -189,41 +189,44 @@ $$
 
 ## 21. 접점 비중과 샤프비율의 유도
 
-평균 벡터, 공분산행렬, 무위험 수익률 5%를 뺀 초과수익 벡터를 각각 다음처럼 둔다.
+앞 예에서 무위험 수익률은 5%다. 두 위험자산의 기대 초과수익은 $e_1=.10-.05=.05$, $e_2=.14-.05=.09$이고, 공분산은 $c=.006$이다. 자산 1의 비중을 $w$, 자산 2의 비중을 $1-w$라 하면 초과수익과 분산은
 
 $$
-\boldsymbol{\mu}=(.10,.14)^\top,\qquad
-\boldsymbol{e}=(.05,.09)^\top.
+e(w)=e_2+(e_1-e_2)w,
 $$
 
 $$
-\boldsymbol{\Sigma}=
-\begin{pmatrix}.0225&.006\\.006&.04\end{pmatrix}.
+v(w)=Aw^2+2(c-\sigma_2^2)w+\sigma_2^2.
 $$
 
-위험자산 비중 벡터 $\boldsymbol{w}$의 샤프비율은 초과수익 $\boldsymbol{w}^\top\boldsymbol{e}$를 표준편차 $\sqrt{\boldsymbol{w}^\top\boldsymbol{\Sigma}\boldsymbol{w}}$로 나눈 값이다. 어떤 비중이 이 비율의 상한에 도달하는지는 공분산으로 길이를 잰 코시-슈바르츠 부등식으로 보인다.
-
-양의 정부호 $\boldsymbol\Sigma$와 $\boldsymbol e\ne\mathbf0$을 가정한다. $\mathbf a=\boldsymbol\Sigma^{1/2}\boldsymbol w$, $\mathbf b=\boldsymbol\Sigma^{-1/2}\boldsymbol e$에 코시-슈바르츠 부등식을 적용하면
-
 $$
-\frac{\boldsymbol w^\top\boldsymbol e}
-{\sqrt{\boldsymbol w^\top\boldsymbol\Sigma\boldsymbol w}}
-=\frac{\mathbf a^\top\mathbf b}{\|\mathbf a\|}
-\le\|\mathbf b\|
-=\sqrt{\boldsymbol e^\top\boldsymbol\Sigma^{-1}\boldsymbol e}.
+A=\sigma_1^2+\sigma_2^2-2c.
 $$
 
-등호는 $\mathbf a$가 $\mathbf b$의 **양의 배수**일 때, 곧 $\boldsymbol w=k\boldsymbol\Sigma^{-1}\boldsymbol e$와 $k>0$일 때 성립한다. 위험자산 내부 비중 합계가 1이 되려면 $d=\boldsymbol1^\top\boldsymbol\Sigma^{-1}\boldsymbol e>0$인 경우 $k=1/d$를 택한다. $d\le0$이면 이 정규화가 양의 방향을 만들지 못하므로 아래 공식의 경제적 의미를 별도로 검토해야 한다. 따라서 $d>0$인 기준 모형의 접점 비중은 다음과 같다.
+샤프비율은 $S(w)=e(w)/\sqrt{v(w)}$다. 미분의 분자를 정리하기 위해 다음 두 수를 둔다.
 
 $$
-\begin{aligned}
-\boldsymbol{w}_T
-&=\frac{\boldsymbol{\Sigma}^{-1}\boldsymbol{e}}{d}\\
-&=(.45840,.54160)^\top.
-\end{aligned}
+q_1=\sigma_2^2e_1-ce_2,
+\qquad q_2=\sigma_1^2e_2-ce_1.
 $$
 
-따라서 $\mu_T\simeq.121664$, $\sigma_T\simeq.139429$, $S_T=(.121664-.05)/.139429\simeq\mathbf{.51398}$이다. 이 조합은 같은 분산에서 초과 기대수익을 최대화하며, 계좌 전체의 위험 노출은 여기에 무위험자산을 섞는 비중 $y$로 조절한다.
+샤프비율을 미분하고 분자에서 $w^2$항을 소거하면
+
+$$
+S'(w)=\frac{2e'(w)v(w)-e(w)v'(w)}{2v(w)^{3/2}}.
+$$
+
+$$
+S'(w)=\frac{q_1-(q_1+q_2)w}{v(w)^{3/2}}.
+$$
+
+여기서는 $q_1=.001460$, $q_2=.001725$다. 합이 양수이고 공분산행렬이 양의 정부호여서 $v(w)>0$이므로, 도함수는 $w_T=q_1/(q_1+q_2)$의 왼쪽에서 양수이고 오른쪽에서 음수다. 따라서 이 비중이 **전역 최대 샤프비율**을 준다.
+
+$$
+w_T=\frac{.001460}{.003185}\simeq.45840.
+$$
+
+둘째 자산 비중은 $1-w_T\simeq.54160$이다. 원래의 평균·분산 식에 대입하면 $\mu_T\simeq.121664$, $\sigma_T\simeq.139429$, $S_T=(.121664-.05)/.139429\simeq\mathbf{.51398}$이다. 이 조합은 위험자산 중 **초과수익을 위험 한 단위당 가장 많이 얻는 비중**이다. 계좌 전체의 위험 노출은 여기에 무위험자산을 섞는 비중 $y$로 조절한다.
 
 ## 22. 일반화와 실제 적용
 

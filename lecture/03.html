@@ -89,43 +89,43 @@ $$</p>
 <p>$$
 2e'(w)v(w)-e(w)v'(w)=0.
 $$</p>
-<p>여기서 $e'(w)=\mu_1-\mu_2$다. 표준편차의 도함수가 $\sigma_p'(w)=v'(w)/(2\sqrt{v(w)})$이므로 위 조건은 $\mu_p'(w)/\sigma_p'(w)=e(w)/\sigma_p(w)$와 같다. <strong>위험자산 곡선의 접선 기울기</strong>가 무위험점에서 그 점을 잇는 직선의 기울기와 일치한다는 뜻이다. 경계해나 $\sigma_p'(w)=0$인 점은 원래의 $S(w)$ 값을 직접 비교한다. $y&gt;1$의 직선 구간은 같은 무위험 금리로 차입할 수 있을 때 실현된다.</p></div></div></section><section class="slide" id="s21" data-slide="21"><div class="slide-heading"><span class="slide-index">03 / 21</span><h2>접점 비중과 샤프비율의 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/03-two-assets-21.webp" data-zoom-label="두 자산 포트폴리오 · 슬라이드 21" aria-label="슬라이드 21 이미지 확대"><img src="../assets/slides/03-two-assets-21.webp" alt="두 자산 포트폴리오 슬라이드 21: 접점 비중과 샤프비율의 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 21</figcaption></figure><div class="explanation"><p>평균 벡터, 공분산행렬, 무위험 수익률 5%를 뺀 초과수익 벡터를 각각 다음처럼 둔다.</p>
+<p>여기서 $e'(w)=\mu_1-\mu_2$다. 표준편차의 도함수가 $\sigma_p'(w)=v'(w)/(2\sqrt{v(w)})$이므로 위 조건은 $\mu_p'(w)/\sigma_p'(w)=e(w)/\sigma_p(w)$와 같다. <strong>위험자산 곡선의 접선 기울기</strong>가 무위험점에서 그 점을 잇는 직선의 기울기와 일치한다는 뜻이다. 경계해나 $\sigma_p'(w)=0$인 점은 원래의 $S(w)$ 값을 직접 비교한다. $y&gt;1$의 직선 구간은 같은 무위험 금리로 차입할 수 있을 때 실현된다.</p></div></div></section><section class="slide" id="s21" data-slide="21"><div class="slide-heading"><span class="slide-index">03 / 21</span><h2>접점 비중과 샤프비율의 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/03-two-assets-21.webp" data-zoom-label="두 자산 포트폴리오 · 슬라이드 21" aria-label="슬라이드 21 이미지 확대"><img src="../assets/slides/03-two-assets-21.webp" alt="두 자산 포트폴리오 슬라이드 21: 접점 비중과 샤프비율의 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 21</figcaption></figure><div class="explanation"><p>앞 예에서 무위험 수익률은 5%다. 두 위험자산의 기대 초과수익은 $e_1=.10-.05=.05$, $e_2=.14-.05=.09$이고, 공분산은 $c=.006$이다. 자산 1의 비중을 $w$, 자산 2의 비중을 $1-w$라 하면 초과수익과 분산은</p>
 <p>$$
-\mathbf{\mu}=(.10,.14)^\top,\qquad
-\mathbf{e}=(.05,.09)^\top.
+e(w)=e_2+(e_1-e_2)w,
 $$</p>
 <p>$$
-\mathbf{\Sigma}=
-\begin{pmatrix}.0225&amp;.006\\.006&amp;.04\end{pmatrix}.
+v(w)=Aw^2+2(c-\sigma_2^2)w+\sigma_2^2.
 $$</p>
-<p>위험자산 비중 벡터 $\mathbf{w}$의 샤프비율은 초과수익 $\mathbf{w}^\top\mathbf{e}$를 표준편차 $\sqrt{\mathbf{w}^\top\mathbf{\Sigma}\mathbf{w}}$로 나눈 값이다. 어떤 비중이 이 비율의 상한에 도달하는지는 공분산으로 길이를 잰 코시-슈바르츠 부등식으로 보인다.</p>
-<p>양의 정부호 $\mathbf\Sigma$와 $\mathbf e\ne\mathbf0$을 가정한다. $\mathbf a=\mathbf\Sigma^{1/2}\mathbf w$, $\mathbf b=\mathbf\Sigma^{-1/2}\mathbf e$에 코시-슈바르츠 부등식을 적용하면</p>
 <p>$$
-\frac{\mathbf w^\top\mathbf e}
-{\sqrt{\mathbf w^\top\mathbf\Sigma\mathbf w}}
-=\frac{\mathbf a^\top\mathbf b}{\|\mathbf a\|}
-\le\|\mathbf b\|
-=\sqrt{\mathbf e^\top\mathbf\Sigma^{-1}\mathbf e}.
+A=\sigma_1^2+\sigma_2^2-2c.
 $$</p>
-<p>등호는 $\mathbf a$가 $\mathbf b$의 <strong>양의 배수</strong>일 때, 곧 $\mathbf w=k\mathbf\Sigma^{-1}\mathbf e$와 $k&gt;0$일 때 성립한다. 위험자산 내부 비중 합계가 1이 되려면 $d=\mathbf1^\top\mathbf\Sigma^{-1}\mathbf e&gt;0$인 경우 $k=1/d$를 택한다. $d\le0$이면 이 정규화가 양의 방향을 만들지 못하므로 아래 공식의 경제적 의미를 별도로 검토해야 한다. 따라서 $d&gt;0$인 기준 모형의 접점 비중은 다음과 같다.</p>
+<p>샤프비율은 $S(w)=e(w)/\sqrt{v(w)}$다. 미분의 분자를 정리하기 위해 다음 두 수를 둔다.</p>
 <p>$$
-\begin{aligned}
-\mathbf{w}_T
-&amp;=\frac{\mathbf{\Sigma}^{-1}\mathbf{e}}{d}\\
-&amp;=(.45840,.54160)^\top.
-\end{aligned}
+q_1=\sigma_2^2e_1-ce_2,
+\qquad q_2=\sigma_1^2e_2-ce_1.
 $$</p>
-<p>따라서 $\mu_T\simeq.121664$, $\sigma_T\simeq.139429$, $S_T=(.121664-.05)/.139429\simeq\mathbf{.51398}$이다. 이 조합은 같은 분산에서 초과 기대수익을 최대화하며, 계좌 전체의 위험 노출은 여기에 무위험자산을 섞는 비중 $y$로 조절한다.</p><details class="deep-note"><summary>접점 공식의 중간 계산까지 전개하기</summary><p>슬라이드 20의 접선 조건을 첫째 자산의 비중까지 풀어 보자. $e(w)=e_2+(e_1-e_2)w$, $v(w)=Aw^2+2(c-\sigma_2^2)w+\sigma_2^2$라 두면 $S(w)=e(w)/\sqrt{v(w)}$의 도함수는</p>
+<p>샤프비율을 미분하고 분자에서 $w^2$항을 소거하면</p>
 <p>$$
-S'(w)=\frac{2(e_1-e_2)v(w)-e(w)v'(w)}{2v(w)^{3/2}}=0.
+S'(w)=\frac{2e'(w)v(w)-e(w)v'(w)}{2v(w)^{3/2}}.
 $$</p>
-<p>$v'(w)=2Aw+2(c-\sigma_2^2)$를 넣고 $w^2$항을 소거하면 $(\sigma_2^2e_1-ce_2)-w[(\sigma_2^2-c)e_1+(\sigma_1^2-c)e_2]=0$이 된다. 따라서 분모가 0이 아니고 양의 접점 방향을 선택할 수 있을 때</p>
 <p>$$
-w_T=\frac{\sigma_2^2e_1-ce_2}
-{(\sigma_2^2-c)e_1+(\sigma_1^2-c)e_2}.
+S'(w)=\frac{q_1-(q_1+q_2)w}{v(w)^{3/2}}.
 $$</p>
-<p>일계조건만으로 전역 최대를 결론 내리지 않는다. 본문의 코시-슈바르츠 상한과 등호 조건이 그 최적성을 보장한다.</p>
-<p>숫자를 넣으면 공통 분모를 제외한 두 성분은 각각 $.04(.05)-.006(.09)=.001460$과 $.0225(.09)-.006(.05)=.001725$다. 합 $.003185$로 나누면 $(.45840,.54160)$이 된다. 그 비중으로 평균과 분산을 <strong>원래의 두 자산 식에 다시 대입</strong>해 $\mu_T\simeq.121664$, $\sigma_T\simeq.139429$를 확인한다. 둘째 자산 비중은 $.54160$, 조합의 샤프비율은 $.51398$이다.</p></details></div></div></section><section class="slide" id="s22" data-slide="22"><div class="slide-heading"><span class="slide-index">03 / 22</span><h2>일반화와 실제 적용</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/03-two-assets-22.webp" data-zoom-label="두 자산 포트폴리오 · 슬라이드 22" aria-label="슬라이드 22 이미지 확대"><img src="../assets/slides/03-two-assets-22.webp" alt="두 자산 포트폴리오 슬라이드 22: 일반화와 실제 적용" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 22</figcaption></figure><div class="explanation"><p>자산이 $n$개면 비중 벡터 $\mathbf{w}$, 평균 벡터 $\mathbf{\mu}$, 공분산행렬 $\mathbf{\Sigma}$로 $\mu_p=\mathbf{w}^\top\mathbf{\mu}$, $\sigma_p^2=\mathbf{w}^\top\mathbf{\Sigma}\mathbf{w}$라 쓴다. 두 자산에서 공분산 교차항을 전개한 식의 행렬 버전이다. 최소분산은 $\mathbf{w}^\top\mathbf{1}=1$이라는 제약 아래 이 이차식을 최소화한다.</p>
+<p>여기서는 $q_1=.001460$, $q_2=.001725$다. 합이 양수이고 공분산행렬이 양의 정부호여서 $v(w)&gt;0$이므로, 도함수는 $w_T=q_1/(q_1+q_2)$의 왼쪽에서 양수이고 오른쪽에서 음수다. 따라서 이 비중이 <strong>전역 최대 샤프비율</strong>을 준다.</p>
+<p>$$
+w_T=\frac{.001460}{.003185}\simeq.45840.
+$$</p>
+<p>둘째 자산 비중은 $1-w_T\simeq.54160$이다. 원래의 평균·분산 식에 대입하면 $\mu_T\simeq.121664$, $\sigma_T\simeq.139429$, $S_T=(.121664-.05)/.139429\simeq\mathbf{.51398}$이다. 이 조합은 위험자산 중 <strong>초과수익을 위험 한 단위당 가장 많이 얻는 비중</strong>이다. 계좌 전체의 위험 노출은 여기에 무위험자산을 섞는 비중 $y$로 조절한다.</p><details class="deep-note"><summary>여러 자산에서도 성립하는 접점의 상한</summary><p>두 자산의 미분 결과는 자산이 늘어도 같은 원리로 확장된다. 공분산행렬 $\Sigma$가 양의 정부호이고 초과수익 벡터 $\mathbf e=\mathbf\mu-r_f\mathbf1$이 0이 아니라고 하자. $\Sigma^{1/2}$는 제곱하면 $\Sigma$가 되는 대칭행렬이며, $\Sigma^{-1/2}$는 그 역행렬이다. $\mathbf a=\Sigma^{1/2}\mathbf w$, $\mathbf b=\Sigma^{-1/2}\mathbf e$로 놓으면 $\mathbf a^\top\mathbf b=\mathbf w^\top\mathbf e$, $\|\mathbf a\|^2=\mathbf w^\top\Sigma\mathbf w$다. 코시–슈바르츠 부등식에 따라</p>
+<p>$$
+\frac{\mathbf w^\top\mathbf e}{\sqrt{\mathbf w^\top\Sigma\mathbf w}}
+\le\sqrt{\mathbf e^\top\Sigma^{-1}\mathbf e}.
+$$</p>
+<p>등호는 $\mathbf a$가 $\mathbf b$의 <strong>양의 배수</strong>일 때 성립한다. 즉 $\mathbf w=k\Sigma^{-1}\mathbf e$, $k&gt;0$이다. 위험자산 내부 비중의 합을 1로 맞추려면 $d=\mathbf1^\top\Sigma^{-1}\mathbf e&gt;0$에서 $k=1/d$를 택한다. 따라서</p>
+<p>$$
+\mathbf w_T=\frac{\Sigma^{-1}\mathbf e}{d},
+\qquad d=\mathbf1^\top\Sigma^{-1}\mathbf e.
+$$</p>
+<p>$d\le0$이면 합계 1이라는 제약과 상한을 달성하는 양의 방향이 맞지 않는다. 이 경우 위의 정규화식을 접점 최대해로 읽을 수 없다. 두 자산 예에서는 $d&gt;0$이며, 이 행렬식은 본문의 $(.45840,.54160)$과 일치한다.</p></details></div></div></section><section class="slide" id="s22" data-slide="22"><div class="slide-heading"><span class="slide-index">03 / 22</span><h2>일반화와 실제 적용</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/03-two-assets-22.webp" data-zoom-label="두 자산 포트폴리오 · 슬라이드 22" aria-label="슬라이드 22 이미지 확대"><img src="../assets/slides/03-two-assets-22.webp" alt="두 자산 포트폴리오 슬라이드 22: 일반화와 실제 적용" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 22</figcaption></figure><div class="explanation"><p>자산이 $n$개면 비중 벡터 $\mathbf{w}$, 평균 벡터 $\mathbf{\mu}$, 공분산행렬 $\mathbf{\Sigma}$로 $\mu_p=\mathbf{w}^\top\mathbf{\mu}$, $\sigma_p^2=\mathbf{w}^\top\mathbf{\Sigma}\mathbf{w}$라 쓴다. 두 자산에서 공분산 교차항을 전개한 식의 행렬 버전이다. 최소분산은 $\mathbf{w}^\top\mathbf{1}=1$이라는 제약 아래 이 이차식을 최소화한다.</p>
 <p>실제 포트폴리오에서는 예상 평균과 공분산의 추정 오차, 리밸런싱 비용, 차입금리, 공매도 제약, 집중도 제한을 추가한다. 특히 접점 비중은 기대수익의 작은 추정 변화에도 크게 흔들릴 수 있다. 따라서 이론적 해를 먼저 이해한 뒤 제약과 강건한 추정을 적용해야 한다.</p></div></div></section><nav class="chapter-pager" aria-label="이전·다음 장"><a href="02.html"><small>이전 장</small><strong>← 수익률과 위험</strong></a><a href="04.html"><small>다음 장</small><strong>여러 자산의 평균·분산 분석 →</strong></a></nav><footer class="site-footer">주식, 채권, 파생금융상품 1: 이론 · 2026-2</footer></main></div>
 <dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog>
 <dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드 제목과 설명을 함께 검색합니다. Esc로 닫기</p></div></dialog>
