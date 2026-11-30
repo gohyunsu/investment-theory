@@ -49,7 +49,7 @@ $$
 
 공분산 항 앞에 2가 붙는 이유는 $(w_1X_1+w_2X_2+w_3X_3)^2$에서 $X_iX_j$와 $X_jX_i$가 각각 한 번씩 나오기 때문이다. $\Omega\mathbf w$의 $i$번째 성분은 $\sum_jw_j\operatorname{Cov}(R_i,R_j)=\operatorname{Cov}(R_i,R_p)$다. 즉 자산 $i$가 포트폴리오 전체와 얼마나 함께 움직이는지를 나타낸다. 대칭행렬의 이차형식을 미분하면 $\nabla_{\mathbf w}(\mathbf w^\top\Omega\mathbf w)=(\Omega+\Omega^\top)\mathbf w=2\Omega\mathbf w$다. 최적화에서는 $\tfrac12\mathbf w^\top\Omega\mathbf w$를 쓰면 미분 결과가 $\Omega\mathbf w$로 간결해진다.
 
-행렬식의 출발점은 $\mathbf R=(R_1,\ldots,R_n)^\top$와 $\boldsymbol\mu=E[\mathbf R]$에 대한 $\Omega=E[(\mathbf R-\boldsymbol\mu)(\mathbf R-\boldsymbol\mu)^\top]$이다. 이를 대입하면 임의의 $\mathbf a$에 대해 $\mathbf a^\top\Omega\mathbf a=E[(\mathbf a^\top(\mathbf R-\boldsymbol\mu))^2]\ge0$다. 모든 $\mathbf a\ne0$에서 부등식이 엄격할 때 양의 **정부호**이며 역행렬이 존재한다. 이후의 닫힌 형태 해는 이 더 강한 조건을 사용한다.
+공분산행렬의 정의는 $\mathbf R=(R_1,\ldots,R_n)^\top$와 $\boldsymbol\mu=E[\mathbf R]$에 대한 $\Omega=E[(\mathbf R-\boldsymbol\mu)(\mathbf R-\boldsymbol\mu)^\top]$이다. 이를 대입하면 임의의 $\mathbf a$에 대해 $\mathbf a^\top\Omega\mathbf a=E[(\mathbf a^\top(\mathbf R-\boldsymbol\mu))^2]\ge0$다. 모든 $\mathbf a\ne0$에서 부등식이 엄격할 때 양의 **정부호**이며 역행렬이 존재한다. 이후의 닫힌 형태 해는 이 더 강한 조건을 사용한다.
 
 ## 6. 세 위험자산의 평균과 분산을 직접 계산하기
 
@@ -108,6 +108,15 @@ $$
 
 이로써 $\mathbf w(m)=\Omega^{-1}(\gamma\boldsymbol\mu+\lambda\mathbf1)$의 모든 계수가 정해졌다. $\Omega$가 양의 정부호이므로 목적함수는 엄격히 볼록하고, 두 제약을 만족하는 이 해가 **유일한 전역 최소해**다. 일계조건에서 이 결론이 왜 따르는지는 아래에서 비중의 변화를 직접 대입해 확인한다.
 
+일계조건의 $i$번째 성분은 $\operatorname{Cov}(R_i,R_p)=\gamma\mu_i+\lambda$다. 두 자산의 식을 빼면 예산 제약의 공통 승수 $\lambda$가 사라진다.
+
+$$
+\operatorname{Cov}(R_i,R_p)-\operatorname{Cov}(R_j,R_p)
+=\gamma(\mu_i-\mu_j).
+$$
+
+자산 $j$를 $\varepsilon$만큼 팔아 $i$로 옮기면 기대수익은 $\varepsilon(\mu_i-\mu_j)$만큼 변하고, 분산의 절반은 일차적으로 왼쪽 공분산 차이에 $\varepsilon$을 곱한 만큼 변한다. 따라서 효율적 가지에서 $\gamma\ge0$는 **기대수익을 더 얻기 위해 감수하는 한계 위험비용**이다. 이 승수가 목표수익률에 따라 어떻게 달라지는지는 다음의 경계식에서 확인할 수 있다.
+
 ## 9. 평균·분산 경계의 방정식을 끝까지 유도하기
 
 앞에서 구한 $\mathbf w$에 $\Omega$를 곱하면 $\Omega\mathbf w=\gamma\boldsymbol\mu+\lambda\mathbf1$이다. 왼쪽에 $\mathbf w^\top$를 곱하면 분산이 $\sigma_p^2=\gamma\mathbf w^\top\boldsymbol\mu+\lambda\mathbf w^\top\mathbf1=\gamma m+\lambda$가 된다. 승수 값을 대입해 정리하면
@@ -155,7 +164,22 @@ $$
 
 ## 11. 두 포트폴리오로 경계 전체를 만드는 이유
 
-슬라이드 8에서 구한 승수를 모으면 $\mathbf w(m)=\mathbf w_G+(m-\mu_G)\mathbf h$로 쓸 수 있다. 여기서 $\mathbf h=\Omega^{-1}(A\boldsymbol\mu-B\mathbf1)/\Delta$이며 $\mathbf1^\top\mathbf h=0$, $\boldsymbol\mu^\top\mathbf h=1$이다. 목표 평균을 $d$만큼 높이면 총비중은 유지한 채 포트폴리오 평균이 $d$만큼 오르고, 비중은 $d\mathbf h$만큼 바뀐다. 이 선형 관계 덕분에 서로 다른 목표수익률 $m_a,m_b$의 경계 포트폴리오 두 개로 다른 목표의 비중도 표현할 수 있다.
+슬라이드 8의 승수를 비중식에 넣고 $m$에 관한 항을 모으면
+
+$$
+\mathbf w(m)=\frac{\Omega^{-1}}{\Delta}
+\bigl[(A\boldsymbol\mu-B\mathbf1)m+C\mathbf1-B\boldsymbol\mu\bigr].
+$$
+
+이는 $m$의 일차함수다. $m=\mu_G$에서 $\mathbf w_G$가 되므로 $\mathbf w(m)=\mathbf w_G+(m-\mu_G)\mathbf h$라 쓸 수 있고, 기울기는 $\mathbf h=\Omega^{-1}(A\boldsymbol\mu-B\mathbf1)/\Delta$다. 그 합계와 평균을 직접 계산하면
+
+$$
+\mathbf1^\top\mathbf h=\frac{AB-BA}{\Delta}=0,
+\qquad
+\boldsymbol\mu^\top\mathbf h=\frac{AC-B^2}{\Delta}=1.
+$$
+
+$\mathbf h$는 일부 자산을 판 금액으로 다른 자산을 사는 **순투자금 0의 재배분**이다. 목표 평균을 $d$만큼 높이면 총비중은 유지한 채 비중이 $d\mathbf h$만큼 바뀌고 평균은 정확히 $d$만큼 오른다. 이 선형 관계 덕분에 서로 다른 목표수익률 $m_a,m_b$의 경계 포트폴리오 두 개로 다른 목표의 비중도 표현할 수 있다.
 
 $$
 \begin{aligned}
@@ -168,15 +192,35 @@ $t m_a+(1-t)m_b=m$이므로 이 결합은 비중 합계 1과 목표 평균 $m$�
 
 ## 12. 무위험자산을 넣으면 생기는 접선
 
-두 자산 장에서 위험자산 조합 $P$와 무위험자산을 섞으면 $\mu_c=r_f+y(\mu_P-r_f)$, $\sigma_c=y\sigma_P$라는 직선을 얻었다. 자산이 많아져도 원리는 같다. 위험자산 내부의 조합 $P$를 바꿔 가며 직선의 기울기 $S_P=(\mu_P-r_f)/\sigma_P$를 비교한다.
+두 자산 장에서 위험자산 조합 $P$를 $y\ge0$만큼, 나머지를 무위험자산에 배분하면 $\mu_c=r_f+y(\mu_P-r_f)$, $\sigma_c=y\sigma_P$라는 직선을 얻었다. 자산이 많아져도 원리는 같다. 위험자산 내부의 조합 $P$를 바꿔 가며 직선의 기울기 $S_P=(\mu_P-r_f)/\sigma_P$를 비교한다.
 
-위험자산의 경계를 분산 함수 $v(m)=(Am^2-2Bm+C)/\Delta$로 나타내면 $S(m)=(m-r_f)/\sqrt{v(m)}$다. 내부 접점에서 $S'(m)=0$을 정리하면 $2v(m)=(m-r_f)v'(m)$이고, $v'(m)=2(Am-B)/\Delta$를 넣으면
+위험자산의 경계를 분산 함수 $v(m)=(Am^2-2Bm+C)/\Delta$로 나타내면 $S(m)=(m-r_f)/\sqrt{v(m)}$다. 미분하면
+
+$$
+S'(m)=\frac{v(m)-\tfrac12(m-r_f)v'(m)}{v(m)^{3/2}}.
+$$
+
+내부 접점에서는 분자가 0이다. $v'(m)=2(Am-B)/\Delta$를 대입하고 양변에 $\Delta$를 곱하면
+
+$$
+Am^2-2Bm+C=(m-r_f)(Am-B).
+$$
+
+오른쪽을 전개하면 $Am^2-Bm-Ar_fm+Br_f$다. 양쪽의 $Am^2$를 없애고 $m$을 모으면 $(B-Ar_f)m=C-Br_f$이므로
 
 $$
 m_T=\frac{C-Br_f}{B-Ar_f}\qquad(B-Ar_f>0)
 $$
 
-를 얻는다. $m_T-\mu_G=\Delta/[A(B-Ar_f)]>0$이므로 접점은 최소분산점보다 평균이 높은 **효율적 가지**에 있다. 위 식은 접점의 평균을 주고, 다음에는 이 평균을 만드는 위험자산 비중을 구한다. 도함수 조건은 위험자산 경계의 접선과 무위험점에서 접점으로 그은 직선의 기울기가 같다는 뜻이다.
+를 얻는다. $B-Ar_f>0$은 $r_f<\mu_G=B/A$와 같다. 이 조건에서 도함수는
+
+$$
+S'(m)=\frac{C-Br_f-(B-Ar_f)m}{\Delta\,v(m)^{3/2}}
+$$
+
+이므로 $m_T$ 전에는 양수, 이후에는 음수다. 따라서 단지 기울기가 0인 점을 찾은 것이 아니라 **샤프비율의 최대점**을 찾았다. $m_T-\mu_G=\Delta/[A(B-Ar_f)]>0$이므로 접점은 최소분산점보다 평균이 높은 효율적 가지에 있다.
+
+경제적으로는 목표수익률을 조금 올릴 때의 추가 보상과 추가 위험을 비교한 것이다. 접점 조건 $2v=(m-r_f)v'$는 $d\sigma/dm=\sigma/(m-r_f)$와 같다. 목표 평균을 한 단위 높이는 데 드는 **한계 표준편차**가 현재의 **초과수익 한 단위당 표준편차**와 같아진다. 접점을 지나면 추가 보상보다 위험이 더 빠르게 늘어 샤프비율이 낮아진다. 다음에는 이 평균을 만드는 위험자산 비중을 구한다.
 
 ## 13. 접점을 찾는 첫 단계: 초과수익의 위험 최소화
 

@@ -159,7 +159,17 @@ $$
 \boldsymbol\mu-r_f\mathbf1=(B-Ar_f)\Omega\mathbf w_M.
 $$
 
-양변에 $\mathbf w_M^\top$를 곱한다. 왼쪽은 $\mu_M-r_f$, 오른쪽의 이차형식은 $(B-Ar_f)\sigma_M^2$이므로 $B-Ar_f=(\mu_M-r_f)/\sigma_M^2$다. 또 $\Omega\mathbf w_M$의 $i$번째 성분은 $\operatorname{Cov}(R_i,R_M)$이다. 따라서 각 자산에 대해
+양변에 $\mathbf w_M^\top$를 곱한다. 비중 합이 1이므로 왼쪽은 $\mathbf w_M^\top\boldsymbol\mu-r_f\mathbf w_M^\top\mathbf1=\mu_M-r_f$다. 오른쪽의 이차형식은 $(B-Ar_f)\sigma_M^2$이므로 $B-Ar_f=(\mu_M-r_f)/\sigma_M^2$다. 이 값은 **시장분산 한 단위당 기대 위험프리미엄**이다.
+
+다음으로 행렬 곱의 성분을 풀어 쓰자. $R_M=\sum_jw_{M,j}R_j$이고 공분산은 선형이므로
+
+$$
+[\Omega\mathbf w_M]_i
+=\sum_jw_{M,j}\operatorname{Cov}(R_i,R_j)
+=\operatorname{Cov}(R_i,R_M).
+$$
+
+따라서 각 자산에 대해
 
 $$
 \mu_i=r_f+\underbrace{\frac{\operatorname{Cov}(R_i,R_M)}{\sigma_M^2}}_{\beta_i}(\mu_M-r_f).

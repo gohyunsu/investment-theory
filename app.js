@@ -1,5 +1,5 @@
 const prefix = document.body.dataset.prefix || '';
-const chapterNumbers = {'01-intro':'01','02-risk-return':'02','03-two-assets':'03','04-mean-variance':'04'};
+const chapterNumbers = {'01-intro':'01','02-risk-return':'02','03-two-assets':'03','04-mean-variance':'04','05-capm':'05','06-goldman-sachs':'06','07-fundamental-valuation':'07'};
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Preserve bookmarks from the earlier slide-at-a-time site.

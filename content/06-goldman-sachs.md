@@ -122,7 +122,32 @@ $$
 \mathbf h=(\tau\Omega)^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}Q
 $$
 
-라 쓰면 일계조건은 $\Lambda\boldsymbol\mu=\mathbf h$이고 사후 평균은 $\boldsymbol\mu_{GS}=\Lambda^{-1}\mathbf h$다. $\Lambda$가 양의 정부호이므로 해가 유일하며, 정규분포에서는 사후 최빈값과 평균이 같다. $\Lambda^{-1}$은 사후 공분산이다.
+라 쓰면 일계조건은 $\Lambda\boldsymbol\mu=\mathbf h$다. $\Lambda$는 양의 정부호인 prior 정밀도와 양의 준정부호인 견해 정밀도의 합이므로 양의 정부호다. 따라서 음의 로그밀도를 최소화하는 점은 유일하며 $\widehat{\boldsymbol\mu}=\Lambda^{-1}\mathbf h$다.
+
+이 점이 사후 **평균**이기도 한 이유는 밀도를 완전제곱하면 보인다. $c_0,c_1$을 $\boldsymbol\mu$와 무관한 상수라 쓰면
+
+$$
+\ell(\boldsymbol\mu)
+=\tfrac12\boldsymbol\mu^\top\Lambda\boldsymbol\mu
+-\mathbf h^\top\boldsymbol\mu+c_0.
+$$
+
+$\mathbf h=\Lambda\widehat{\boldsymbol\mu}$와 대칭성 $\Lambda^\top=\Lambda$를 이용해 가운데 항을 묶으면
+
+$$
+\ell(\boldsymbol\mu)
+=\tfrac12(\boldsymbol\mu-\widehat{\boldsymbol\mu})^\top
+\Lambda(\boldsymbol\mu-\widehat{\boldsymbol\mu})+c_1.
+$$
+
+사후밀도는 $\exp[-\ell(\boldsymbol\mu)]$에 비례하므로, 이는 평균 $\widehat{\boldsymbol\mu}$와 공분산 $\Lambda^{-1}$인 정규밀도다. 따라서
+
+$$
+\boldsymbol\mu\mid Q\sim N(\boldsymbol\mu_{GS},\Lambda^{-1}),
+\qquad \boldsymbol\mu_{GS}=\Lambda^{-1}\mathbf h.
+$$
+
+정밀도가 큰 방향에서는 평균을 조금만 움직여도 로그밀도의 벌점이 빠르게 커진다. 그 방향의 전망을 바꾸려면 더 강한 증거가 필요하다는 뜻이다. 견해가 추가하는 $P^\top\Sigma_v^{-1}P$는 **어떤 자산 조합에 대해 얼마나 더 확신하게 되었는지**를 나타낸다.
 
 같은 결과를 균형 평균에서 출발하는 형태로도 쓸 수 있다. 조정행렬을 $K=\tau\Omega P^\top(P\tau\Omega P^\top+\Sigma_v)^{-1}$로 정의하면
 
@@ -144,11 +169,20 @@ $$
 \boldsymbol\mu_{GS}=\boldsymbol\pi+\mathbf k_A(.14-\pi_A).
 $$
 
-분모는 **A 평균의 prior 분산과 견해 오차분산의 합**이다. A와 함께 움직이는 B·C의 평균도 공분산을 통해 조정된다. 계산하면 A에 대한 견해만 반영한 평균은 약 $(.1241,.1016,.0807)^\top$이다. 두 상대 견해를 함께 반영하면 약 $(.1164,.0957,.0849)^\top$이다. 후자의 경우 B와 C의 prior 격차 약 2%포인트가 견해에서 제시한 1%포인트에 가까워진다.
+분모는 **A 평균의 prior 분산과 견해 오차분산의 합**이다. A 자신의 조정계수만 계산하면
+
+$$
+k_{A,A}=\frac{.004(.0256)}{.004(.0256)+.02^2}
+\simeq .20382.
+$$
+
+따라서 $\mu_{GS,A}=(1-.20382)\pi_A+.20382(.14)\simeq.12407$이다. prior 평균 약 12%와 견해 14%의 차이를 전부 반영하지 않고 약 20.4%만 이동한다. 견해의 오차분산이 0에 가까워지면 이 계수는 1에, 매우 커지면 0에 가까워진다. 이것이 신뢰도에 따라 두 전망을 절충한다는 뜻이다.
+
+A와 함께 움직이는 B·C의 평균도 prior 공분산 $\tau\Omega_{BA}$, $\tau\Omega_{CA}$를 통해 조정된다. A에 대한 견해만 반영한 전체 평균은 약 $(.1241,.1016,.0807)^\top$이다. 두 상대 견해를 함께 반영하면 약 $(.1164,.0957,.0849)^\top$이다. 후자의 경우 B와 C의 prior 격차 약 2%포인트가 견해에서 제시한 1%포인트에 가까워진다.
 
 ## 13. 새 평균에서 접점 비중을 다시 구하기
 
-사후 평균을 얻은 뒤에는 앞 장의 접점 문제로 돌아간다. $\mathbf e_{GS}=\boldsymbol\mu_{GS}-r_f\mathbf1$라 하면 위험자산 내부의 접점 비중은
+사후 평균을 얻은 뒤에는 앞 장의 접점 문제로 돌아간다. 여기서는 **평균 전망을 갱신하고 수익률 공분산 $\Omega$는 유지**하는 선택 규칙을 쓴다. 평균 자체의 추정 불확실성을 나타내는 $\Lambda^{-1}$과 실현 수익률의 위험을 나타내는 $\Omega$를 혼동하지 않아야 한다. $\mathbf e_{GS}=\boldsymbol\mu_{GS}-r_f\mathbf1$라 하면, 정규화 분모가 양수일 때 위험자산 내부의 접점 비중은
 
 $$
 \mathbf w_{GS}=
@@ -210,7 +244,7 @@ $$
 
 ## 20. Treynor–Mazuy: 수익률 곡선의 볼록성
 
-시장 초과수익을 $x_t=r_{m,t}-r_{f,t}$라 하면 이 모형은 포트폴리오 초과수익을 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\gamma x_t^2+\varepsilon_t$로 회귀한다. 조건부 예측수익률의 시장 민감도는
+시장 초과수익을 $x_t=r_{m,t}-r_{f,t}$라 하면 이 모형은 포트폴리오 초과수익을 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\gamma x_t^2+\varepsilon_t$로 회귀한다. 아래에서는 $E[\varepsilon_t\mid x_t]=0$을 가정해 이차식을 조건부 평균으로 읽는다. 이차항을 넣어 OLS로 추정했다는 사실만으로 이 가정이 보장되지는 않으며, 가정 없이도 적합한 회귀곡선 자체의 기울기는 계산할 수 있다. 조건부 평균 가정 아래 시장 민감도는
 
 $$
 \frac{\partial E[r_{p,t}-r_{f,t}\mid x_t]}{\partial x_t}
@@ -225,7 +259,7 @@ $\gamma>0$이면 시장수익률이 높을수록 기울기가 커지는 **볼록
 
 ## 21. Henriksson–Merton: 상승·하락 구간의 두 beta
 
-같은 $x_t$에 대해 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\gamma\max(x_t,0)+\varepsilon_t$라 놓는다. $x_t<0$에서는 $\max(x_t,0)=0$이므로 예측수익의 기울기는 $\beta$다. $x_t>0$에서는 $(\beta+\gamma)x_t$가 되므로 기울기는 $\beta+\gamma$다.
+같은 $x_t$에 대해 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\gamma\max(x_t,0)+\varepsilon_t$라 놓는다. 앞과 같이 $E[\varepsilon_t\mid x_t]=0$을 가정하면 오른쪽의 꺾인 직선이 조건부 평균이다. $x_t<0$에서는 $\max(x_t,0)=0$이므로 예측수익의 기울기는 $\beta$다. $x_t>0$에서는 $(\beta+\gamma)x_t$가 되므로 기울기는 $\beta+\gamma$다.
 
 $$
 \beta_{\mathrm{down}}=\beta,\qquad

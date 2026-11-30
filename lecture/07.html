@@ -42,14 +42,55 @@ $$</p>
 \widehat P_T^{P/B}=\underbrace{(P/E)_C EPS_T}_{\widehat P_T^{P/E}}
 \frac{ROE_C}{ROE_T}.
 $$</p>
-<p>따라서 같은 비교기업을 쓰더라도 $P/E$와 $P/B$의 추정 가격이 달라지는 이유는 <strong>두 기업의 implied ROE가 다르기 때문</strong>이다. 적자로 분모가 0이 되거나 부호가 바뀌면 이 비율로 비교할 수 없다.</p></div></div></section><section class="slide" id="s19" data-slide="19"><div class="slide-heading"><span class="slide-index">07 / 19</span><h2>Hybrid에서도 ROE 변화가 차이를 만든다</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-19.webp" data-zoom-label="기업가치 평가 · 슬라이드 19" aria-label="슬라이드 19 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-19.webp" alt="기업가치 평가 슬라이드 19: Hybrid에서도 ROE 변화가 차이를 만든다" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 19</figcaption></figure><div class="explanation"><p>Hybrid 가격을 $P/E$와 $P/B$로 각각 구하고 앞의 항등식을 시점 $0,1$에 적용하면 두 가격의 비율은</p>
+<p>따라서 같은 비교기업을 쓰더라도 $P/E$와 $P/B$의 추정 가격이 달라지는 이유는 <strong>두 기업의 implied ROE가 다르기 때문</strong>이다. 적자로 분모가 0이 되거나 부호가 바뀌면 이 비율로 비교할 수 없다.</p></div></div></section><section class="slide" id="s19" data-slide="19"><div class="slide-heading"><span class="slide-index">07 / 19</span><h2>Hybrid에서도 ROE 변화가 차이를 만든다</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-19.webp" data-zoom-label="기업가치 평가 · 슬라이드 19" aria-label="슬라이드 19 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-19.webp" alt="기업가치 평가 슬라이드 19: Hybrid에서도 ROE 변화가 차이를 만든다" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 19</figcaption></figure><div class="explanation"><p>Hybrid는 대상 기업의 과거 배수에 비교기업의 배수 변화율을 곱한다. $m^E=P/E$, $m^B=P/B$라 쓰면 두 방식의 가격은</p>
+<p>$$
+\widehat P_T^{H,P/E}=m^E_{T,0}
+\frac{m^E_{C,1}}{m^E_{C,0}}EPS_{T,1},
+$$</p>
+<p>$$
+\widehat P_T^{H,P/B}=m^B_{T,0}
+\frac{m^B_{C,1}}{m^B_{C,0}}BPS_{T,1}.
+$$</p>
+<p>이하에서는 가격·이익·장부자본이 모두 양수라고 하자. 각 기업·시점에 $m^B=m^E ROE$를 대입해 두 가격을 나누면 공통된 $m^E$들이 소거되어</p>
+<p>$$
+\frac{\widehat P_T^{H,P/B}}{\widehat P_T^{H,P/E}}
+=ROE_{T,0}\frac{ROE_{C,1}}{ROE_{C,0}}
+\frac{BPS_{T,1}}{EPS_{T,1}}.
+$$</p>
+<p>마지막 비율이 $1/ROE_{T,1}$이므로</p>
 <p>$$
 \frac{\widehat P_T^{H,P/B}}{\widehat P_T^{H,P/E}}
 =\frac{ROE_{C,1}/ROE_{C,0}}{ROE_{T,1}/ROE_{T,0}}.
 $$</p>
 <p>비교기업의 <strong>ROE 성장 배율</strong>이 대상보다 크면 Hybrid의 $P/B$ 가격이 $P/E$ 가격보다 커진다. 이는 두 배수가 독립된 가격 신호가 아니라 가격·이익·장부가치를 다른 순서로 결합한 값임을 보여 준다. 회계상 ROE를 쓰는 경우에는 $EPS/BPS$와 정의가 같은지 먼저 확인한다.</p></div></div></section><section class="slide" id="s20" data-slide="20"><div class="slide-heading"><span class="slide-index">07 / 20</span><h2>국가 간 배수 격차를 읽는 법</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-20.webp" data-zoom-label="기업가치 평가 · 슬라이드 20" aria-label="슬라이드 20 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-20.webp" alt="기업가치 평가 슬라이드 20: 국가 간 배수 격차를 읽는 법" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 20</figcaption></figure><div class="explanation"><p>제시된 한국·미국 지수의 시점별 비교에서는 미국의 $P/E$가 대략 두 배, $P/B$는 대략 네 배다. 항등식 $P/B=(P/E)\times ROE_{\mathrm{implied}}$에 따르면 후자의 더 큰 격차는 <strong>이익 대비 장부자본의 차이</strong>도 반영한다. 산업 구성, 예상 성장, 자본비용, 회계상 장부금액이 모두 후보 원인이다.</p>
 <p>지수 전체의 배수는 개별 기업 배수의 단순 평균과 같지 않다. 시가총액 가중방식과 적자 기업의 처리, 측정 시점도 맞춰야 한다. 이 표는 특정 시점의 비교로 읽고 영구적인 국가 특성으로 확대하지 않는다.</p></div></div></section><section class="slide" id="s21" data-slide="21"><div class="slide-heading"><span class="slide-index">07 / 21</span><h2>회계 처리와 장부자본의 비교 가능성</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-21.webp" data-zoom-label="기업가치 평가 · 슬라이드 21" aria-label="슬라이드 21 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-21.webp" alt="기업가치 평가 슬라이드 21: 회계 처리와 장부자본의 비교 가능성" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 21</figcaption></figure><div class="explanation"><p>같은 경제적 사업도 연구개발비의 자산화 여부, 유형자산의 재평가, 손상 처리에 따라 $BPS$와 $EPS$가 달라진다. 예를 들어 개발비를 자산으로 인식하면 현재의 비용이 줄고 장부자본이 늘 수 있지만 이후에는 상각이나 손상비용이 생긴다. 따라서 $P/B$의 국가 간 차이를 <strong>미인식 무형자산 가치</strong> 하나로 설명할 수는 없다.</p>
-<p>IFRS의 <a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/" target="_blank" rel="noopener noreferrer">IAS 16</a>은 유형자산의 측정 원칙을, <a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/" target="_blank" rel="noopener noreferrer">IAS 36</a>은 손상과 일부 환입의 조건을 정한다. 어떤 기업이 어떤 선택을 했는지는 재무제표 주석으로 확인해야 한다. 이익도 회계 선택의 영향을 받으므로 $P/E$가 회계 차이에서 자동으로 자유로운 것은 아니다.</p></div></div></section><section class="slide" id="s22" data-slide="22"><div class="slide-heading"><span class="slide-index">07 / 22</span><h2>Gordon 성장모형에서 P/B를 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-22.webp" data-zoom-label="기업가치 평가 · 슬라이드 22" aria-label="슬라이드 22 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-22.webp" alt="기업가치 평가 슬라이드 22: Gordon 성장모형에서 P/B를 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 22</figcaption></figure><div class="explanation"><p>다음 기간 배당 $D_1$이 이후 매년 $g$로 성장하고 주주의 요구수익률이 $k&gt;g$라면 등비급수로 $P_0=D_1/(k-g)$다. 다음 기간 이익의 유보율을 $b$라 하면 $D_1=EPS_1(1-b)$다. 재투자 수익률을 일정한 $ROE$로 놓아 $g=b\,ROE$라고 가정하고, $EPS_1=BPS_0\,ROE$라 쓰면</p>
+<p>IFRS의 <a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/" target="_blank" rel="noopener noreferrer">IAS 16</a>은 유형자산의 측정 원칙을, <a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/" target="_blank" rel="noopener noreferrer">IAS 36</a>은 손상과 일부 환입의 조건을 정한다. 어떤 기업이 어떤 선택을 했는지는 재무제표 주석으로 확인해야 한다. 이익도 회계 선택의 영향을 받으므로 $P/E$가 회계 차이에서 자동으로 자유로운 것은 아니다.</p></div></div></section><section class="slide" id="s22" data-slide="22"><div class="slide-heading"><span class="slide-index">07 / 22</span><h2>Gordon 성장모형에서 P/B를 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-22.webp" data-zoom-label="기업가치 평가 · 슬라이드 22" aria-label="슬라이드 22 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-22.webp" alt="기업가치 평가 슬라이드 22: Gordon 성장모형에서 P/B를 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 22</figcaption></figure><div class="explanation"><p>먼저 이익을 유보하는 일이 어떻게 성장으로 이어지는지 보자. 기초 주당 장부자본이 $BPS_{t-1}$이고, 기존 자본과 새로 재투자한 자본이 매년 같은 $ROE&gt;0$를 번다고 가정한다. 이때 $EPS_t=ROE\cdot BPS_{t-1}$다. 유보율 $0\le b&lt;1$이 일정하면 배당은 $D_t=(1-b)EPS_t$다.</p>
+<p>신주 발행·자사주 거래가 없고, 배당 외 장부자본의 변화가 모두 이익에 포함되는 <strong>clean surplus</strong>를 가정하면</p>
+<p>$$
+\begin{aligned}
+BPS_t&amp;=BPS_{t-1}+EPS_t-D_t\\
+&amp;=BPS_{t-1}+b\,EPS_t\\
+&amp;=(1+b\,ROE)BPS_{t-1}.
+\end{aligned}
+$$</p>
+<p>첫 줄은 기초 자본에 이익을 더하고 주주에게 지급한 배당을 뺀 장부상 관계다. 둘째 줄의 $b\,EPS_t$는 회사에 남겨 다음 기의 이익을 만드는 자금이다. 따라서 장부자본은 $g=b\,ROE$로 성장한다. $ROE$와 $b$가 일정하므로 이익과 배당도 같은 비율로 성장한다.</p>
+<p>$$
+\frac{EPS_{t+1}}{EPS_t}
+=\frac{BPS_t}{BPS_{t-1}}=1+g,
+\qquad \frac{D_{t+1}}{D_t}=1+g.
+$$</p>
+<p>이제 $BPS_0&gt;0$, 주주의 일정한 요구수익률 $k&gt;g$를 두자. 주가를 미래 배당의 현재가치로 평가하면 $D_t=D_1(1+g)^{t-1}$이므로</p>
+<p>$$
+\begin{aligned}
+P_0&amp;=\sum_{t=1}^{\infty}\frac{D_1(1+g)^{t-1}}{(1+k)^t}\\
+&amp;=\frac{D_1}{1+k}\sum_{j=0}^{\infty}
+\left(\frac{1+g}{1+k}\right)^j\\
+&amp;=\frac{D_1}{1+k}\frac{1}{1-(1+g)/(1+k)}\\
+&amp;=\frac{D_1}{k-g}.
+\end{aligned}
+$$</p>
+<p>셋째 줄은 공비 $(1+g)/(1+k)&lt;1$인 등비급수의 합이다. 배당이 성장해도 할인율이 더 높아야 먼 미래 배당의 현재가치가 충분히 작아진다. 이 평가는 할인된 먼 미래 매각가격이 0으로 수렴하는 조건을 전제로 하며, 그 연결은 아래에서 확인한다.</p>
+<p>여기에 $D_1=BPS_0\,ROE(1-b)$와 $b\,ROE=g$를 차례로 넣으면</p>
 <p>$$
 \begin{aligned}
 P_0&amp;=\frac{BPS_0\,ROE(1-b)}{k-g}\\
@@ -59,7 +100,22 @@ $$</p>
 <p>$$
 \frac{P_0}{BPS_0}=1+\frac{ROE-k}{k-g}.
 $$</p>
-<p>첫 등식은 배당을 할인한 결과이고, 둘째는 $ROE-g=(k-g)+(ROE-k)$로 나눈 것이다. $ROE&gt;k$이면 기존 장부자본이 자본비용을 넘는 이익을 창출하므로 $P/B&gt;1$이다. 재투자가 이 가치에 얼마나 더하는지는 다음 슬라이드에서 따로 계산한다. 이 유도는 <strong>일정한 ROE·유보율·성장률</strong>과 분모의 시점 일치를 전제로 한다.</p></div></div></section><section class="slide" id="s23" data-slide="23"><div class="slide-heading"><span class="slide-index">07 / 23</span><h2>성장기회의 가치를 분리해 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-23.webp" data-zoom-label="기업가치 평가 · 슬라이드 23" aria-label="슬라이드 23 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-23.webp" alt="기업가치 평가 슬라이드 23: 성장기회의 가치를 분리해 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 23</figcaption></figure><div class="explanation"><p>재투자가 없고 다음 기간 이익 $EPS_1=BPS_0 ROE$를 전부 배당하면 기존 사업의 가치는 $AIP=EPS_1/k=BPS_0 ROE/k$다. 앞의 총가치에서 빼면</p>
+<p>가격식에서는 $ROE(1-b)=ROE-g$를 썼다. 이어 $BPS_0$로 나누고 $ROE-g=(k-g)+(ROE-k)$로 분해하면 마지막의 $P/B$ 식을 얻는다. 장부자본 1원당 이익 $ROE$가 요구수익 $k$를 넘을수록 장부가치 이상의 가격이 정당화된다. <strong>재투자도 같은 수익성을 유지한다는 가정</strong> 아래에서 성장률 $g$가 높으면 이 초과이익이 더 빠르게 늘어난다. 그중 재투자가 더하는 가치는 다음 슬라이드에서 분리한다.</p><details class="deep-note"><summary>매각가격에서 배당 현재가치로 연결하기</summary><p>주식을 다음 기에 팔 수 있는데 왜 배당만 할인하는지, 유한한 보유기간부터 살펴보자. $D_t$와 $P_t$를 모형의 예상 배당과 배당 후 가격이라 하고, 각 기간에 같은 요구수익률 $k$로 평가하는 관계 $P_{t-1}=(D_t+P_t)/(1+k)$를 사용한다. 다음 기 가격식을 차례로 대입하면</p>
+<p>$$
+\begin{aligned}
+P_0&amp;=\frac{D_1}{1+k}+\frac{P_1}{1+k}\\
+&amp;=\frac{D_1}{1+k}+\frac{D_2}{(1+k)^2}
++\frac{P_2}{(1+k)^2}\\
+&amp;=\sum_{t=1}^{N}\frac{D_t}{(1+k)^t}
++\frac{P_N}{(1+k)^N}.
+\end{aligned}
+$$</p>
+<p>각 단계는 중간 매수자가 지불할 가격을 그 이후의 배당과 재판매 가격으로 풀어 쓰는 과정이다. $N\to\infty$에서 마지막 항이 0으로 수렴한다는 <strong>no-bubble 조건</strong>을 추가하면 무한 배당의 현재가치만 남는다. 이 조건은 일기간 가격식만으로 자동 보장되지 않는 별도의 경계조건이다.</p>
+<p>Gordon 모형의 공비를 $q=(1+g)/(1+k)$라 두면 첫 $N$기 배당의 현재가치는</p>
+<p>$$
+\frac{D_1}{1+k}\frac{1-q^N}{1-q}.
+$$</p>
+<p>$0\le g&lt;k$에서는 $0&lt;q&lt;1$이므로 $q^N\to0$이고 본문의 $D_1/(k-g)$를 얻는다. $g\ge k$이면 양의 배당의 합이 수렴하지 않는다. 이때 공식의 분모에 0이나 음수가 나왔다고 그대로 가격으로 읽는 대신, 영구 성장 가정을 고쳐야 한다.</p></details></div></div></section><section class="slide" id="s23" data-slide="23"><div class="slide-heading"><span class="slide-index">07 / 23</span><h2>성장기회의 가치를 분리해 유도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-23.webp" data-zoom-label="기업가치 평가 · 슬라이드 23" aria-label="슬라이드 23 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-23.webp" alt="기업가치 평가 슬라이드 23: 성장기회의 가치를 분리해 유도" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 23</figcaption></figure><div class="explanation"><p>재투자가 없고 다음 기간 이익 $EPS_1=BPS_0 ROE$를 전부 배당하면 기존 사업의 가치는 $AIP=EPS_1/k=BPS_0 ROE/k$다. 앞의 총가치에서 빼면</p>
 <p>$$
 PVGO=P_0-AIP.
 $$</p>
@@ -69,7 +125,9 @@ $$</p>
 <p>$$
 PVGO=BPS_0\frac{g(ROE-k)}{k(k-g)}.
 $$</p>
-<p>분자를 통분하면 $k(ROE-g)-ROE(k-g)=g(ROE-k)$다. $g=b\,ROE$를 넣을 수도 있다. <strong>성장률 $g&gt;0$만으로 PVGO가 양수인 것은 아니다.</strong> 재투자 ROE가 요구수익률 $k$를 넘어야 한다. 반대로 ROE가 $k$보다 낮다면 유보를 늘릴수록 기존 사업의 이익을 주주에게 돌려주는 경우보다 가치가 작아진다.</p></div></div></section><section class="slide" id="s24" data-slide="24"><div class="slide-heading"><span class="slide-index">07 / 24</span><h2>동일한 가정에서는 P/E와 P/B가 같은 가격을 준다</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-24.webp" data-zoom-label="기업가치 평가 · 슬라이드 24" aria-label="슬라이드 24 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-24.webp" alt="기업가치 평가 슬라이드 24: 동일한 가정에서는 P/E와 P/B가 같은 가격을 준다" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 24</figcaption></figure><div class="explanation"><p>$EPS_1=BPS_0 ROE$이므로 같은 모형의 $P/B$를 $ROE$로 나누면 $P_0/EPS_1=(ROE-g)/[ROE(k-g)]$다. 다시 $EPS_1$을 곱하면</p>
+<p>분자를 통분하면 $k(ROE-g)-ROE(k-g)=g(ROE-k)$다. $g=b\,ROE$를 넣을 수도 있다. <strong>성장률 $g&gt;0$만으로 PVGO가 양수인 것은 아니다.</strong> 재투자 ROE가 요구수익률 $k$를 넘어야 한다. 반대로 ROE가 $k$보다 낮다면 유보를 늘릴수록 기존 사업의 이익을 주주에게 돌려주는 경우보다 가치가 작아진다.</p>
+<p>유보한 1원을 투자안 하나로 생각하면 이 조건이 분명해진다. 투자 시점에 1원을 쓰고, 그 자본이 유지되면서 다음 기부터 매년 $ROE$원의 이익을 계속 낸다고 하자. 추가 이익을 전부 배당할 때 그 투자안의 순현재가치는 $NPV=-1+ROE/k$다. 따라서 $ROE&gt;k$일 때만 재투자 1원이 주주에게 투자비용 1원을 넘는 가치를 만든다. $ROE=k$이면 비용만 회수해 NPV가 0이다. 앞의 PVGO는 이런 미래 재투자의 가치를 오늘 시점으로 모은 값이다.</p>
+<p>예를 들어 $BPS_0=100$, $ROE=15\%$, $k=10\%$, $b=40\%$이면 $g=6\%$, $D_1=9$다. 총가치는 $9/(.10-.06)=225$, 성장 없이 전액 배당하는 가치는 $15/.10=150$이므로 $PVGO=75$다. $b=0$으로 바꾸면 $PVGO=0$이지만 $P/B=150/100=1.5$다. <strong>기존 사업의 높은 수익성</strong>과 <strong>앞으로 추가할 투자의 가치</strong>는 구분해야 한다.</p></div></div></section><section class="slide" id="s24" data-slide="24"><div class="slide-heading"><span class="slide-index">07 / 24</span><h2>동일한 가정에서는 P/E와 P/B가 같은 가격을 준다</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/07-fundamental-valuation-24.webp" data-zoom-label="기업가치 평가 · 슬라이드 24" aria-label="슬라이드 24 이미지 확대"><img src="../assets/slides/07-fundamental-valuation-24.webp" alt="기업가치 평가 슬라이드 24: 동일한 가정에서는 P/E와 P/B가 같은 가격을 준다" width="1600" height="1200" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 24</figcaption></figure><div class="explanation"><p>$EPS_1=BPS_0 ROE$이므로 같은 모형의 $P/B$를 $ROE$로 나누면 $P_0/EPS_1=(ROE-g)/[ROE(k-g)]$다. 다시 $EPS_1$을 곱하면</p>
 <p>$$
 \left(\frac{P}{E}\right)EPS_1
 =\frac{ROE-g}{ROE(k-g)}(BPS_0 ROE).
