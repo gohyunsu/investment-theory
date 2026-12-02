@@ -5,6 +5,7 @@ import json
 import shutil
 from pathlib import Path
 
+from build import EXPECTED_PAGES
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = (ROOT / "_site").resolve()
@@ -12,8 +13,9 @@ if TARGET.parent != ROOT.resolve():
     raise RuntimeError("Unexpected publication directory")
 
 manifest = json.loads((ROOT / "assets/slide-manifest.json").read_text(encoding="utf-8"))
-if len(manifest) != 161:
-    raise RuntimeError("Expected exactly 161 slide images")
+expected_total = sum(EXPECTED_PAGES.values())
+if len(manifest) != expected_total:
+    raise RuntimeError(f"Expected exactly {expected_total} slide images")
 
 allowed = [
     "index.html",
@@ -31,6 +33,8 @@ allowed = [
     "lecture/07.html",
 ]
 allowed += [entry["path"] for entry in manifest]
+if any(Path(entry["path"]).parent.as_posix() != "assets/slides" or Path(entry["path"]).suffix != ".webp" for entry in manifest):
+    raise RuntimeError("Slide images must be WebP files inside assets/slides")
 if len(allowed) != len(set(allowed)):
     raise RuntimeError("Duplicate publication path")
 for relative in allowed:

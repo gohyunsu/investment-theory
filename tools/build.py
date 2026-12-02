@@ -20,7 +20,7 @@ CHAPTERS = [
 EXPECTED_PAGES = {
     "01-intro": 22, "02-risk-return": 22, "03-two-assets": 22,
     "04-mean-variance": 17, "05-capm": 31, "06-goldman-sachs": 22,
-    "07-fundamental-valuation": 25,
+    "07-fundamental-valuation": 38,
 }
 SLIDE_RE = re.compile(r"^## (\d+)\. (.+)$", re.MULTILINE)
 NOTE_RE = re.compile(r"^## ([\w-]+/\d+) \| (.+)$", re.MULTILINE)
@@ -111,10 +111,14 @@ def main() -> None:
             if slide["id"] in notes:
                 slide[key] = notes[slide["id"]]
     manifest = json.loads((ROOT / "assets/slide-manifest.json").read_text(encoding="utf-8"))
-    paths = {item["path"] for item in manifest}
     expected_total = sum(EXPECTED_PAGES.values())
-    if len(slides) != expected_total or len(paths) != expected_total or any(slide["image"] not in paths for slide in slides):
+    expected_images = [(slide["chapter"], slide["page"], slide["image"]) for slide in slides]
+    manifest_images = [(item["chapter"], item["page"], item["path"]) for item in manifest]
+    if len(slides) != expected_total or expected_images != manifest_images:
         raise ValueError(f"The guide and slide image manifest must align on all {expected_total} pages")
+    for slide, item in zip(slides, manifest):
+        if "width" in item and "height" in item:
+            slide["imageWidth"], slide["imageHeight"] = item["width"], item["height"]
     from site_builder import build_site
     build_site(ROOT, slides)
     print(f"Built {len(slides)} slide sections, data.json, home and chapter pages")

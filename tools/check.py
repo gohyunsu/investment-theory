@@ -8,20 +8,23 @@ from pathlib import Path
 
 from PIL import Image
 
+from build import EXPECTED_PAGES
 
 root = Path(__file__).resolve().parents[1]
 slides = json.loads((root / "data.json").read_text(encoding="utf-8"))
 manifest = json.loads((root / "assets/slide-manifest.json").read_text(encoding="utf-8"))
-expected_counts = {"01-intro": 22, "02-risk-return": 22, "03-two-assets": 22, "04-mean-variance": 17, "05-capm": 31, "06-goldman-sachs": 22, "07-fundamental-valuation": 25}
+expected_counts = EXPECTED_PAGES
 expected_total = sum(expected_counts.values())
 assert len(slides) == len(manifest) == expected_total
 assert len({slide["id"] for slide in slides}) == expected_total
 assert [slide["image"] for slide in slides] == [entry["path"] for entry in manifest]
-for slide in slides:
+for slide, entry in zip(slides, manifest):
     image = root / slide["image"]
     assert image.is_file(), slide["id"]
     with Image.open(image) as picture:
         assert picture.width >= 1500 and picture.height >= 900, slide["id"]
+        assert picture.size == (entry.get("width", 1600), entry.get("height", 1200)), slide["id"]
+        assert picture.size == (slide.get("imageWidth", 1600), slide.get("imageHeight", 1200)), slide["id"]
     assert slide["title"] and slide["html"] and "\ufffd" not in slide["html"]
     for key in ("deep", "case", "supplement"):
         if key in slide:
@@ -34,8 +37,8 @@ for chapter_number, (chapter_slug, expected) in enumerate(expected_counts.items(
     assert len(re.findall(r'<section class="slide" id="s\d{2}"', page)) == expected
     for slide in chapter_slides:
         assert f'id="s{slide["page"]:02}"' in page
-        assert f'../{slide["image"]}' in page
-    assert page.count('width="1600" height="1200"') == expected
+        width, height = slide.get("imageWidth", 1600), slide.get("imageHeight", 1200)
+        assert re.search(rf'<img src="../{re.escape(slide["image"])}" [^>]* width="{width}" height="{height}"', page), slide["id"]
     assert page.count('class="case-note"') == sum("case" in slide for slide in chapter_slides)
     assert page.count('class="deep-note"') == sum("deep" in slide for slide in chapter_slides)
     assert page.count('<details>') == sum("supplement" in slide for slide in chapter_slides)

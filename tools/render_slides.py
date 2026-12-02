@@ -26,8 +26,8 @@ SOURCES = [
 
 
 def page_count(pdf: Path) -> int:
-    result = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True)
-    return int(next(line.split(":", 1)[1].strip() for line in result.stdout.splitlines() if line.startswith("Pages:")))
+    result = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, check=True)
+    return int(next(line.split(b":", 1)[1].strip() for line in result.stdout.splitlines() if line.startswith(b"Pages:")))
 
 
 def main() -> None:
@@ -56,7 +56,11 @@ def main() -> None:
                 target = destination / f"{slug}-{number:02}.webp"
                 with Image.open(path) as image:
                     image.convert("RGB").save(target, "WEBP", quality=88, method=6)
-                manifest.append({"chapter": slug, "page": number, "path": str(target).replace("\\", "/")})
+                    width, height = image.size
+                entry = {"chapter": slug, "page": number, "path": target.as_posix()}
+                if (width, height) != (1600, 1200):
+                    entry.update(width=width, height=height)
+                manifest.append(entry)
         print(f"{name}: {count} pages")
     order = {slug: index for index, (slug, _) in enumerate(SOURCES)}
     manifest.sort(key=lambda item: (order[item["chapter"]], item["page"]))
