@@ -15,6 +15,7 @@ slides = json.loads((root / "data.json").read_text(encoding="utf-8"))
 manifest = json.loads((root / "assets/slide-manifest.json").read_text(encoding="utf-8"))
 expected_counts = EXPECTED_PAGES
 expected_total = sum(expected_counts.values())
+chapter_sizes = {f"{number:02}": count for number, count in enumerate(expected_counts.values(), 1)}
 assert len(slides) == len(manifest) == expected_total
 assert len({slide["id"] for slide in slides}) == expected_total
 assert [slide["image"] for slide in slides] == [entry["path"] for entry in manifest]
@@ -42,6 +43,8 @@ for chapter_number, (chapter_slug, expected) in enumerate(expected_counts.items(
     assert page.count('class="case-note"') == sum("case" in slide for slide in chapter_slides)
     assert page.count('class="deep-note"') == sum("deep" in slide for slide in chapter_slides)
     assert page.count('<details>') == sum("supplement" in slide for slide in chapter_slides)
+    for chapter, target in re.findall(r'<a href="(?:(\d{2})\.html)?#s(\d{2})"', page):
+        assert 1 <= int(target) <= chapter_sizes.get(chapter or f"{chapter_number:02}", 0), (chapter, target)
     assert "MATHPLACEHOLDER" not in page
     assert "guide.pdf" not in page and "guide.tex" not in page
 assert (root / "index.html").read_text(encoding="utf-8").count('<a class="overview-card ') == len(expected_counts)
