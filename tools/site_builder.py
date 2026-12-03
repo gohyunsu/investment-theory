@@ -10,12 +10,12 @@ CHAPTERS = [
     {
         "slug": "01-intro", "number": "01", "title": "투자와 금융자산",
         "tagline": "실물·금융자산과 투자관리",
-        "intro": "투자는 현재의 자원을 불확실한 미래의 현금흐름과 교환하는 선택이다. 먼저 자산이 어떤 청구권을 뜻하는지, 주식·채권·파생상품의 현금흐름이 어떻게 다른지 살펴본다. 이후 투자자가 기대수익, 위험, 거래제약을 함께 고려해야 하는 이유를 연결한다.",
+        "intro": "미래의 어느 시점에, 어떤 상황에서 돈을 받을 수 있는지에 따라 오늘의 가치가 달라진다. 주식·채권·파생상품의 지급 구조에서 투자 선택의 기준을 찾는다.",
     },
     {
         "slug": "02-risk-return", "number": "02", "title": "수익률과 위험",
         "tagline": "보유기간 수익률·분포·손실",
-        "intro": "가격 변화와 배당을 하나의 보유기간 수익률로 묶은 뒤, 확률분포의 평균과 분산으로 미래 성과를 표현한다. 표본으로 모수를 추정할 때의 한계, 여러 기간의 수익률 계산, 손실의 꼬리를 읽는 방법까지 차례로 이어진다.",
+        "intro": "수익률의 평균이 같아도 큰 손실이 일어날 가능성은 다르다. 보유기간 수익률을 계산하고, 관측 자료에서 평균·변동성·손실 위험·공분산을 읽는다.",
     },
     {
         "slug": "03-two-assets", "number": "03", "title": "두 자산 포트폴리오",
@@ -25,12 +25,12 @@ CHAPTERS = [
     {
         "slug": "04-mean-variance", "number": "04", "title": "여러 자산의 평균·분산 분석",
         "tagline": "행렬·GMVP·접점 포트폴리오",
-        "intro": "두 자산에서 익힌 평균·분산 분석을 여러 위험자산으로 확장한다. 벡터와 공분산행렬로 포트폴리오의 평균과 분산을 표현하고, 목표수익률별 최소분산 해에서 GMVP와 two-fund separation을 유도한다. 무위험자산을 추가한 뒤 접점 비중까지 구한다.",
+        "intro": "자산이 많아져도 목표는 같다. 공분산행렬로 주어진 수익률을 가장 낮은 위험으로 달성하는 비중을 찾고, 두 펀드로 경계를 만들 수 있는 이유를 확인한다.",
     },
     {
         "slug": "05-capm", "number": "05", "title": "자본자산가격결정모형",
         "tagline": "시장균형·beta·CML과 SML",
-        "intro": "세 위험자산의 접점 조합을 시장의 수요와 공급에 연결해 CAPM의 기대수익률 식을 유도한다. beta가 나타내는 시장위험을 수치로 검산하고, 수익률의 체계적·고유 부분을 분해한 뒤 CML과 SML의 적용 범위를 살펴본다.",
+        "intro": "시장과 함께 움직이는 위험에는 얼마의 보상이 붙을까? 세 자산의 시장균형에서 CAPM을 유도하고, 개별 자산의 beta와 포트폴리오의 총위험을 구분한다.",
     },
     {
         "slug": "06-goldman-sachs", "number": "06", "title": "Black–Litterman과 성과평가",
@@ -40,7 +40,7 @@ CHAPTERS = [
     {
         "slug": "07-fundamental-valuation", "number": "07", "title": "기업가치 평가",
         "tagline": "비교기업·가격배수·성장기회",
-        "intro": "기업의 기존 사업과 성장기회를 구분한 뒤 비교기업·과거 거래의 가격배수로 주가를 추정한다. P/E와 P/B의 관계를 ROE로 풀고, Gordon 성장모형에서 배수와 성장기회의 경제적 의미를 유도한다.",
+        "intro": "같은 기업을 평가해도 비교기업과 배수에 따라 추정 주가가 달라진다. 실제 기업의 사례에서 차이를 계산하고, ROE와 성장투자가 그 차이를 어떻게 설명하는지 읽는다.",
     },
 ]
 
@@ -97,7 +97,7 @@ def home(slides: list[dict]) -> str:
     refs = ''.join(f'<li><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a></li>' for label, url in REFERENCES)
     content = f'''<main id="main" class="home-main"><section class="home-hero"><div class="eyebrow">주식, 채권, 파생금융상품 1: 이론</div><h1>투자의 원리부터<br><em>기업가치까지</em></h1><p>자산의 현금흐름을 수익률과 위험으로 비교하고, 최적 선택을 시장균형·운용성과·기업가치 평가로 연결한다. 각 슬라이드와 해설을 같은 자리에서 읽을 수 있다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><span>{len(CHAPTERS)}개 장 · {len(slides)}개 슬라이드</span></div><div class="hero-formula" aria-label="포트폴리오 분산">$$\\sigma_p^2=\\mathbf{{w}}^\\top\\Sigma\\mathbf{{w}}$$</div></section>
 <section class="learning-path"><div class="section-kicker">학습 경로</div><h2>선택에서 가치평가까지</h2><div class="path-line"><span>현금흐름</span><b>→</b><span>수익률과 위험</span><b>→</b><span>포트폴리오 선택</span><b>→</b><span>시장균형</span><b>→</b><span>견해와 성과</span><b>→</b><span>기업가치</span></div><div class="overview-grid">{''.join(cards)}</div></section>
-<section class="home-note"><h2>읽는 방법</h2><p>왼쪽에서 슬라이드 화면을 확인하고 오른쪽 해설에서 개념의 배경, 계산 과정, 경제학적 의미를 따라가세요. 이미지를 눌러 확대할 수 있습니다. 추가 설명은 필요한 곳에서 펼쳐 읽을 수 있습니다.</p><details class="further-reading"><summary>더 읽을 자료</summary><ul>{refs}</ul></details></section>{footer('')}</main>'''
+<section class="home-note"><h2>읽는 방법</h2><p>슬라이드와 해설을 함께 읽고, 표나 그래프는 이미지를 눌러 확대하세요. 긴 증명과 보충 사례는 필요한 곳에서 펼쳐 볼 수 있습니다.</p><details class="further-reading"><summary>더 읽을 자료</summary><ul>{refs}</ul></details></section>{footer('')}</main>'''
     return layout('', '전체 목차', f'투자와 금융자산, 수익률과 위험, 포트폴리오 선택을 {len(slides)}개 슬라이드에 따라 배우는 학습 가이드.', content)
 
 

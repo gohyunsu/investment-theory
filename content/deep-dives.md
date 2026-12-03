@@ -120,6 +120,32 @@ $$
 
 로그수익률의 자기공분산이 모두 0일 때만 $\operatorname{SD}(L_T)=\sqrt T\operatorname{SD}(\ell_t)$가 정확하다. 단순수익률은 곱으로 연결되므로 독립이어도 연간 **단순수익률**의 평균은 $T\mu_m$이 아니라 $(1+\mu_m)^T-1$이다. 제곱근 규칙을 어떤 수익률과 가정에 적용하는지 구별해야 한다.
 
+## 02-risk-return/15 | 표본분산에서 자유도 하나가 줄어드는 이유
+
+표본평균 주변의 제곱편차를 참평균 주변의 제곱편차로 바꾸어 계산한다. $R_t-\bar R=(R_t-\mu)-(\bar R-\mu)$를 제곱해 더하면 교차항에 $\sum_t(R_t-\mu)=T(\bar R-\mu)$가 들어간다. 따라서
+
+$$
+\sum_t(R_t-\bar R)^2
+=\sum_t(R_t-\mu)^2-T(\bar R-\mu)^2.
+$$
+
+평균이 $\mu$, 유한한 분산이 $\sigma^2$인 독립·동일분포 관측치 $T>1$개에서는 $E[\bar R]=\mu$이고, 독립성 때문에 서로 다른 관측치의 공분산이 0이다. 그러므로
+
+$$
+\operatorname{Var}(\bar R)
+=\frac{1}{T^2}\sum_t\operatorname{Var}(R_t)
+=\frac{\sigma^2}{T}.
+$$
+
+제곱편차의 합으로 돌아가면, 실제 평균을 기준으로 계산한 항의 기대값은 $T\sigma^2$다. 여기서 빼는 평균 추정오차 항의 기대값은 $T E[(\bar R-\mu)^2]=T\operatorname{Var}(\bar R)=\sigma^2$다. 따라서
+
+$$
+E\!\left[\sum_t(R_t-\bar R)^2\right]=(T-1)\sigma^2,
+\qquad E[s^2]=\sigma^2.
+$$
+
+같은 자료에서 평균을 먼저 추정하면, 그 평균을 기준으로 한 제곱편차의 합이 작아진다. $T-1$로 나누면 **표본을 반복해서 얻을 때 생기는 평균적인 과소평가**를 보정할 수 있다. 한 번 얻은 표본의 $s^2$가 반드시 참분산과 같아진다는 뜻은 아니다. 시계열 상관이 있으면 서로 다른 관측치의 공분산을 0으로 둘 수 없으므로, 같은 불편성 결론이 그대로 성립하지는 않는다.
+
 ## 02-risk-return/18 | 회귀 설명력의 수학적 연결
 
 절편이 있는 단순회귀에서 기울기는 $b=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$다. 예측값의 분산은 $b^2\operatorname{Var}(X)=\operatorname{Cov}(X,Y)^2/\operatorname{Var}(X)$이므로 이를 $\operatorname{Var}(Y)$로 나누면 $R^2=\operatorname{Cov}(X,Y)^2/[\operatorname{Var}(X)\operatorname{Var}(Y)]=\rho^2$가 된다. $\rho=.2$일 때 4%라는 숫자가 나오는 과정을 한 단계씩 확인할 수 있다.
@@ -198,7 +224,24 @@ $$
 
 적분 안은 평균이 $u$, 분산이 1인 정규밀도여서 적분값이 1이다. $W_T=m_W+s_WZ$를 넣으면 $E[e^{tW_T}]=e^{tm_W}E[e^{ts_WZ}]=e^{tm_W+t^2s_W^2/2}$가 된다. 이 성질 덕분에 이 모형의 기대효용은 **평균의 보상과 분산의 비용** 두 항만으로 표현된다.
 
-## 03-two-assets/21 | 여러 자산에서도 성립하는 접점의 상한
+## 03-two-assets/21 | 샤프비율 도함수의 전개와 여러 자산으로의 확장
+
+### 두 자산에서 이차항이 사라지는 과정
+
+$d=e_1-e_2$, $h=c-\sigma_2^2$라 놓으면 $e=e_2+dw$, $v=Aw^2+2hw+\sigma_2^2$, $v'/2=Aw+h$다. 도함수 분자의 절반을 전개하면
+
+$$
+\begin{aligned}
+e'v-\tfrac12 ev'
+&=d(Aw^2+2hw+\sigma_2^2)\\
+&\quad-(e_2+dw)(Aw+h)\\
+&=d\sigma_2^2-e_2h+(dh-e_2A)w.
+\end{aligned}
+$$
+
+$dAw^2$가 양쪽에서 사라지고, 상수항은 $d\sigma_2^2-e_2h=q_1$, 일차항의 계수는 $dh-e_2A=-(q_1+q_2)$다. 따라서
+
+### 여러 자산에서 샤프비율의 상한
 
 두 자산의 미분 결과는 자산이 늘어도 같은 원리로 확장된다. 공분산행렬 $\Sigma$가 양의 정부호이고 초과수익 벡터 $\boldsymbol e=\boldsymbol\mu-r_f\mathbf1$이 0이 아니라고 하자. $\Sigma^{1/2}$는 제곱하면 $\Sigma$가 되는 대칭행렬이며, $\Sigma^{-1/2}$는 그 역행렬이다. $\mathbf a=\Sigma^{1/2}\mathbf w$, $\mathbf b=\Sigma^{-1/2}\boldsymbol e$로 놓으면 $\mathbf a^\top\mathbf b=\mathbf w^\top\boldsymbol e$, $\|\mathbf a\|^2=\mathbf w^\top\Sigma\mathbf w$다. 코시–슈바르츠 부등식에 따라
 
@@ -248,6 +291,20 @@ $$
 슬라이드 8의 라그랑주 승수는 $\gamma=(Am-B)/\Delta=(A/\Delta)(m-\mu_G)$다. 그러므로 $d[\tfrac12\sigma_p^2(m)]/dm=\gamma$다. 승수 $\gamma$는 목표 평균을 한 단위 높일 때 최소화된 **분산의 절반**이 얼마나 늘어나는지 나타내는 한계값이다. 제약식의 부호를 바꾸면 승수의 부호도 바뀌므로 식과 해석을 함께 확인해야 한다.
 
 계수 $A/\Delta$는 경계의 **휘어짐**을 정한다. 자산들의 기대수익과 공분산이 바뀌면 이 값도 바뀐다. 그래서 같은 1%포인트의 목표수익 상승이라도 어떤 투자기회집합에서는 위험을 조금, 다른 집합에서는 크게 늘려야 한다.
+
+## 04-mean-variance/10 | 예산 제약만으로 최소분산 비중 증명하기
+
+목표 평균을 거치지 않고도 같은 해를 증명할 수 있다. $\tfrac12\mathbf w^\top\Omega\mathbf w+\lambda(1-\mathbf1^\top\mathbf w)$를 미분하면 $\Omega\mathbf w=\lambda\mathbf1$이고, 합계 조건으로 $\lambda=1/A$다. 총비중만 1인 임의의 다른 비중을 $\mathbf w_G+\mathbf u$로 쓰면 $\mathbf1^\top\mathbf u=0$이고
+
+$$
+\begin{aligned}
+(\mathbf w_G+\mathbf u)^\top\Omega(\mathbf w_G+\mathbf u)
+&=\frac1A+\mathbf u^\top\Omega\mathbf u\\
+&\ge\frac1A.
+\end{aligned}
+$$
+
+교차항은 $\Omega\mathbf w_G=\mathbf1/A$와 $\mathbf1^\top\mathbf u=0$ 때문에 사라진다. 남은 $\mathbf u^\top\Omega\mathbf u$는 음수가 될 수 없으므로, 어떤 허용 비중으로 바꾸어도 GMVP보다 분산을 낮출 수 없다.
 
 ## 04-mean-variance/11 | 두 펀드 분리의 조건과 해석
 
@@ -317,7 +374,29 @@ $$
 
 $c=0$이면 위험이 $1/n$로 줄지만, 공통 산업충격 등으로 $c>0$이면 $n$이 커져도 $c$에 가까운 부분이 남는다. '기업 고유'라고 분류한 충격이 실제로 서로 독립적인지 확인해야 분산효과를 평가할 수 있다.
 
-## 06-goldman-sachs/11 | 균형 평균에서 출발하는 조정식 검산
+## 06-goldman-sachs/11 | 사후밀도의 완전제곱과 두 평균식의 연결
+
+### 밀도가 가장 높은 점과 평균이 같은 이유
+
+본문에서 음의 로그밀도를 최소화한 점은 사후밀도의 **최빈점**이다. $c_0,c_1$을 $\boldsymbol\mu$와 무관한 상수라 쓰면
+
+$$
+\ell(\boldsymbol\mu)
+=\tfrac12\boldsymbol\mu^\top\Lambda\boldsymbol\mu
+-\mathbf h^\top\boldsymbol\mu+c_0.
+$$
+
+$\mathbf h=\Lambda\widehat{\boldsymbol\mu}$와 대칭성 $\Lambda^\top=\Lambda$를 이용해 가운데 항을 묶으면
+
+$$
+\ell(\boldsymbol\mu)
+=\tfrac12(\boldsymbol\mu-\widehat{\boldsymbol\mu})^\top
+\Lambda(\boldsymbol\mu-\widehat{\boldsymbol\mu})+c_1.
+$$
+
+사후밀도는 $\exp[-\ell(\boldsymbol\mu)]$에 비례하므로, 이는 평균 $\widehat{\boldsymbol\mu}$와 공분산 $\Lambda^{-1}$인 정규밀도다. 따라서
+
+### 균형 평균에 조정분을 더하는 식
 
 본문의 두 사후 평균 식이 같은지 일계조건으로 확인할 수 있다. $H=\tau\Omega$, $V=PHP^\top+\Sigma_v$, $d=Q-P\boldsymbol\pi$라 두면 조정행렬은 $K=HP^\top V^{-1}$이다. 정밀도 행렬 $\Lambda=H^{-1}+P^\top\Sigma_v^{-1}P$에 $HP^\top$를 곱해 정리하면
 
