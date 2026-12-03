@@ -90,28 +90,74 @@ if (/^#s\d{2}$/.test(location.hash)) {
 }
 
 function portfolioLab() {
-  return `<section class="lab" aria-label="분산투자 실험실"><h3>상관관계를 바꾸면 프런티어가 어떻게 움직일까?</h3><p>두 자산의 기대수익은 10%와 14%, 표준편차는 15%와 20%로 고정했다. 상관계수와 첫 자산의 비중을 움직여 위험이 어떻게 바뀌는지 확인해 보자.</p><div class="lab-controls"><label>상관계수 <strong id="rho-value"></strong> <input id="rho" type="range" min="-100" max="100" value="20" aria-label="상관계수"></label><label>자산 1 비중 <strong id="weight-value"></strong> <input id="weight" type="range" min="0" max="100" value="60" aria-label="자산 1 비중"></label></div><svg id="portfolio-plot" viewBox="0 0 620 340" role="img" aria-label="선택한 상관계수에서 두 자산의 기대수익과 표준편차 관계"></svg><div class="lab-metrics"><span id="lab-mean"></span><span id="lab-risk"></span><span id="lab-gmv"></span></div></section>`;
+  return `<section class="lab" aria-labelledby="portfolio-lab-title">
+    <h3 id="portfolio-lab-title">상관계수와 분산효과</h3>
+    <p>두 자산의 기대수익률은 10%와 14%, 표준편차는 15%와 20%다. 공매도 없이 비중을 고른다. 두 자산을 섞은 채 상관계수를 낮추면 선택한 점은 왼쪽으로 움직인다. 기대수익률은 그대로이고 위험만 줄어들기 때문이다.</p>
+    <div class="lab-controls">
+      <label>상관계수 <strong id="rho-value"></strong><input id="rho" type="range" min="-100" max="100" value="20" aria-label="상관계수"></label>
+      <label>자산 1 비중 <strong id="weight-value"></strong><input id="weight" type="range" min="0" max="100" value="60" aria-label="자산 1 비중"></label>
+    </div>
+    <svg id="portfolio-plot" viewBox="0 0 464 255" role="img" aria-label="가로축은 표준편차, 세로축은 기대수익률. 실선은 효율적 프런티어, 점선은 비효율적 조합을 표시한다."></svg>
+    <ul class="lab-legend" aria-label="그래프 범례">
+      <li class="lab-legend-efficient">효율적 프런티어</li>
+      <li class="lab-legend-dominated">비효율적 조합</li>
+      <li class="lab-legend-current">선택한 비중</li>
+      <li class="lab-legend-minimum">최소분산점</li>
+    </ul>
+    <div class="lab-metrics" aria-live="polite"><span id="lab-mean"></span><span id="lab-risk"></span><span id="lab-gmv"></span></div>
+  </section>`;
 }
 const labSlot = document.getElementById('portfolio-lab');
 if (labSlot) {
   labSlot.innerHTML = portfolioLab();
-  const $ = id => document.getElementById(id);
+  const get = id => labSlot.querySelector(`#${id}`);
+  const correlationInput = get('rho');
+  const weightInput = get('weight');
+  const plot = get('portfolio-plot');
+  const sigma1 = .15, sigma2 = .20;
+  const percent = (value, decimals = 0) => `${(value * 100).toFixed(decimals)}%`;
+  const xCoord = value => 48 + (value / .25) * 390;
+  const yCoord = value => 211 - ((value - .08) / .08) * 175;
+  const ticks = [0, .05, .10, .15, .20, .25].map(value => {
+    const x = xCoord(value);
+    return `<text x="${x}" y="231" text-anchor="middle">${percent(value)}</text>`;
+  }).concat([.08, .10, .12, .14, .16].map(value => {
+    const y = yCoord(value);
+    return `<path d="M48 ${y}H438" stroke="#e5edec"/><text x="40" y="${y+4}" text-anchor="end">${percent(value)}</text>`;
+  })).join('');
+
   function drawLab() {
-    const rho = Number($('rho').value) / 100, w = Number($('weight').value) / 100;
-    const risk = x => Math.sqrt(.15**2*x*x + .20**2*(1-x)**2 + 2*x*(1-x)*rho*.15*.20);
-    const mean = x => .10*x + .14*(1-x);
-    const xCoord = x => 54 + x / .25 * 490, yCoord = y => 280 - (y - .08) / .07 * 215;
-    const coordinates = Array.from({length:101}, (_,i) => `${i?'L':'M'} ${xCoord(risk(i/100)).toFixed(1)} ${yCoord(mean(i/100)).toFixed(1)}`).join(' ');
-    const a = .15**2 + .20**2 - 2*rho*.15*.20;
-    const gmv = Math.max(0, Math.min(1, (.20**2-rho*.15*.20)/a));
-    $('rho-value').textContent = rho.toFixed(2);
-    $('weight-value').textContent = `${Math.round(w*100)}%`;
-    $('lab-mean').textContent = `기대수익 ${(mean(w)*100).toFixed(2)}%`;
-    $('lab-risk').textContent = `표준편차 ${(risk(w)*100).toFixed(2)}%`;
-    $('lab-gmv').textContent = `최소분산 비중 ${(gmv*100).toFixed(1)}%`;
-    $('portfolio-plot').innerHTML = `<path d="M 54 42 L 54 280 L 553 280" fill="none" stroke="#a9bcbc" stroke-width="1.5"/><path d="${coordinates}" fill="none" stroke="#146d70" stroke-width="3"/><circle cx="${xCoord(risk(w))}" cy="${yCoord(mean(w))}" r="7" fill="#b46e29" stroke="white" stroke-width="2"/><circle cx="${xCoord(risk(gmv))}" cy="${yCoord(mean(gmv))}" r="5" fill="#17243a"/><text x="53" y="310" font-size="12" fill="#687d80">0</text><text x="497" y="310" font-size="12" fill="#687d80">25% 변동성</text><text x="7" y="47" font-size="12" fill="#687d80">15%</text><text x="7" y="281" font-size="12" fill="#687d80">8%</text><text x="64" y="33" font-size="12" fill="#687d80">기대수익</text>`;
+    const rho = Number(correlationInput.value) / 100;
+    const weight = Number(weightInput.value) / 100;
+    const covariance = rho * sigma1 * sigma2;
+    const risk = w => {
+      const variance = (w * sigma1) ** 2 + ((1-w) * sigma2) ** 2 + 2*w*(1-w)*covariance;
+      return Math.sqrt(Math.max(0, variance));
+    };
+    const mean = w => .10*w + .14*(1-w);
+    const path = (start, end) => Array.from({length: 101}, (_, index) => {
+      const w = start + (end-start) * index / 100;
+      return `${index ? 'L' : 'M'}${xCoord(risk(w)).toFixed(1)} ${yCoord(mean(w)).toFixed(1)}`;
+    }).join(' ');
+    const spreadVariance = sigma1**2 + sigma2**2 - 2*covariance;
+    const gmv = Math.max(0, Math.min(1, (sigma2**2 - covariance) / spreadVariance));
+    // Asset 1 has the lower mean, so increasing its weight past the GMV point is inefficient.
+    const riskNow = risk(weight);
+    get('rho-value').textContent = rho.toFixed(2);
+    get('weight-value').textContent = percent(weight);
+    correlationInput.setAttribute('aria-valuetext', rho.toFixed(2));
+    weightInput.setAttribute('aria-valuetext', percent(weight));
+    get('lab-mean').textContent = `선택 기대수익률 ${percent(mean(weight), 2)}`;
+    get('lab-risk').textContent = `선택 표준편차 ${percent(riskNow, 2)}`;
+    get('lab-gmv').textContent = `최소 표준편차 ${percent(risk(gmv), 2)} · 자산 1 ${percent(gmv, 1)}`;
+    plot.innerHTML = `<g fill="#475e63" font-size="13">${ticks}<text x="48" y="22">기대수익률</text><text x="438" y="249" text-anchor="end">표준편차</text></g>
+      <path d="M48 36V211H438" fill="none" stroke="#a9bcbc" stroke-width="1.5"/>
+      <path data-branch="efficient" d="${path(0, gmv)}" fill="none" stroke="#146d70" stroke-width="3"/>
+      <path data-branch="dominated" d="${gmv === 1 ? '' : path(gmv, 1)}" fill="none" stroke="#72848a" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle data-point="minimum" cx="${xCoord(risk(gmv))}" cy="${yCoord(mean(gmv))}" r="5" fill="#17243a"/>
+      <circle data-point="selected" cx="${xCoord(riskNow)}" cy="${yCoord(mean(weight))}" r="8" fill="none" stroke="#a75b20" stroke-width="2.5"/>`;
   }
-  $('rho').addEventListener('input', drawLab);
-  $('weight').addEventListener('input', drawLab);
+  correlationInput.addEventListener('input', drawLab);
+  weightInput.addEventListener('input', drawLab);
   drawLab();
 }
