@@ -78,7 +78,7 @@ $$</p>
 <p>$$
 \mathbf\mu_{GS}=\mathbf\pi+K(Q-P\mathbf\pi).
 $$</p>
-<p>즉 <strong>새 전망 = 균형 평균 + 견해와 기준점의 차이에 대한 조정</strong>이다. $\tau$가 작을수록 prior가 강하고, $\Sigma_v$가 작을수록 견해의 영향이 커진다.</p><details class="deep-note"><summary>사후밀도의 완전제곱과 두 평균식의 연결</summary><h3>밀도가 가장 높은 점과 평균이 같은 이유</h3>
+<p>$Q-P\mathbf\pi$는 기존 전망을 바꿀 근거가 얼마나 큰지, $K$는 그 차이를 자산별 전망에 얼마나 반영하는지 나타낸다. <a href="#s12">견해가 하나인 예</a>에서는 견해의 오차분산이 줄어들수록 해당 견해에 더 가까워진다. 다른 자산의 평균도 견해 대상과의 공분산에 따라 움직인다.</p><details class="deep-note"><summary>사후밀도의 완전제곱과 두 평균식의 연결</summary><h3>밀도가 가장 높은 점과 평균이 같은 이유</h3>
 <p>본문에서 음의 로그밀도를 최소화한 점은 사후밀도의 <strong>최빈점</strong>이다. $c_0,c_1$을 $\mathbf\mu$와 무관한 상수라 쓰면</p>
 <p>$$
 \ell(\mathbf\mu)
@@ -91,7 +91,7 @@ $$</p>
 =\tfrac12(\mathbf\mu-\widehat{\mathbf\mu})^\top
 \Lambda(\mathbf\mu-\widehat{\mathbf\mu})+c_1.
 $$</p>
-<p>사후밀도는 $\exp[-\ell(\mathbf\mu)]$에 비례하므로, 이는 평균 $\widehat{\mathbf\mu}$와 공분산 $\Lambda^{-1}$인 정규밀도다. 따라서</p>
+<p>$\ell$에 마이너스를 붙여 지수로 올리면 사후밀도의 정규분포 꼴이 나온다. 중심은 $\widehat{\mathbf\mu}$이고, 이차항의 행렬 $\Lambda$는 사후 공분산의 역행렬이다. 그래서 최빈점 $\widehat{\mathbf\mu}$가 사후 평균과 같다.</p>
 <h3>균형 평균에 조정분을 더하는 식</h3>
 <p>본문의 두 사후 평균 식이 같은지 일계조건으로 확인할 수 있다. $H=\tau\Omega$, $V=PHP^\top+\Sigma_v$, $d=Q-P\mathbf\pi$라 두면 조정행렬은 $K=HP^\top V^{-1}$이다. 정밀도 행렬 $\Lambda=H^{-1}+P^\top\Sigma_v^{-1}P$에 $HP^\top$를 곱해 정리하면</p>
 <p>$$
