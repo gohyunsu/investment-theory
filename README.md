@@ -18,7 +18,7 @@
 
 - 보유기간 수익률: $R_t=(P_t-P_{t-1}+D_t)/P_{t-1}$.
 - 두 자산 분산: $\sigma_p^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\sigma_{12}$.
-- 최소분산 비중: $w_{\mathrm{GMV}}=(\sigma_2^2-\sigma_{12})/(\sigma_1^2+\sigma_2^2-2\sigma_{12})$.
+- 최소분산 비중: $w_G=(\sigma_2^2-\sigma_{12})/(\sigma_1^2+\sigma_2^2-2\sigma_{12})$.
 - 접점 비중: $\boldsymbol w_T=\Sigma^{-1}(\boldsymbol\mu-r_f\boldsymbol1)/(\boldsymbol1^\top\Sigma^{-1}(\boldsymbol\mu-r_f\boldsymbol1))$.
 - CAPM: $E[R_i]=r_f+\beta_i(E[R_M]-r_f)$, $\beta_i=\operatorname{Cov}(R_i,R_M)/\operatorname{Var}(R_M)$.
 - 균형 기대수익률: $\boldsymbol\pi=r_f\boldsymbol1+\delta\Sigma\boldsymbol w_M$.

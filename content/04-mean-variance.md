@@ -34,7 +34,7 @@ $$
 
 ## 5. 공분산행렬과 이차형식의 뜻
 
-공분산행렬 $\Omega$의 대각 원소는 각 자산의 분산 $\sigma_i^2$, 비대각 원소는 $\sigma_{ij}=\operatorname{Cov}(R_i,R_j)$이다. 공분산은 순서를 바꾸어도 같으므로 $\Omega$는 대칭행렬이다. 세 자산의 분산식은 다음과 같이 전개된다.
+앞 장에서 $\Sigma$로 쓴 공분산행렬을 여기서는 $\Omega$로 쓴다. 대각 원소에는 각 자산의 분산 $\sigma_i^2$, 그 밖에는 두 자산 사이의 공분산 $\sigma_{ij}=\operatorname{Cov}(R_i,R_j)$가 들어간다. $\sigma_{ij}=\sigma_{ji}$이므로 행렬은 대칭이다. 세 자산 포트폴리오의 분산을 행렬로 쓰고 성분별로 펼치면 다음과 같다.
 
 $$
 \sigma_p^2=\mathbf w^\top\Omega\mathbf w.
@@ -47,11 +47,11 @@ $$
 \end{aligned}
 $$
 
-공분산 항은 $(w_1X_1+w_2X_2+w_3X_3)^2$를 펼칠 때 $X_iX_j$와 $X_jX_i$로 두 번 나온다. $\Omega\mathbf w$의 $i$번째 성분은 $\sum_jw_j\operatorname{Cov}(R_i,R_j)=\operatorname{Cov}(R_i,R_p)$다. 즉 자산 $i$가 포트폴리오 전체와 얼마나 함께 움직이는지를 나타낸다. 대칭행렬의 이차형식을 미분하면 $\nabla_{\mathbf w}(\mathbf w^\top\Omega\mathbf w)=(\Omega+\Omega^\top)\mathbf w=2\Omega\mathbf w$다. 최적화에서는 $\tfrac12\mathbf w^\top\Omega\mathbf w$를 쓰면 미분 결과가 $\Omega\mathbf w$로 간결해진다.
+수익률 편차를 $X_i=R_i-\mu_i$라 두면, 공분산 항은 $(w_1X_1+w_2X_2+w_3X_3)^2$를 펼칠 때 $X_iX_j$와 $X_jX_i$로 두 번 나온다. $\Omega\mathbf w$의 $i$번째 성분은 $\sum_jw_j\operatorname{Cov}(R_i,R_j)=\operatorname{Cov}(R_i,R_p)$다. 즉 자산 $i$가 포트폴리오 전체와 얼마나 함께 움직이는지를 나타낸다. 대칭행렬의 이차형식을 미분하면 $\nabla_{\mathbf w}(\mathbf w^\top\Omega\mathbf w)=(\Omega+\Omega^\top)\mathbf w=2\Omega\mathbf w$다. 최적화에서는 $\tfrac12\mathbf w^\top\Omega\mathbf w$를 쓰면 미분 결과가 $\Omega\mathbf w$로 간결해진다.
 
 공분산행렬은 분산을 음수로 만들 수 없다는 성질도 갖는다. 수익률 벡터를 $\mathbf R=(R_1,\ldots,R_n)^\top$, 평균을 $\boldsymbol\mu=E[\mathbf R]$라 하면 정의상 $\Omega=E[(\mathbf R-\boldsymbol\mu)(\mathbf R-\boldsymbol\mu)^\top]$이다. 이를 대입하면 임의의 $\mathbf a$에 대해 $\mathbf a^\top\Omega\mathbf a=E[(\mathbf a^\top(\mathbf R-\boldsymbol\mu))^2]\ge0$이다. 오른쪽이 제곱의 기대값이기 때문이다.
 
-모든 $\mathbf a\ne0$에서 이 값이 엄격히 양수이면 양의 **정부호**라고 한다. 이 경우에는 역행렬이 존재한다. 뒤에서 최적 비중을 공식으로 구할 때는 이 더 강한 조건을 사용한다.
+$\mathbf a\ne0$인 모든 조합에서 분산이 양수면 $\Omega$를 **양의 정부호**라고 한다. 두 주식의 수익률이 항상 같다면 하나를 사고 다른 하나를 같은 금액 공매도했을 때 분산이 0이므로 이 조건을 만족하지 않는다. 뒤에서 $\Omega^{-1}$를 사용해 최적 비중을 유도할 때는 양의 정부호를 가정한다.
 
 ## 6. 세 위험자산의 평균과 분산을 직접 계산하기
 
@@ -241,7 +241,7 @@ $$
 
 $B-Ar_f>0$이면 초과 기대수익이 양수고, 샤프비율 $\sqrt{\mathbf e^\top\Omega^{-1}\mathbf e}$를 달성하는 접점이다. 계좌에서 위험자산에 $y$를 배분하면 각 위험자산의 비중은 $y\mathbf w_P$, 무위험자산은 $1-y$다.
 
-분모가 0이면 그 방향은 매수와 공매도가 금액상 상쇄되는 순투자금 0의 조합이다. 분모가 음수이면 $\mathbf e^\top\Omega^{-1}\mathbf e>0$을 그 음수로 나누므로 정규화한 조합의 초과수익이 음수가 된다. 공매도나 차입에 제약이 있다면 식에서 얻은 비중이 허용되는지도 확인한다.
+분모가 0이면 매수와 공매도 금액이 상쇄되어 비중 합을 1로 맞출 수 없다. 분모가 음수이면 정규화할 때 방향이 뒤집혀 $\mathbf w_P$의 기대 초과수익도 음수가 된다. 이때 [직전의 양의 목표 초과수익 문제](#s13)는 여전히 풀 수 있다. 다만 그 해에서는 위험자산 비중의 합이 음수라 무위험자산에 자기자본보다 많은 금액을 둔다. 공매도나 차입에 한도가 있다면 허용되는 조합에서 최적 비중을 다시 구한다.
 
 ## 15. 두 위험자산 공식과 같은 답인지 검산하기
 
