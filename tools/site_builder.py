@@ -70,6 +70,7 @@ def e(value: str) -> str:
 
 
 def layout(prefix: str, title: str, description: str, content: str) -> str:
+    exam_current = ' aria-current="page"' if title == '기말고사 대비' else ''
     return f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{e(description)}"><title>{e(title)} · 주식, 채권, 파생금융상품 1: 이론</title>
@@ -78,7 +79,7 @@ def layout(prefix: str, title: str, description: str, content: str) -> str:
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <script defer src="{prefix}app.js"></script></head>
 <body data-prefix="{prefix}"><a class="skip" href="#main">본문으로 이동</a><div class="reading-progress" aria-hidden="true"></div>
-<header class="site-header"><a class="brand" href="{prefix}index.html"><span class="brand-mark">∑</span><span>주식, 채권, 파생금융상품 1: 이론</span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>
+<header class="site-header"><a class="brand" href="{prefix}index.html"><span class="brand-mark">∑</span><span>주식, 채권, 파생금융상품 1: 이론</span></a><span class="header-divider"></span><span class="header-subtitle">슬라이드별 학습 가이드</span><a class="header-exam" href="{prefix}exam.html"{exam_current}>기말고사 대비</a><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>
 {content}
 <dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog>
 <dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드 제목과 설명을 함께 검색합니다. Esc로 닫기</p></div></dialog>

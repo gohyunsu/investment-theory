@@ -82,11 +82,62 @@ addEventListener('resize', updateProgress);
 updateProgress();
 
 // Math typesetting changes section heights; settle direct slide links afterwards.
-if (/^#s\d{2}$/.test(location.hash)) {
+if (/^#(?:s\d{2}|q-[aq]\d{2})$/.test(location.hash)) {
   const target = document.getElementById(location.hash.slice(1));
   const alignTarget = () => requestAnimationFrame(() => target?.scrollIntoView({block:'start', behavior:'instant'}));
   addEventListener('load', alignTarget, {once:true});
   if (window.MathJax?.startup?.promise) MathJax.startup.promise.then(alignTarget).catch(() => {});
+}
+
+const exam = document.querySelector('[data-exam]');
+if (exam) {
+  const controls = exam.querySelector('[data-exam-controls]');
+  const filters = exam.querySelector('[data-exam-filters]');
+  const scope = exam.querySelector('[data-filter="scope"]');
+  const kind = exam.querySelector('[data-filter="kind"]');
+  const modes = [...exam.querySelectorAll('[data-exam-mode]')];
+  const groups = [...exam.querySelectorAll('[data-exam-group]')];
+  const status = exam.querySelector('[data-exam-status]');
+  const empty = exam.querySelector('[data-exam-empty]');
+  const mockInfo = exam.querySelector('[data-exam-mock]');
+  let mock = new URLSearchParams(location.search).get('mode') === 'mock';
+
+  function showQuestions() {
+    let total = 0;
+    for (const group of groups) {
+      let shown = 0;
+      for (const question of group.querySelectorAll('.exam-question')) {
+        const inScope = ['all', group.dataset.examGroup, question.dataset.chapter].includes(scope.value);
+        const sameKind = kind.value === 'all' || kind.value === question.dataset.kind;
+        const visible = mock ? question.dataset.mock === 'true' : inScope && sameKind;
+        question.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      group.hidden = shown === 0;
+      total += shown;
+    }
+    filters.hidden = mock;
+    mockInfo.hidden = !mock;
+    empty.hidden = total !== 0;
+    status.textContent = mock ? '' : `${total}문항`;
+    modes.forEach(button => button.setAttribute('aria-pressed', String(mock === (button.dataset.examMode === 'mock'))));
+  }
+
+  modes.forEach(button => button.addEventListener('click', () => {
+    const nextMock = button.dataset.examMode === 'mock';
+    if (mock === nextMock) return;
+    mock = nextMock;
+    if (mock) exam.querySelectorAll('details[open]').forEach(details => { details.open = false; });
+    const url = new URL(location.href);
+    if (mock) url.searchParams.set('mode', 'mock');
+    else url.searchParams.delete('mode');
+    url.hash = '';
+    history.replaceState(null, '', url);
+    showQuestions();
+  }));
+  filters.addEventListener('change', showQuestions);
+  controls.hidden = false;
+  showQuestions();
 }
 
 function portfolioLab() {

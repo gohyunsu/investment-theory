@@ -19,6 +19,7 @@ if len(manifest) != expected_total:
 
 allowed = [
     "index.html",
+    "exam.html",
     "favicon.svg",
     "style.css",
     "app.js",

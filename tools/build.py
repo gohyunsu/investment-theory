@@ -121,9 +121,13 @@ def main() -> None:
     for slide, item in zip(slides, manifest):
         if "width" in item and "height" in item:
             slide["imageWidth"], slide["imageHeight"] = item["width"], item["height"]
+    from exam_builder import build_exam, load_questions
     from site_builder import build_site
+
+    questions = load_questions(ROOT / "content" / "final-practice.md", slides, render_markdown)
     build_site(ROOT, slides)
-    print(f"Built {len(slides)} slide sections, data.json, home and chapter pages")
+    build_exam(ROOT / "exam.html", questions)
+    print(f"Built {len(slides)} slide sections and {len(questions)} final practice questions")
 
 
 if __name__ == "__main__":

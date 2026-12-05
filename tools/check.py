@@ -8,7 +8,8 @@ from pathlib import Path
 
 from PIL import Image
 
-from build import EXPECTED_PAGES
+from build import EXPECTED_PAGES, render_markdown
+from exam_builder import MOCK_IDS, load_questions, question_card
 
 root = Path(__file__).resolve().parents[1]
 slides = json.loads((root / "data.json").read_text(encoding="utf-8"))
@@ -47,8 +48,20 @@ for chapter_number, (chapter_slug, expected) in enumerate(expected_counts.items(
         assert 1 <= int(target) <= chapter_sizes.get(chapter or f"{chapter_number:02}", 0), (chapter, target)
     assert "MATHPLACEHOLDER" not in page
     assert "guide.pdf" not in page and "guide.tex" not in page
+    assert 'href="../exam.html"' in page
 assert (root / "index.html").read_text(encoding="utf-8").count('<a class="overview-card ') == len(expected_counts)
 assert "guide.pdf" not in (root / "index.html").read_text(encoding="utf-8")
+assert 'href="exam.html"' in (root / "index.html").read_text(encoding="utf-8")
+
+exam = (root / "exam.html").read_text(encoding="utf-8")
+questions = load_questions(root / "content" / "final-practice.md", slides, render_markdown)
+assert exam.count('class="exam-question"') == len(questions)
+assert exam.count('class="exam-solution"') == len(questions)
+assert exam.count('data-mock="true"') == len(MOCK_IDS)
+assert all(question_card(question) in exam for question in questions)
+assert "MATHPLACEHOLDER" not in exam and "\ufffd" not in exam
+assert not re.search(r'href="[^"]+\.(pdf|docx|tex|xlsx)"', exam, re.I)
+print(f"{len(questions)} practice questions, solutions, rubrics, slide references and mock selection verified")
 
 assert not list(root.rglob("*_original.txt"))
 assert not list(path for path in root.rglob("*.pdf") if "_build" not in path.parts and "_site" not in path.parts)
@@ -56,6 +69,8 @@ assert not (root / "guide.tex").exists()
 assert not (root / "slides").exists()
 assert not (root / "scripts").exists()
 assert not (root / "notes").exists()
+assert not (root / "assignments").exists()
+assert not (root / "exams").exists()
 
 cov = .2 * .15 * .2
 w_gmv = (.2**2 - cov) / (.15**2 + .2**2 - 2*cov)
