@@ -16,14 +16,16 @@
 
 [기말고사 대비](https://gohyunsu.github.io/investment-theory/exam.html)에는 기출 유형 5문항, 과제 응용 10문항, 단원별 연습 30문항이 있습니다. 범위와 유형을 고를 수 있고, 100점 모의고사에는 8문항이 포함됩니다. 풀이의 관련 슬라이드에서 개념을 다시 확인할 수 있습니다.
 
+[기출 풀이 다시보기](https://gohyunsu.github.io/investment-theory/solution-videos.html)는 기말고사 대비 페이지에서 별도 창으로 열립니다. 시간대별 발화 전사와 조판한 판서를 함께 읽고, 관련 강의와 기출 유형 연습으로 이동할 수 있습니다.
+
 ## 핵심 계산
 
 - 보유기간 수익률: $R_t=(P_t-P_{t-1}+D_t)/P_{t-1}$.
 - 두 자산 분산: $\sigma_p^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\sigma_{12}$.
 - 최소분산 비중: $w_G=(\sigma_2^2-\sigma_{12})/(\sigma_1^2+\sigma_2^2-2\sigma_{12})$.
-- 접점 비중: $\boldsymbol w_T=\Sigma^{-1}(\boldsymbol\mu-r_f\boldsymbol1)/(\boldsymbol1^\top\Sigma^{-1}(\boldsymbol\mu-r_f\boldsymbol1))$.
+- 접점 비중: $\mathbf w_T=\Omega^{-1}(\boldsymbol\mu-r_f\mathbf1)/(\mathbf1^\top\Omega^{-1}(\boldsymbol\mu-r_f\mathbf1))$.
 - CAPM: $E[R_i]=r_f+\beta_i(E[R_M]-r_f)$, $\beta_i=\operatorname{Cov}(R_i,R_M)/\operatorname{Var}(R_M)$.
-- 균형 기대수익률: $\boldsymbol\pi=r_f\boldsymbol1+\delta\Sigma\boldsymbol w_M$.
+- 균형 기대수익률: $\boldsymbol\pi=r_f\mathbf1+\delta\Omega\mathbf w_M$.
 - 가격배수: $P/B=(P/E)\times(EPS/BPS)$.
 
 ## 프로젝트 구성
@@ -35,10 +37,12 @@
 | `content/questions-cases.md` | 개념을 적용하는 수치·상황 사례 |
 | `content/supplements.md` | 필요한 곳의 심화 설명 |
 | `content/final-practice.md` | 기말 연습문제·풀이·채점 기준 |
+| `content/solution-videos.md`, `content/solution-transcripts.json` | 시간대별 판서·해설과 발화 전사 |
 | `assets/slides/` | 장면별 웹 이미지 |
 | `tools/build.py` | 단일 원고에서 사이트 데이터와 페이지 생성 |
 | `index.html`, `lecture/` | 목차형 첫 화면과 7개 장별 학습 페이지 |
 | `exam.html` | 문제은행과 모의고사 페이지 |
+| `solution-videos.html`, `solution-replay.js` | 판서와 발화를 나란히 읽는 다시보기 |
 | `app.js`, `style.css` | 검색·슬라이드 확대·반응형 화면 |
 | `docs/` | 계산 검증과 편집 구조 |
 

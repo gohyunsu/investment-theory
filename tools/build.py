@@ -26,7 +26,7 @@ SLIDE_RE = re.compile(r"^## (\d+)\. (.+)$", re.MULTILINE)
 NOTE_RE = re.compile(r"^## ([\w-]+/\d+) \| (.+)$", re.MULTILINE)
 MATH_RE = re.compile(r"(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)")
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
-INTERNAL_LINK_RE = re.compile(r"\[([^\]]+)\]\(((?:\d{2}\.html)?#s\d{2}|\.\./exam\.html#q-[faq]\d{2})\)")
+INTERNAL_LINK_RE = re.compile(r"\[([^\]]+)\]\(((?:(?:lecture/)?\d{2}\.html)?#s\d{2}|\.\./exam\.html#q-[faq]\d{2})\)")
 
 
 def render_markdown(source: str) -> str:
@@ -123,11 +123,15 @@ def main() -> None:
             slide["imageWidth"], slide["imageHeight"] = item["width"], item["height"]
     from exam_builder import build_exam, load_questions
     from site_builder import build_site
+    from video_builder import build_video_page, load_video_guides
 
     questions = load_questions(ROOT / "content" / "final-practice.md", slides, render_markdown)
+    episodes = load_video_guides(ROOT / "content" / "solution-videos.md", ROOT / "content" / "solution-transcripts.json",
+                                 slides, questions, render_markdown)
     build_site(ROOT, slides)
     build_exam(ROOT / "exam.html", questions)
-    print(f"Built {len(slides)} slide sections and {len(questions)} final practice questions")
+    build_video_page(ROOT / "solution-videos.html", episodes)
+    print(f"Built {len(slides)} slide sections, {len(questions)} practice questions and {len(episodes)} video guides")
 
 
 if __name__ == "__main__":

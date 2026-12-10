@@ -61,13 +61,17 @@ def question_card(question: dict) -> str:
     key = question['id']
     refs = ''.join(f'<li><a href="{e(url)}">{e(label)}</a></li>' for url, label in question['refs'])
     mock = 'true' if key in MOCK_IDS else 'false'
+    video_link = (
+        f'<a class="exam-video-link" href="solution-videos.html#v{key[1:]}" target="_blank" rel="noopener" aria-label="{key} 풀이 다시보기 (별도 창)">풀이 다시보기 ↗</a>'
+        if key.startswith("F") else ""
+    )
     return f'''<article id="q-{key.lower()}" class="exam-question" data-kind="{question['kind']}" data-chapter="{question['chapter']}" data-mock="{mock}">
   <div class="exam-question-meta"><span class="exam-id">{key}</span><span>{int(question['chapter'])}장</span><span>{TYPES[question['kind']]}</span><span>{question['points']}점</span></div>
   <h3>{e(question['title'])}</h3>
   <div class="explanation exam-prompt">{question['prompt']}</div>
   <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer">{question['answer']}
     <h4>채점 기준</h4>{question['rubric']}
-    <h4>관련 슬라이드</h4><ul>{refs}</ul>
+    <h4>관련 슬라이드</h4><ul>{refs}</ul>{video_link}
   </div></details>
 </article>'''
 
@@ -80,7 +84,7 @@ def build_exam(path: Path, questions: list[dict]) -> None:
         cards = ''.join(question_card(q) for q in questions if q['id'].startswith(key))
         groups.append(f'<section class="exam-group" data-exam-group="{key}" aria-labelledby="exam-group-{key}"><h2 id="exam-group-{key}">{title}</h2>{cards}</section>')
     content = f'''<main class="exam-main" id="main" data-exam>
-  <header class="exam-intro"><h1>기말고사 대비</h1><p>기출 유형으로 CAPM·성과평가·가치평가를 연습하고, 과제 응용과 단원별 문제로 복습하세요.</p></header>
+  <header class="exam-intro"><h1>기말고사 대비</h1><p>기출 유형으로 CAPM·성과평가·가치평가를 연습하고, 과제 응용과 단원별 문제로 복습하세요.</p><a class="exam-video-link" href="solution-videos.html" target="_blank" rel="noopener" aria-label="기출 풀이 다시보기 (별도 창)">기출 풀이 다시보기 ↗</a></header>
   <div class="exam-controls" data-exam-controls hidden>
     <div class="exam-modes" role="group" aria-label="연습 방식"><button type="button" data-exam-mode="practice" aria-pressed="true">문제은행</button><button type="button" data-exam-mode="mock" aria-pressed="false">모의고사</button></div>
     <div class="exam-filters" data-exam-filters>

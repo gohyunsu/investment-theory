@@ -10,6 +10,7 @@ from PIL import Image
 
 from build import EXPECTED_PAGES, render_markdown
 from exam_builder import MOCK_IDS, load_questions, question_card
+from video_builder import episode_outline, episode_section, load_video_guides
 
 root = Path(__file__).resolve().parents[1]
 slides = json.loads((root / "data.json").read_text(encoding="utf-8"))
@@ -62,6 +63,23 @@ assert all(question_card(question) in exam for question in questions)
 assert "MATHPLACEHOLDER" not in exam and "\ufffd" not in exam
 assert not re.search(r'href="[^"]+\.(pdf|docx|tex|xlsx)"', exam, re.I)
 print(f"{len(questions)} practice questions, solutions, rubrics, slide references and mock selection verified")
+
+video_page = (root / "solution-videos.html").read_text(encoding="utf-8")
+episodes = load_video_guides(root / "content" / "solution-videos.md", root / "content" / "solution-transcripts.json",
+                             slides, questions, render_markdown)
+assert all(episode_section(episode) in video_page for episode in episodes)
+assert all(episode_outline(episode) in video_page for episode in episodes)
+segments = [chapter for episode in episodes for chapter in episode["chapters"]]
+assert video_page.count('class="replay-transcript"') == len(segments)
+assert video_page.count('class="replay-board"') == len(segments)
+assert 'href="solution-videos.html" target="_blank" rel="noopener"' in exam
+for episode in episodes:
+    number = episode["number"]
+    assert f'href="solution-videos.html#v{number}" target="_blank" rel="noopener"' in exam
+    assert f'id="q-f{number}"' in exam
+assert not re.search(r"<(?:video|audio|source)\b|type=[\"']file|\b(?:href|src)=[\"'][^\"']+\.(?:mp4|mp3|webm)", video_page, re.I)
+assert "MATHPLACEHOLDER" not in video_page and "\ufffd" not in video_page
+print(f"{len(episodes)} transcribed replays and {len(segments)} board sections verified")
 
 assert not list(root.rglob("*_original.txt"))
 assert not list(path for path in root.rglob("*.pdf") if "_build" not in path.parts and "_site" not in path.parts)

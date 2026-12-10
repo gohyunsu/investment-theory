@@ -20,6 +20,8 @@ if len(manifest) != expected_total:
 allowed = [
     "index.html",
     "exam.html",
+    "solution-videos.html",
+    "solution-replay.js",
     "favicon.svg",
     "style.css",
     "app.js",
@@ -42,7 +44,7 @@ for relative in allowed:
     source = (ROOT / relative).resolve()
     if not source.is_relative_to(ROOT.resolve()) or not source.is_file():
         raise RuntimeError(f"Invalid publication source: {relative}")
-    if source.suffix.lower() in {".txt", ".jpg", ".jpeg"}:
+    if source.suffix.lower() not in {".html", ".svg", ".css", ".js", ".json", ".webp"} and source.name != ".nojekyll":
         raise RuntimeError(f"Unexpected source format: {relative}")
 
 if TARGET.exists():
