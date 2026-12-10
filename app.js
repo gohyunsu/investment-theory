@@ -82,7 +82,7 @@ addEventListener('resize', updateProgress);
 updateProgress();
 
 // Math typesetting changes section heights; settle direct slide links afterwards.
-if (/^#(?:s\d{2}|q-[aq]\d{2})$/.test(location.hash)) {
+if (/^#(?:s\d{2}|q-[faq]\d{2})$/.test(location.hash)) {
   const target = document.getElementById(location.hash.slice(1));
   const alignTarget = () => requestAnimationFrame(() => target?.scrollIntoView({block:'start', behavior:'instant'}));
   addEventListener('load', alignTarget, {once:true});

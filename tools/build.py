@@ -26,7 +26,7 @@ SLIDE_RE = re.compile(r"^## (\d+)\. (.+)$", re.MULTILINE)
 NOTE_RE = re.compile(r"^## ([\w-]+/\d+) \| (.+)$", re.MULTILINE)
 MATH_RE = re.compile(r"(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)")
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
-SLIDE_LINK_RE = re.compile(r"\[([^\]]+)\]\(((?:\d{2}\.html)?#s\d{2})\)")
+INTERNAL_LINK_RE = re.compile(r"\[([^\]]+)\]\(((?:\d{2}\.html)?#s\d{2}|\.\./exam\.html#q-[faq]\d{2})\)")
 
 
 def render_markdown(source: str) -> str:
@@ -47,7 +47,7 @@ def render_markdown(source: str) -> str:
             lambda match: f'<a href="{match.group(2)}" target="_blank" rel="noopener noreferrer">{match.group(1)}</a>',
             escaped,
         )
-        escaped = SLIDE_LINK_RE.sub(r'<a href="\2">\1</a>', escaped)
+        escaped = INTERNAL_LINK_RE.sub(r'<a href="\2">\1</a>', escaped)
         for index, formula in enumerate(formulas):
             escaped = escaped.replace(f"MATHPLACEHOLDER{index:04d}END", html.escape(formula, quote=False))
         return escaped

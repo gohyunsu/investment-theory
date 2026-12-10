@@ -12,9 +12,7 @@
 
 ## 3. 네 단계로 읽는 계산 지도
 
-먼저 목표수익률 $m$마다 위험이 가장 작은 비중을 구한다. 목표를 하나씩 바꿔 그린 경계에서 **위험만 최소화**하면 글로벌 최소분산 포트폴리오(GMVP)를 얻는다.
-
-무위험자산까지 쓸 수 있다면 질문이 바뀐다. 이제는 경계의 어느 조합이 **위험 한 단위당 가장 큰 기대 초과수익**을 주는지 비교한다. 그 답이 접점 포트폴리오다.
+[목표별 최소분산 비중](#s08)을 모으면 [최소분산 경계](#s09)가 된다. 그중 가장 왼쪽에는 [글로벌 최소분산 포트폴리오](#s10)가 있다. 무위험자산을 추가하면 그 점보다 변동성이 크더라도 무위험금리 대비 보상이 큰 [접점](#s12)을 고를 수 있다.
 
 ## 4. 벡터·전치·내적을 수익률에 연결하기
 
@@ -34,7 +32,7 @@ $$
 
 ## 5. 공분산행렬과 이차형식의 뜻
 
-앞 장에서 $\Sigma$로 쓴 공분산행렬을 여기서는 $\Omega$로 쓴다. 대각 원소에는 각 자산의 분산 $\sigma_i^2$, 그 밖에는 두 자산 사이의 공분산 $\sigma_{ij}=\operatorname{Cov}(R_i,R_j)$가 들어간다. $\sigma_{ij}=\sigma_{ji}$이므로 행렬은 대칭이다. 세 자산 포트폴리오의 분산을 행렬로 쓰고 성분별로 펼치면 다음과 같다.
+수익률 공분산행렬 $\Omega$의 대각에는 각 자산의 분산 $\sigma_i^2$, 나머지에는 $\sigma_{ij}=\operatorname{Cov}(R_i,R_j)$가 들어간다. 두 자산의 순서를 바꿔도 공분산이 같으므로 $\Omega$는 대칭이다. 세 자산의 분산을 행렬과 성분으로 각각 쓰면 다음과 같다.
 
 $$
 \sigma_p^2=\mathbf w^\top\Omega\mathbf w.
@@ -47,7 +45,7 @@ $$
 \end{aligned}
 $$
 
-수익률 편차를 $X_i=R_i-\mu_i$라 두면, 공분산 항은 $(w_1X_1+w_2X_2+w_3X_3)^2$를 펼칠 때 $X_iX_j$와 $X_jX_i$로 두 번 나온다. $\Omega\mathbf w$의 $i$번째 성분은 $\sum_jw_j\operatorname{Cov}(R_i,R_j)=\operatorname{Cov}(R_i,R_p)$다. 즉 자산 $i$가 포트폴리오 전체와 얼마나 함께 움직이는지를 나타낸다. 대칭행렬의 이차형식을 미분하면 $\nabla_{\mathbf w}(\mathbf w^\top\Omega\mathbf w)=(\Omega+\Omega^\top)\mathbf w=2\Omega\mathbf w$다. 최적화에서는 $\tfrac12\mathbf w^\top\Omega\mathbf w$를 쓰면 미분 결과가 $\Omega\mathbf w$로 간결해진다.
+수익률 편차를 $X_i=R_i-\mu_i$라 두면, 제곱을 펼칠 때 $X_iX_j$와 $X_jX_i$가 각각 나와 교차항에 2가 붙는다. $\Omega\mathbf w$의 $i$번째 성분은 $\sum_jw_j\operatorname{Cov}(R_i,R_j)=\operatorname{Cov}(R_i,R_p)$다. 따라서 분산의 기울기 $2\Omega\mathbf w$는 종목의 변동성만이 아니라, 지금 담은 포트폴리오와 그 종목의 공변동을 반영한다. 최적화에서는 분산에 $\tfrac12$를 곱해 기울기를 $\Omega\mathbf w$로 적는다.
 
 공분산행렬은 분산을 음수로 만들 수 없다는 성질도 갖는다. 수익률 벡터를 $\mathbf R=(R_1,\ldots,R_n)^\top$, 평균을 $\boldsymbol\mu=E[\mathbf R]$라 하면 정의상 $\Omega=E[(\mathbf R-\boldsymbol\mu)(\mathbf R-\boldsymbol\mu)^\top]$이다. 이를 대입하면 임의의 $\mathbf a$에 대해 $\mathbf a^\top\Omega\mathbf a=E[(\mathbf a^\top(\mathbf R-\boldsymbol\mu))^2]\ge0$이다. 오른쪽이 제곱의 기대값이기 때문이다.
 

@@ -9,8 +9,8 @@ from site_builder import CHAPTERS, e, footer, layout
 
 
 TYPES = {"calc": "계산형", "tf": "정오형", "essay": "서술형"}
-MOCK_IDS = {"A01", "A02", "A05", "Q03", "Q07", "Q17", "Q22", "Q27"}
-HEADER = re.compile(r"^## ([AQ]\d{2}) \| (0[1-7]) \| (calc|tf|essay) \| ([1-9]\d*) \| ([\d/,]+) \| (.+)$", re.M)
+MOCK_IDS = {"F01", "F02", "F03", "F04", "F05", "A01", "A02", "A08"}
+HEADER = re.compile(r"^## ([FAQ]\d{2}) \| (0[1-7]) \| (calc|tf|essay) \| ([1-9]\d*) \| ([\d/,]+) \| (.+)$", re.M)
 
 
 def load_questions(path: Path, slides: list[dict], render: Callable[[str], str]) -> list[dict]:
@@ -49,7 +49,7 @@ def load_questions(path: Path, slides: list[dict], render: Callable[[str], str])
     mock = [q for q in questions if q["id"] in MOCK_IDS]
     if (not MOCK_IDS <= seen or sum(q["points"] for q in mock) != 100
             or {q["kind"] for q in mock} != TYPES.keys()
-            or not any(q["id"].startswith("A") for q in mock)):
+            or not {"F", "A"} <= {q["id"][0] for q in mock}):
         raise ValueError("The mock must contain all selected questions, all question types, and total 100 points")
     for chapter in CHAPTERS:
         if {q["kind"] for q in questions if q["id"].startswith("Q") and q["chapter"] == chapter["number"]} != TYPES.keys():
@@ -76,15 +76,15 @@ def build_exam(path: Path, questions: list[dict]) -> None:
     chapter_options = ''.join(f'<option value="{c["number"]}">{i}장. {e(c["title"])}</option>' for i, c in enumerate(CHAPTERS, 1))
     kind_options = ''.join(f'<option value="{kind}">{label}</option>' for kind, label in TYPES.items())
     groups = []
-    for key, title in (("A", "과제 응용"), ("Q", "단원별 연습")):
+    for key, title in (("F", "기출 유형 연습"), ("A", "과제 응용"), ("Q", "단원별 연습")):
         cards = ''.join(question_card(q) for q in questions if q['id'].startswith(key))
         groups.append(f'<section class="exam-group" data-exam-group="{key}" aria-labelledby="exam-group-{key}"><h2 id="exam-group-{key}">{title}</h2>{cards}</section>')
     content = f'''<main class="exam-main" id="main" data-exam>
-  <header class="exam-intro"><h1>기말고사 대비</h1><p>과제에서 구한 접점과 프런티어를 다른 조건에 적용해 보고, 계산형·정오형·서술형 문제로 7개 장을 복습하세요. 각 문항의 풀이와 부분점수 기준은 직접 풀어 본 뒤 펼칠 수 있습니다.</p></header>
+  <header class="exam-intro"><h1>기말고사 대비</h1><p>기출 유형으로 CAPM·성과평가·가치평가를 연습하고, 과제 응용과 단원별 문제로 복습하세요.</p></header>
   <div class="exam-controls" data-exam-controls hidden>
     <div class="exam-modes" role="group" aria-label="연습 방식"><button type="button" data-exam-mode="practice" aria-pressed="true">문제은행</button><button type="button" data-exam-mode="mock" aria-pressed="false">모의고사</button></div>
     <div class="exam-filters" data-exam-filters>
-      <label>범위 <select data-filter="scope"><option value="all">전체 범위</option><option value="A">과제 응용</option>{chapter_options}</select></label>
+      <label>범위 <select data-filter="scope"><option value="all">전체 범위</option><option value="F">기출 유형 연습</option><option value="A">과제 응용</option>{chapter_options}</select></label>
       <label>유형 <select data-filter="kind"><option value="all">모든 유형</option>{kind_options}</select></label>
     </div>
     <p class="exam-mock-info" data-exam-mock hidden>{len(MOCK_IDS)}문항 · 100점 · 권장 90분. 다 푼 뒤 풀이를 열고 부분점수를 합산하세요.</p>
@@ -94,4 +94,4 @@ def build_exam(path: Path, questions: list[dict]) -> None:
   <p data-exam-empty hidden>이 조건에 해당하는 문항이 없습니다. 범위나 유형을 바꿔 보세요.</p>
   {footer('')}
 </main>'''
-    path.write_text(layout('', '기말고사 대비', '과제 응용과 7개 장의 계산형·정오형·서술형 연습문제, 풀이와 채점 기준, 100점 모의고사.', content), encoding='utf-8')
+    path.write_text(layout('', '기말고사 대비', '기출 유형, 과제 응용, 7개 장의 연습문제와 풀이, 100점 모의고사.', content), encoding='utf-8')

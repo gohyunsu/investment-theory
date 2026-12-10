@@ -168,7 +168,7 @@ $X$가 $-1,0,1$을 같은 확률로 갖고 $Y=X^2$라고 하자. $Y$는 $X$를 �
 
 ## 03-two-assets/7 | 차입금리가 높아질 때 자본배분선
 
-예금으로 운용할 때 7%를 받고 차입할 때 10%를 내는 경우를 보자. $w=1.5$, 위험자산 기대수익 15%라면 계좌의 기대수익은 $1.5(.15)-.5(.10)=17.5\%$다. 차입도 7%에 가능하다고 가정한 직선의 19%보다 1.5%포인트 낮다. **차입·대출 금리의 차이**가 자본배분선의 차입 구간을 꺾는다.
+예금으로 운용할 때 7%를 받고 차입할 때 10%를 내는 경우를 보자. $y=1.5$, 위험자산 기대수익 15%라면 계좌의 기대수익은 $1.5(.15)-.5(.10)=17.5\%$다. 차입도 7%에 가능하다고 가정한 직선의 19%보다 1.5%포인트 낮다. **차입·대출 금리의 차이**가 자본배분선의 차입 구간을 꺾는다.
 
 레버리지의 실행 가능성에는 담보도 들어간다. 가격 하락으로 추가 증거금을 내야 하면 만기 손익이 회복되더라도 중간에 강제 매도될 수 있다. 투자자의 유동성 제약은 기대수익·표준편차 두 숫자만으로 표현되지 않는다.
 
@@ -237,18 +237,18 @@ $dAw^2$가 서로 상쇄되어 상수항 $q_1=d\sigma_2^2-e_2h$와 $w$의 계수
 
 ### 여러 자산에서 샤프비율의 상한
 
-두 자산의 미분 결과는 자산이 늘어도 같은 원리로 확장된다. 공분산행렬 $\Sigma$가 양의 정부호이고 초과수익 벡터 $\boldsymbol e=\boldsymbol\mu-r_f\mathbf1$이 0이 아니라고 하자. $\Sigma^{1/2}$는 제곱하면 $\Sigma$가 되는 대칭행렬이며, $\Sigma^{-1/2}$는 그 역행렬이다. $\mathbf a=\Sigma^{1/2}\mathbf w$, $\mathbf b=\Sigma^{-1/2}\boldsymbol e$로 놓으면 $\mathbf a^\top\mathbf b=\mathbf w^\top\boldsymbol e$, $\|\mathbf a\|^2=\mathbf w^\top\Sigma\mathbf w$다. 코시–슈바르츠 부등식에 따라
+두 자산의 미분 결과는 자산이 늘어도 같은 원리로 확장된다. 공분산행렬 $\Omega$가 양의 정부호이고 초과수익 벡터 $\mathbf e=\boldsymbol\mu-r_f\mathbf1$이 0이 아니라고 하자. $\Omega^{1/2}$는 제곱하면 $\Omega$가 되는 대칭행렬이며, $\Omega^{-1/2}$는 그 역행렬이다. $\mathbf a=\Omega^{1/2}\mathbf w$, $\mathbf b=\Omega^{-1/2}\mathbf e$로 놓으면 $\mathbf a^\top\mathbf b=\mathbf w^\top\mathbf e$, $\|\mathbf a\|^2=\mathbf w^\top\Omega\mathbf w$다. 코시–슈바르츠 부등식에 따라
 
 $$
-\frac{\mathbf w^\top\boldsymbol e}{\sqrt{\mathbf w^\top\Sigma\mathbf w}}
-\le\sqrt{\boldsymbol e^\top\Sigma^{-1}\boldsymbol e}.
+\frac{\mathbf w^\top\mathbf e}{\sqrt{\mathbf w^\top\Omega\mathbf w}}
+\le\sqrt{\mathbf e^\top\Omega^{-1}\mathbf e}.
 $$
 
-등호는 $\mathbf a$가 $\mathbf b$의 **양의 배수**일 때 성립한다. 즉 $\mathbf w=k\Sigma^{-1}\boldsymbol e$, $k>0$이다. 위험자산 내부 비중의 합을 1로 맞추려면 $d=\mathbf1^\top\Sigma^{-1}\boldsymbol e>0$에서 $k=1/d$를 택한다. 따라서
+등호는 $\mathbf a$가 $\mathbf b$의 **양의 배수**일 때 성립한다. 즉 $\mathbf w=k\Omega^{-1}\mathbf e$, $k>0$이다. 위험자산 내부 비중의 합을 1로 맞추려면 $d=\mathbf1^\top\Omega^{-1}\mathbf e>0$에서 $k=1/d$를 택한다. 따라서
 
 $$
-\mathbf w_T=\frac{\Sigma^{-1}\boldsymbol e}{d},
-\qquad d=\mathbf1^\top\Sigma^{-1}\boldsymbol e.
+\mathbf w_T=\frac{\Omega^{-1}\mathbf e}{d},
+\qquad d=\mathbf1^\top\Omega^{-1}\mathbf e.
 $$
 
 $d\le0$이면 합계 1이라는 제약과 상한을 달성하는 양의 방향이 맞지 않는다. 이 경우 위의 정규화식을 접점 최대해로 읽을 수 없다. 두 자산 예에서는 $d>0$이며, 행렬 공식으로 계산한 비중은 본문의 $(.45840,.54160)$과 일치한다.
@@ -314,17 +314,43 @@ $$
 
 이 등식은 투자자들이 같은 내부 위험자산 비중을 택한다는 가정과 모든 위험자산의 시장청산을 사용한다. 투자자별 위험회피 정도가 달라 $y_h$가 달라도 공통 비중 $w_{P,i}$는 합산 과정에서 그대로 남는다.
 
+### 기대수익률 전망이 다를 때
+
+투자자가 모두 같은 양의 정부호 공분산행렬 $\Omega$를 사용하고, 무위험수익률 $r_f$에 차입·대출하며 공매도 제약은 없다고 하자. 투자자 $h$의 기대 초과수익 벡터는 $\mathbf e_h=\boldsymbol\mu_h-r_f\mathbf1$이다. 무위험 비중을 $1-\mathbf1^\top\mathbf z_h$로 두면, 위험자산 비중 $\mathbf z_h$에서 오는 기대 초과수익은 $\mathbf e_h^\top\mathbf z_h$다. 평균·분산 목적함수의 일계조건은 다음과 같다.
+
+$$
+\mathbf e_h=\gamma_h\Omega\mathbf z_h,\qquad
+\mathbf z_h=\frac{1}{\gamma_h}\Omega^{-1}\mathbf e_h.
+$$
+
+위험회피계수 $\gamma_h>0$이므로 Hessian $-\gamma_h\Omega$는 음의 정부호다. 따라서 각 투자자의 전망에서 이 비중이 목적함수를 유일하게 최대화한다.
+
+시장청산에서는 비중에 자산 규모 $W_h$를 곱해 금액을 합산한다. $\mathcal T=\sum_h W_h/\gamma_h$와 $\bar{\mathbf e}=\sum_h (W_h/\gamma_h)\mathbf e_h/\mathcal T$라 두면, 위험자산의 시가총액 벡터 $\mathbf q_M$은
+
+$$
+\mathbf q_M=\sum_h W_h\mathbf z_h=\mathcal T\,\Omega^{-1}\bar{\mathbf e}.
+$$
+
+같은 1%포인트의 전망 변화라도 자산이 많거나 위험회피도가 낮은 투자자가 더 큰 금액을 움직인다. 그래서 합의 전망의 가중치는 $W_h/\gamma_h$에 비례한다. 시장가치 합계 $V_M=\mathbf1^\top\mathbf q_M>0$로 나누면 $\mathbf w_M=\mathbf q_M/V_M$다. 무위험자산의 순공급이 0일 때는 $V_M=\sum_h W_h$다.
+
+식에 $\Omega$를 곱해 정리하면 $\bar{\mathbf e}=(V_M/\mathcal T)\Omega\mathbf w_M$다. 양변에 $\mathbf w_M^\top$를 곱하면 시장의 합의 기대 초과수익 $\bar e_M=(V_M/\mathcal T)\sigma_M^2$가 나온다. 앞 식에 이 결과를 대입하면
+
+$$
+\bar e_i=\frac{\operatorname{Cov}(R_i,R_M)}{\sigma_M^2}\bar e_M
+=\beta_i\bar e_M.
+$$
+
+시장포트폴리오는 합의 전망에서 최대 Sharpe 방향인 $\Omega^{-1}\bar{\mathbf e}$를 따른다. 개별 투자자가 보는 최대 Sharpe 방향은 $\Omega^{-1}\mathbf e_h$다. 두 방향이 양의 배수 관계일 때 그 투자자에게도 시장이 접점이 된다. [숫자로 확인하기](../exam.html#q-f01)
+
 ## 05-capm/16 | 한계 위험비용으로 CAPM 다시 유도하기
 
-투자자 $h$가 전체 재산 중 위험자산 비중 벡터 $\mathbf z_h$를 선택하고 평균·분산 목적함수 $r_f+\mathbf e^\top\mathbf z_h-\tfrac{a_h}{2}\mathbf z_h^\top\Omega\mathbf z_h$를 극대화한다고 하자. $a_h>0$는 위험회피 계수이고 $\mathbf e=\boldsymbol\mu-r_f\mathbf1$이다. 자산 $i$의 비중을 조금 늘릴 때 기대 초과수익의 한계 증가는 $e_i$, 분산 비용의 한계 증가는 $a_h[\Omega\mathbf z_h]_i$다. 내부 최적해의 일계조건은
+투자자 $h$가 전체 재산 중 위험자산 비중 벡터 $\mathbf z_h$를 선택하고 평균·분산 목적함수 $r_f+\mathbf e^\top\mathbf z_h-\tfrac{\gamma_h}{2}\mathbf z_h^\top\Omega\mathbf z_h$를 극대화한다고 하자. $\gamma_h>0$는 위험회피계수이고 $\mathbf e=\boldsymbol\mu-r_f\mathbf1$이다. 자산 $i$를 조금 늘릴 때 기대 초과수익의 한계 증가는 $e_i$, 위험비용의 한계 증가는 $\gamma_h[\Omega\mathbf z_h]_i$다. 내부 최적해의 일계조건은
 
 $$
-\mathbf e=a_h\Omega\mathbf z_h.
+\mathbf e=\gamma_h\Omega\mathbf z_h.
 $$
 
-모두 같은 접점 조합을 위험자산 내부에 보유하므로 $\mathbf z_h=y_h\mathbf w_P$다. 시장청산에서 $\mathbf w_P=\mathbf w_M$이고, $k=a_hy_h$라 쓰면 $\mathbf e=k\Omega\mathbf w_M$가 된다. 이 식은 어느 투자자의 일계조건을 사용해도 같은 $\mathbf e$를 주므로 $k$도 같다. 양변에 $\mathbf w_M^\top$를 곱하면 $\mu_M-r_f=k\sigma_M^2$, 따라서 $k=(\mu_M-r_f)/\sigma_M^2$다.
-
-이제 $i$번째 성분을 읽으면 $\mu_i-r_f=k\operatorname{Cov}(R_i,R_M)=\beta_i(\mu_M-r_f)$다. **개별 자산을 조금 더 보유할 때 시장 전체의 분산을 얼마나 늘리는지**가 위험 보상의 기준이라는 뜻이다. 고유 변동성은 시장포트폴리오와의 공분산에 들어가지 않으면 이 한계조건의 가격 항에 남지 않는다.
+모두 같은 접점에 투자하므로 $\mathbf z_h=y_h\mathbf w_M$이다. 시장의 분산이 양수라면 일계조건의 양변에 $\mathbf w_M^\top$를 곱해 $\gamma_h y_h=(\mu_M-r_f)/\sigma_M^2$를 얻는다. 오른쪽은 공통 전망과 시장 비중으로 정해진다. 위험회피도가 높은 투자자가 같은 위험자산 조합에 넣는 몫이 작은 이유다.
 
 ## 05-capm/24 | 선형 투영의 beta와 잔차 직교성
 
@@ -353,6 +379,20 @@ $$
 $$
 
 $c=0$이면 잔차의 **분산이** $1/n$로, **표준편차가** $1/\sqrt n$로 줄어든다. 여러 기업이 공통 산업충격을 받아 $c>0$이면 종목을 늘려도 분산은 $c$에 가까워진다. 분산투자가 줄일 수 있는 것은 개별 종목에 분산된 충격이다.
+
+## 05-capm/30 | 시계열과 횡단면에서 CAPM 검정
+
+$x_{i,t}=R_{i,t}-r_{f,t}$를 자산 $i$의 기간별 초과수익이라 하자. 시계열 검정에서는 같은 자산을 여러 기간 관찰한다. $x_{i,t}=\alpha_i+\beta_i x_{M,t}+\varepsilon_{i,t}$에서 잔차 평균은 0이므로 $E[x_i]=\alpha_i+\beta_i E[x_M]$다. 참 시장포트폴리오로 CAPM이 성립하면 $\alpha_i=0$이다.
+
+횡단면 검정에서는 자산마다 하나의 평균 $\bar x_i$와 시계열에서 얻은 $\widehat\beta_i$를 사용한다.
+
+$$
+\bar x_i=\lambda_0+\lambda_1\widehat\beta_i+u_i.
+$$
+
+표본평균과 추정 beta에 대응하는 모집단 값이 $E[x_i]$와 $\beta_i$라면, SML은 모집단 절편 $\lambda_0=0$과 기울기 $\lambda_1=E[x_M]$을 예측한다. $\alpha_i$는 한 자산의 벤치마크 대비 기대 초과성과다. $\lambda_0$는 자산들을 가로질러 추정한 가격선에서 beta 0에 대응하는 초과수익이다.
+
+검정 결과에는 추정오차와 선택한 시장 대용지수의 영향이 함께 나타난다. 제약에서 벗어났다는 사실만으로는 지수가 전체 시장을 잘 대변하지 못한 것인지, 시장 beta 이외의 위험에도 보상이 붙는 것인지 구분하기 어렵다. [계산으로 확인하기](../exam.html#q-f02)
 
 ## 06-goldman-sachs/11 | 사후밀도의 완전제곱과 두 평균식의 연결
 
@@ -408,6 +448,17 @@ $$
 $$
 
 첫 항은 평균을 알아도 남는 미래 수익률의 변동이고, 둘째 항은 그 평균을 정확히 모르는 데서 오는 불확실성이다. 이 추가 모형에서 예측분포로 최적화한다면 $\Omega$ 대신 $\Omega+\Lambda^{-1}$을 써야 하므로 본문의 비중과 달라질 수 있다. **평균에 대한 사후분포와 미래 수익률의 예측분포를 구분**해야 두 계산을 일관되게 읽을 수 있다.
+
+## 06-goldman-sachs/18 | Sharpe, Treynor, Jensen은 언제 유용한가
+
+같은 기간의 초과수익과 같은 시장을 사용한다. 펀드가 계좌의 위험자산 전부라면 Sharpe ratio $\bar x_p/s_x$로 고유위험까지 포함한 총위험 대비 보상을 볼 수 있다. 이미 잘 분산된 계좌의 일부라면, beta가 큰 펀드가 단순히 시장위험을 더 부담한 결과인지 따져 보는 편이 유용하다. 이때 Treynor ratio는 beta 한 단위당 초과수익을, Jensen alpha는 실제 beta 수준에서 시장 보상을 초과한 수익을 보여 준다.
+
+$$
+T_p=\frac{\bar x_p}{\widehat\beta_p},\qquad
+\widehat\alpha_p=\widehat\beta_p(T_p-\bar x_m)\quad(\widehat\beta_p>0).
+$$
+
+같은 시장에서 $T_p$가 높아도 $\widehat\beta_p$가 작으면 수익률로 계산한 $\widehat\alpha_p$는 더 작을 수 있다. beta가 0이면 Treynor ratio는 정의되지 않으며, 0에 가깝거나 음수인 경우에는 일반적인 순위 해석이 어렵다. 펀드를 실제로 편입했을 때 추가되는 위험은 기존 계좌와의 공분산에도 달려 있다. [세 지표로 직접 비교하기](../exam.html#q-f03)
 
 ## 07-fundamental-valuation/35 | 매각가격에서 배당 현재가치로 연결하기
 
