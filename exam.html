@@ -35,9 +35,9 @@
   <h3>시계열과 횡단면에서 보는 CAPM</h3>
   <div class="explanation exam-prompt"><p>같은 기간의 연간 초과수익률을 시장 초과수익률에 절편을 포함해 회귀했다. 세 포트폴리오 A, B, C의 $(\widehat\beta,\widehat\alpha)$는 각각 $(.6,1.2\%)$, $(1,0\%)$, $(1.4,-.8\%)$이고, 시장 초과수익의 표본평균은 6%다.</p>
 <ul><li>각 포트폴리오의 평균 초과수익률을 복원하고, 세 평균을 추정 beta에 절편을 두고 회귀한 기울기와 절편을 구하라.</li><li>두 회귀가 CAPM에 요구하는 제약을 설명하라. 관측된 차이가 CAPM의 어떤 가정에서 비롯되었는지 이 결과로 특정할 수 있는가?</li></ul></div>
-  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>절편이 있는 OLS의 잔차 평균은 0이다. 따라서 각 포트폴리오의 시계열 식을 기간에 걸쳐 평균하면 $\bar x_i=\widehat\alpha_i+\widehat\beta_i\bar x_M$이다. A, B, C 순으로 4.8%, 6.0%, 7.6%다.</p>
+  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>절편이 있는 OLS의 잔차 평균은 0이다. 기간별 초과수익을 $x_{i,t}=r_{i,t}-r_{f,t}$라 쓰고 시계열 식을 기간에 걸쳐 평균하면 $\bar x_i=\widehat\alpha_i+\widehat\beta_i\bar x_M$이다. A, B, C 순으로 4.8%, 6.0%, 7.6%다.</p>
 <p>횡단면에서는 관측치가 포트폴리오 세 개다. beta 평균은 1이며 세 편차는 $-.4,0,.4$다. OLS 기울기의 분자는 $.4(.076-.048)$, 분모는 $2(.4)^2$이므로 $\widehat\lambda_1=.035$다. 평균 초과수익이 $.06133$이므로 $\widehat\lambda_0=.06133-.035(1)\simeq.02633$이다.</p>
-<p>모집단에서 참 시장을 관측하고 CAPM이 성립하면 포트폴리오별 시계열 절편은 $\alpha_i=0$이어야 한다. 횡단면 절편은 $\lambda_0=0$, 기울기는 $\lambda_1=E[x_M]$이어야 한다. 이 기울기는 beta 한 단위를 추가로 부담할 때의 기대 보상이다. 추정치가 0이나 표본 프리미엄과 다르다는 사실만으로 원인은 특정되지 않는다. 표본오차가 있을 수 있고, 관측 지수가 전체 시장을 충분히 대표하지 못하거나 시장 beta 외의 위험에 보상이 붙을 수도 있다.</p>
+<p>모집단에서 참 시장을 관측하고 CAPM이 성립하면 포트폴리오별 시계열 절편은 $\alpha_i=0$이어야 한다. 횡단면 절편은 $\lambda_0=0$, 기울기는 $\lambda_1=\mu_M-r_f$이어야 한다. 이 기울기는 beta 한 단위를 추가로 부담할 때의 기대 보상이다. 추정치가 0이나 표본 프리미엄과 다르다는 사실만으로 원인은 특정되지 않는다. 표본오차가 있을 수 있고, 관측 지수가 전체 시장을 충분히 대표하지 못하거나 시장 beta 외의 위험에 보상이 붙을 수도 있다.</p>
     <h4>채점 기준</h4><ul><li><strong>4점</strong> 시계열 평균 관계와 세 평균 초과수익률.</li><li><strong>4점</strong> 횡단면 OLS 기울기와 절편.</li><li><strong>4점</strong> 두 모집단 제약, 예측 차이의 해석과 검정의 한계.</li></ul>
     <h4>관련 슬라이드</h4><ul><li><a href="lecture/05.html#s24">수익률을 시장 부분과 기업 고유 부분으로 분해하기</a></li><li><a href="lecture/05.html#s29">CML과 SML의 가로축이 다른 이유</a></li><li><a href="lecture/05.html#s30">두 가격선의 식과 적용 범위</a></li></ul><a class="exam-video-link" href="solution-videos.html#v02" target="_blank" rel="noopener" aria-label="F02 풀이 다시보기 (별도 창)">풀이 다시보기 ↗</a>
   </div></details>
@@ -47,7 +47,7 @@
   <div class="explanation exam-prompt"><p>무위험수익률은 연 2%, 기준 시장의 평균수익률은 연 7%다. 펀드 A, B, C의 연평균 수익률·표준편차·시장 beta는 각각 $(13\%,19\%,1.4)$, $(9.5\%,12\%,.5)$, $(8\%,18\%,.3)$이다.</p>
 <ul><li>Sharpe ratio, Treynor ratio, Jensen alpha를 각각 계산하고 순위를 비교하라.</li><li>이 펀드 하나가 계좌의 위험자산 전부인 경우와, 잘 분산된 계좌의 일부인 경우에 어떤 위험을 먼저 확인할지 설명하라.</li></ul></div>
   <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>펀드 초과수익 평균은 11%, 7.5%, 6%이고 시장 프리미엄은 5%다. Sharpe ratio는 초과수익을 총변동성으로, Treynor ratio는 beta로 나눈다. Jensen alpha는 초과수익에서 기준 시장이 같은 beta에 주는 보상을 뺀다.</p>
-<ul><li>A: $S_A=.11/.19\simeq.579$, $T_A=.11/1.4\simeq7.86\%$, $\widehat\alpha_A=.11-1.4(.05)=4.0\%$.</li><li>B: $S_B=.075/.12=.625$, $T_B=.075/.5=15.0\%$, $\widehat\alpha_B=.075-.5(.05)=5.0\%$.</li><li>C: $S_C=.06/.18\simeq.333$, $T_C=.06/.3=20.0\%$, $\widehat\alpha_C=.06-.3(.05)=4.5\%$.</li></ul>
+<ul><li>A: $\widehat S_A=.11/.19\simeq.579$, $T_A=.11/1.4\simeq7.86\%$, $\widehat\alpha_A=.11-1.4(.05)=4.0\%$.</li><li>B: $\widehat S_B=.075/.12=.625$, $T_B=.075/.5=15.0\%$, $\widehat\alpha_B=.075-.5(.05)=5.0\%$.</li><li>C: $\widehat S_C=.06/.18\simeq.333$, $T_C=.06/.3=20.0\%$, $\widehat\alpha_C=.06-.3(.05)=4.5\%$.</li></ul>
 <p>Sharpe는 B·A·C, Treynor는 C·B·A, alpha는 B·C·A 순이다. Treynor는 beta 한 단위당 초과수익을, alpha는 각 펀드가 실제로 부담한 beta에서의 초과성과를 수익률 단위로 보여 준다. C가 Treynor에서 가장 높고 alpha에서는 B에 뒤서는 까닭은 이 단위 차이다.</p>
 <p>위험자산을 펀드 하나로 보유하면 고유위험까지 계좌에 남으므로 총위험을 보는 Sharpe가 직접적인 비교 기준이다. 잘 분산된 계좌라면 시장위험과 벤치마크 대비 성과도 중요하다. 실제 편입 효과를 판단할 때는 기존 계좌와 펀드의 공분산을 확인한다.</p>
     <h4>채점 기준</h4><ul><li><strong>6점</strong> 세 지표의 정의와 아홉 개 계산값.</li><li><strong>4점</strong> 세 순위와 Treynor·alpha의 단위 차이.</li><li><strong>4점</strong> 단독 보유와 분산 계좌에서 남는 위험의 차이.</li></ul>
@@ -136,14 +136,14 @@ $$</p>
   <h3>한계 보상 조건과 접점 비중의 정규화</h3>
   <div class="explanation exam-prompt"><p>무위험자산과 두 위험자산이 있다. 위험자산의 전체 계좌 비중을 $\mathbf z$, 기대 초과수익 벡터를 $\mathbf e$, 양의 정부호 공분산행렬을 $\Omega$라 하자. 거래에 제약이 없고 $\mathbf e^\top\mathbf z&gt;0$인 영역에서 샤프비율을 최대화한다.</p>
 <ul><li>로그 샤프비율의 일계조건을 벡터로 구한 뒤, 각 자산의 한계 기대 초과수익과 한계 분산의 비가 같아진다는 뜻을 설명하라.</li><li>예산 제약을 포함하는 비중 표현과, 접점의 <strong>위험자산 내부 비중</strong>을 구하는 정규화가 어떻게 다른 문제인지 설명하라. 정규화한 비중이 양의 샤프비율 최대를 주는 성분합 조건을 적어라.</li></ul></div>
-  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>$v=\mathbf z^\top\Omega\mathbf z&gt;0$, $m_e=\mathbf e^\top\mathbf z&gt;0$라 쓰면 로그 샤프비율은 $\log m_e-\tfrac12\log v$다.</p>
+  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>$v=\mathbf z^\top\Omega\mathbf z&gt;0$, $e_c=\mathbf e^\top\mathbf z&gt;0$라 쓰면 로그 샤프비율은 $\log e_c-\tfrac12\log v$다.</p>
 <p>$$
-\frac{\mathbf e}{m_e}-\frac{\Omega\mathbf z}{v}=0
+\frac{\mathbf e}{e_c}-\frac{\Omega\mathbf z}{v}=0
 \quad\Longrightarrow\quad
-\mathbf z=\frac{v}{m_e}\Omega^{-1}\mathbf e.
+\mathbf z=\frac{v}{e_c}\Omega^{-1}\mathbf e.
 $$</p>
-<p>자산 $i$ 비중을 늘리면 기대 초과수익의 한계변화는 $e_i$, 분산의 한계변화는 $2(\Omega\mathbf z)_i$다. 분모가 0이 아닌 자산에서는 이 둘의 비가 공통으로 $m_e/(2v)$다. 분모가 0이면 나눗셈 대신 원래 벡터 조건을 사용한다. 미시경제학의 접점과 마찬가지로, 가용한 방향으로 비중을 조금 옮겨 얻는 보상과 추가 위험을 비교하면 된다. 한 자산의 한계 보상 대비 위험이 더 유리한 방향이 남아 있다면 내부 최적점이 될 수 없다.</p>
-<p>무위험자산의 비중을 $1-\mathbf1^\top\mathbf z$로 두면 계좌 예산은 이미 맞는다. 양의 상수로 $\mathbf z$를 확대해도 기대 초과수익과 표준편차가 비례해 샤프비율이 같다. 위험자산끼리 비중 합을 1로 정할 때는 $\Omega^{-1}\mathbf e$를 그 성분합 $d$로 나눈다. $d&gt;0$이면 양의 방향을 유지하므로 코시–슈바르츠 상한을 달성한다.</p>
+<p>자산 $i$ 비중을 늘리면 기대 초과수익의 한계변화는 $e_i$, 분산의 한계변화는 $2(\Omega\mathbf z)_i$다. 분모가 0이 아닌 자산에서는 이 둘의 비가 공통으로 $e_c/(2v)$다. 분모가 0이면 나눗셈 대신 원래 벡터 조건을 사용한다. 미시경제학의 접점과 마찬가지로, 가용한 방향으로 비중을 조금 옮겨 얻는 보상과 추가 위험을 비교하면 된다. 한 자산의 한계 보상 대비 위험이 더 유리한 방향이 남아 있다면 내부 최적점이 될 수 없다.</p>
+<p>무위험자산의 비중을 $1-\mathbf1^\top\mathbf z$로 두면 계좌 예산은 이미 맞는다. 양의 상수로 $\mathbf z$를 확대해도 기대 초과수익과 표준편차가 비례해 샤프비율이 같다. 위험자산끼리 비중 합을 1로 정할 때는 $\Omega^{-1}\mathbf e$를 그 성분합 $d$로 나눈다. $d&gt;0$이면 양의 방향을 유지하므로 코시–슈바르츠 상한을 달성한다. $d&lt;0$이면 정규화된 비중의 초과수익 $\mathbf e^\top\Omega^{-1}\mathbf e/d$가 음수가 되고, $d=0$이면 정규화할 수 없다.</p>
     <h4>채점 기준</h4><ul><li><strong>4점</strong> 로그의 미분과 $\Omega^{-1}\mathbf e$ 방향.</li><li><strong>4점</strong> 각 한계량의 정의, 등식 및 재배분 직관.</li><li><strong>4점</strong> 무위험 비중, 규모 불변성, 양의 정규화 조건.</li></ul>
     <h4>관련 슬라이드</h4><ul><li><a href="lecture/04.html#s13">접점을 찾는 첫 단계: 초과수익의 위험 최소화</a></li><li><a href="lecture/04.html#s14">둘째 단계: 위험자산 내부 비중을 1로 정규화하기</a></li><li><a href="lecture/03.html#s21">접점 비중과 샤프비율의 유도</a></li></ul>
   </div></details>
@@ -197,7 +197,7 @@ $$</p>
   <div class="exam-question-meta"><span class="exam-id">A10</span><span>4장</span><span>서술형</span><span>10점</span></div>
   <h3>금리·위험 목표·평균 전망 중 무엇이 비중을 움직이나</h3>
   <div class="explanation exam-prompt"><p>두 투자자는 공분산 $\Omega$와 기대 초과수익 $\mathbf e$를 공유한다. 양의 초과수익을 주는 접점이 있고 공매도와 차입에 제약이 없다. 첫째 투자자는 목표 초과수익만 두 배로 높인다. 둘째 투자자는 목표 초과수익을 유지하지만 자산 1의 기대수익률을 상향한다. 두 경우 위험자산 <strong>내부 비중</strong>과 계좌 <strong>전체 보유량</strong>이 어떻게 달라질 수 있는지 설명하라. 무위험 수익률 자체가 오르면 왜 두 번째 변화와 같은 식으로 다시 계산해야 하는지도 설명하라.</p></div>
-  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>목표 초과수익을 $m_e$라 하면 최적 보유량은 $\mathbf z=m_e\Omega^{-1}\mathbf e/(\mathbf e^\top\Omega^{-1}\mathbf e)$다. 목표만 두 배면 $\mathbf z$와 표준편차가 두 배다. 위험자산 내부의 상대 비중은 고정되어 있고 남는 무위험 비중이 줄거나 차입이 늘어난다.</p>
+  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>목표 초과수익을 $e_c$라 하면 최적 보유량은 $\mathbf z=e_c\Omega^{-1}\mathbf e/(\mathbf e^\top\Omega^{-1}\mathbf e)$다. 목표만 두 배면 $\mathbf z$와 표준편차가 두 배다. 위험자산 내부의 상대 비중은 고정되어 있고 남는 무위험 비중이 줄거나 차입이 늘어난다.</p>
 <p>자산 1의 평균을 바꾸면 $\mathbf e$가 달라져 $\Omega^{-1}\mathbf e$의 방향과 목표에 필요한 규모가 모두 바뀔 수 있다. 함께 분산을 만드는 다른 자산의 비중도 바뀔 수 있다. 무위험 수익률이 오르면 모든 위험자산의 초과수익이 동일한 금액만큼 줄어든다. 기존 초과수익 벡터를 단순히 상수배한 것과 다를 수 있어서 내부 조합도 다시 계산한다.</p>
     <h4>채점 기준</h4><ul><li><strong>4점</strong> 목표만 커질 때 보유량·표준편차와 내부 비중.</li><li><strong>3점</strong> 개별 기대수익 수정이 방향과 규모에 주는 효과.</li><li><strong>3점</strong> 무위험 금리 변화와 초과수익 벡터.</li></ul>
     <h4>관련 슬라이드</h4><ul><li><a href="lecture/04.html#s05">공분산행렬과 이차형식의 뜻</a></li><li><a href="lecture/04.html#s13">접점을 찾는 첫 단계: 초과수익의 위험 최소화</a></li><li><a href="lecture/04.html#s14">둘째 단계: 위험자산 내부 비중을 1로 정규화하기</a></li></ul>
@@ -328,7 +328,7 @@ $$</p>
 </article><article id="q-q15" class="exam-question" data-kind="essay" data-chapter="04" data-mock="false">
   <div class="exam-question-meta"><span class="exam-id">Q15</span><span>4장</span><span>서술형</span><span>10점</span></div>
   <h3>일계조건에서 전역 최소임을 보이기</h3>
-  <div class="explanation exam-prompt"><p>$\Omega$가 양의 정부호다. $\mathbf w_*$는 예산 제약 $\mathbf1^\top\mathbf w=1$과 목표수익률 제약 $\boldsymbol\mu^\top\mathbf w=m$을 만족하고, $\Omega\mathbf w_*=\lambda\mathbf1+\gamma\boldsymbol\mu$를 만족한다. 같은 제약을 지키는 임의의 $\mathbf w_*+\mathbf u$가 왜 더 작은 분산을 줄 수 없는지 보이고, $\mathbf u$를 경제적으로 해석하라.</p></div>
+  <div class="explanation exam-prompt"><p>$\Omega$가 양의 정부호다. $\mathbf w_*$는 예산 제약 $\mathbf1^\top\mathbf w=1$과 목표수익률 제약 $\boldsymbol\mu^\top\mathbf w=m$을 만족하고, $\Omega\mathbf w_*=\lambda\mathbf1+\eta\boldsymbol\mu$를 만족한다. 같은 제약을 지키는 임의의 $\mathbf w_*+\mathbf u$가 왜 더 작은 분산을 줄 수 없는지 보이고, $\mathbf u$를 경제적으로 해석하라.</p></div>
   <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>같은 두 제약을 지키려면 $\mathbf1^\top\mathbf u=\boldsymbol\mu^\top\mathbf u=0$이다. 분산 변화를 전개하면</p>
 <p>$$
 (\mathbf w_*+\mathbf u)^\top\Omega(\mathbf w_*+\mathbf u)-\mathbf w_*^\top\Omega\mathbf w_*
@@ -370,7 +370,7 @@ $$</p>
   <div class="exam-question-meta"><span class="exam-id">Q19</span><span>5장</span><span>서술형</span><span>10점</span></div>
   <h3>공통 접점이 시가총액 비중이 되는 이유</h3>
   <div class="explanation exam-prompt"><p>두 투자자의 위험회피 정도는 다르지만, 시장에 있는 자산들에 대해 같은 평균과 공분산을 예상한다. 같은 무위험 수익률로 차입·대출할 수 있고 거래 제약이 없으며, 양의 샤프비율을 주는 공통 접점이 있다. 두 사람이 다른 비율의 위험을 감수해도 시장청산에서 공통 접점이 시가총액 비중과 일치하는 이유를 설명하고, 결과가 깨질 수 있는 가정을 하나 제시하라.</p></div>
-  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>둘은 동일한 샤프비율 문제를 풀기 때문에 위험자산 내부에서는 같은 비중을 고른다. 투자자 $h$의 재산을 $W_h$, 위험자산에 넣는 재산의 비율을 $y_h$, 공통 접점에서 주식 $i$의 비중을 $w_i^P$라 하면 그 주식의 총수요액은 $w_i^P\sum_h W_hy_h$다. 시장청산에서 이 금액이 주식 $i$의 시가총액과 같고, 분모 $\sum_h W_hy_h$는 위험자산의 전체 시가총액이 된다. 따라서 수요를 달러나 원으로 합산해도 각 종목에 대한 공통 비율은 그대로 남는다. 기대수익 전망이 서로 달라 내부 비중이 달라지면 이 인수분해는 일반적으로 성립하지 않는다.</p>
+  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>둘은 동일한 샤프비율 문제를 풀기 때문에 위험자산 내부에서는 같은 비중을 고른다. 투자자 $h$의 재산을 $W_h$, 위험자산에 넣는 재산의 비율을 $y_h$, 공통 접점에서 주식 $i$의 비중을 $w_{T,i}$라 하면 그 주식의 총수요액은 $w_{T,i}\sum_h W_hy_h$다. 시장청산에서 이 금액이 주식 $i$의 시가총액과 같고, 분모 $\sum_h W_hy_h$는 위험자산의 전체 시가총액이 된다. 따라서 수요를 달러나 원으로 합산해도 각 종목에 대한 공통 비율은 그대로 남는다. 기대수익 전망이 서로 달라 내부 비중이 달라지면 이 인수분해는 일반적으로 성립하지 않는다.</p>
     <h4>채점 기준</h4><ul><li><strong>4점</strong> 위험자산 내부 비중과 투자 규모의 구분.</li><li><strong>4점</strong> 달러·원 기준 수요 합산과 시장청산.</li><li><strong>2점</strong> 공통 접점의 가정이 깨지는 이유.</li></ul>
     <h4>관련 슬라이드</h4><ul><li><a href="lecture/05.html#s02">평균·분산 경계와 CAPM의 연결</a></li><li><a href="lecture/05.html#s04">선택에서 가격결정까지의 흐름</a></li><li><a href="lecture/05.html#s15">접점 조합이 시장포트폴리오가 되는 조건</a></li><li><a href="lecture/05.html#s16">시장청산에서 CAPM 식 유도</a></li></ul>
   </div></details>
@@ -417,7 +417,7 @@ $$</p>
   <div class="exam-question-meta"><span class="exam-id">Q24</span><span>6장</span><span>서술형</span><span>8점</span></div>
   <h3>볼록성이 곧 매매 타이밍의 증거인가</h3>
   <div class="explanation exam-prompt"><p>한 펀드의 Treynor–Mazuy 회귀에서 이차항 계수가 양수다. 그래프의 기울기가 시장 초과수익률에 따라 어떻게 바뀌는지 설명하라. 이 결과가 상승 전에 주식을 더 산 운용 능력을 입증하는지 판단하고, 검증에 필요한 추가 정보를 제시하라.</p></div>
-  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>조건부 평균이 $\alpha+\beta x+\gamma x^2$라면 시장 초과수익률 $x$에 대한 기울기는 $\beta+2\gamma x$다. $\gamma&gt;0$이면 강한 시장에서 더 가파르다. 이 모양은 상승 전에 노출을 늘리고 하락 전에 줄이는 운용과 일치할 수 있다. 하지만 옵션을 계속 보유해도 수익률 관계가 볼록해질 수 있다. 포지션이 바뀐 시점이 시장 수익률을 관측하기 전인지, 옵션의 손익을 통제한 뒤에도 비슷한 패턴이 남는지 등을 검토한다.</p>
+  <details class="exam-solution"><summary>풀이와 채점 기준</summary><div class="explanation exam-answer"><p>조건부 평균이 $\alpha+\beta x+\kappa x^2$라면 시장 초과수익률 $x$에 대한 기울기는 $\beta+2\kappa x$다. $\kappa&gt;0$이면 강한 시장에서 더 가파르다. 이 모양은 상승 전에 노출을 늘리고 하락 전에 줄이는 운용과 일치할 수 있다. 하지만 옵션을 계속 보유해도 수익률 관계가 볼록해질 수 있다. 포지션이 바뀐 시점이 시장 수익률을 관측하기 전인지, 옵션의 손익을 통제한 뒤에도 비슷한 패턴이 남는지 등을 검토한다.</p>
     <h4>채점 기준</h4><ul><li><strong>3점</strong> 시장이 좋을 때 기울기가 커지는 식과 의미.</li><li><strong>3점</strong> 지속 보유 옵션 등 경쟁 설명.</li><li><strong>2점</strong> 검증할 보유자료나 정보시점.</li></ul>
     <h4>관련 슬라이드</h4><ul><li><a href="lecture/06.html#s18">Jensen의 alpha: 시장위험을 감안한 초과수익</a></li><li><a href="lecture/06.html#s20">Treynor–Mazuy: 수익률 곡선의 볼록성</a></li><li><a href="lecture/06.html#s21">Henriksson–Merton: 상승·하락 구간의 두 beta</a></li></ul>
   </div></details>

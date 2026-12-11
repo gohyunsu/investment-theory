@@ -6,9 +6,7 @@
 
 ## 2. 평균·분산 선택의 질문을 먼저 고정하기
 
-기대수익률과 공분산이 주어지고 공매도가 가능하다고 가정한다. 목표 기대수익률을 하나 정한 뒤 그 목표를 만족하는 조합 가운데 분산이 가장 작은 것을 찾는다. 목표를 바꾸면서 이 계산을 반복하면 **최소분산 경계**가 된다.
-
-같은 위험에서 두 조합을 고를 수 있다면 기대수익률이 높은 조합이 유리하다. 그래서 최소분산점을 기준으로 위쪽 가지가 효율적이다.
+기대수익률과 공분산이 주어지고 공매도가 가능하다고 가정한다. 목표수익률마다 그 목표를 만족하는 조합 중 분산이 가장 작은 것을 고르면 **최소분산 경계**를 얻는다. 같은 위험을 지닌 두 경계점 중 기대수익률이 높은 점들을 모으면 **효율적 프런티어**가 된다.
 
 ## 3. 네 단계로 읽는 계산 지도
 
@@ -45,7 +43,7 @@ $$
 \end{aligned}
 $$
 
-수익률 편차를 $X_i=R_i-\mu_i$라 두면, 제곱을 펼칠 때 $X_iX_j$와 $X_jX_i$가 각각 나와 교차항에 2가 붙는다. $\Omega\mathbf w$의 $i$번째 성분은 $\sum_jw_j\operatorname{Cov}(R_i,R_j)=\operatorname{Cov}(R_i,R_p)$다. 따라서 분산의 기울기 $2\Omega\mathbf w$는 종목의 변동성만이 아니라, 지금 담은 포트폴리오와 그 종목의 공변동을 반영한다. 최적화에서는 분산에 $\tfrac12$를 곱해 기울기를 $\Omega\mathbf w$로 적는다.
+편차의 제곱에서 $X_iX_j$와 $X_jX_i$가 각각 나와 교차항에 2가 붙는다. 같은 이유로 분산을 비중으로 미분하면 $2\Omega\mathbf w$가 된다. $i$번째 성분의 절반은 $\sum_jw_j\operatorname{Cov}(R_i,R_j)=\operatorname{Cov}(R_i,R_p)$다. 즉 종목을 조금 더 담을 때 생기는 위험은 **이미 담은 자산과의 공변동**에 달려 있다.
 
 공분산행렬은 분산을 음수로 만들 수 없다는 성질도 갖는다. 수익률 벡터를 $\mathbf R=(R_1,\ldots,R_n)^\top$, 평균을 $\boldsymbol\mu=E[\mathbf R]$라 하면 정의상 $\Omega=E[(\mathbf R-\boldsymbol\mu)(\mathbf R-\boldsymbol\mu)^\top]$이다. 이를 대입하면 임의의 $\mathbf a$에 대해 $\mathbf a^\top\Omega\mathbf a=E[(\mathbf a^\top(\mathbf R-\boldsymbol\mu))^2]\ge0$이다. 오른쪽이 제곱의 기대값이기 때문이다.
 
@@ -75,60 +73,55 @@ $$
 
 ## 8. 무위험자산이 없을 때 목표수익률별 최소분산 해
 
-목표 기대수익률을 $m$이라고 하자. 총비중 $\mathbf 1^\top\mathbf w=1$과 평균 $\boldsymbol\mu^\top\mathbf w=m$을 동시에 만족하면서 $\tfrac12\mathbf w^\top\Omega\mathbf w$를 최소화한다. 두 제약의 승수 $\lambda,\gamma$를 둔 라그랑지안은 다음과 같다.
+공매도가 가능하고 $\Omega$가 양의 정부호이며 기대수익률이 모두 같지는 않다고 하자. 총비중 $\mathbf1^\top\mathbf w=1$과 목표 평균 $\boldsymbol\mu^\top\mathbf w=m$을 만족하는 조합 중 $\tfrac12\mathbf w^\top\Omega\mathbf w$를 최소화한다. 평균 제약의 승수를 $\eta$, 예산 제약의 승수를 $\lambda$로 둔다.
 
 $$
 \begin{aligned}
 L&=\tfrac12\mathbf w^\top\Omega\mathbf w
-+\gamma(m-\boldsymbol\mu^\top\mathbf w)\\
++\eta(m-\boldsymbol\mu^\top\mathbf w)\\
 &\quad+\lambda(1-\mathbf 1^\top\mathbf w).
 \end{aligned}
 $$
 
-비중에 대한 일계조건은 $\Omega\mathbf w-\gamma\boldsymbol\mu-\lambda\mathbf1=0$이다. $\Omega$가 역행렬을 가지면 $\mathbf w=\Omega^{-1}(\gamma\boldsymbol\mu+\lambda\mathbf1)$을 얻는다. 아직 승수 $\gamma,\lambda$를 모르므로, 이 비중을 평균과 합계의 **두 제약식**에 다시 대입한다. 계산을 간결하게 쓰기 위해 $A=\mathbf1^\top\Omega^{-1}\mathbf1$, $B=\boldsymbol\mu^\top\Omega^{-1}\mathbf1$, $C=\boldsymbol\mu^\top\Omega^{-1}\boldsymbol\mu$라 두면
+비중에 대한 일계조건 $\Omega\mathbf w=\eta\boldsymbol\mu+\lambda\mathbf1$을 풀면 $\mathbf w=\Omega^{-1}(\eta\boldsymbol\mu+\lambda\mathbf1)$이다. 이 비중을 **두 제약식**에 대입하고 $A=\mathbf1^\top\Omega^{-1}\mathbf1$, $B=\boldsymbol\mu^\top\Omega^{-1}\mathbf1$, $C=\boldsymbol\mu^\top\Omega^{-1}\boldsymbol\mu$라 쓰면
 
 $$
 \begin{pmatrix}C&B\\B&A\end{pmatrix}
-\begin{pmatrix}\gamma\\\lambda\end{pmatrix}
+\begin{pmatrix}\eta\\\lambda\end{pmatrix}
 =\begin{pmatrix}m\\1\end{pmatrix}.
 $$
 
-첫째 식에 $A$, 둘째 식에 $B$를 곱해 빼면 $(AC-B^2)\gamma=Am-B$다. 둘째 식에 $C$, 첫째 식에 $B$를 곱해 빼면 $(AC-B^2)\lambda=C-Bm$이다. 따라서
+첫째 식의 $A$배에서 둘째 식의 $B$배를 빼면 $\lambda$가 사라진다. 둘째 식의 $C$배에서 첫째 식의 $B$배를 빼면 $\eta$가 사라진다.
 
 $$
-\Delta=AC-B^2,\qquad
-\gamma=\frac{Am-B}{\Delta}.
+\Delta=AC-B^2,\quad
+\eta=\frac{Am-B}{\Delta},\quad
+\lambda=\frac{C-Bm}{\Delta}.
 $$
 
-$$
-\lambda=\frac{C-Bm}{\Delta}
-$$
+앞의 가정에서 $\Delta>0$이므로 두 승수가 정해진다. 목적함수는 엄격히 볼록하고 제약식은 선형이라 이 비중이 유일한 전역 최소다. $\Delta>0$인 이유와 전역 최소의 직접 증명은 펼쳐 볼 수 있다.
 
-를 얻는다. $A,B,C$는 행렬 곱의 결과를 세 숫자로 줄여 적은 것이다. 공분산행렬이 양의 정부호이고 자산들의 기대수익률이 모두 같지 않으면 $\Delta>0$이다. 따라서 평균 목표와 비중 합계라는 두 제약은 서로 독립적이다.
-
-이로써 $\mathbf w(m)=\Omega^{-1}(\gamma\boldsymbol\mu+\lambda\mathbf1)$의 모든 계수가 정해졌다. $\Omega$가 양의 정부호이므로 목적함수는 엄격히 볼록하고, 두 제약을 만족하는 이 해가 **유일한 전역 최소해**다. 일계조건에서 이 결론이 왜 따르는지는 아래에서 비중의 변화를 직접 대입해 확인한다.
-
-일계조건의 $i$번째 성분은 $\operatorname{Cov}(R_i,R_p)=\gamma\mu_i+\lambda$다. 두 자산의 식을 빼면 예산 제약의 공통 승수 $\lambda$가 사라진다.
+일계조건의 $i$번째 성분은 $\operatorname{Cov}(R_i,R_p)=\eta\mu_i+\lambda$다. 두 자산의 식을 빼면 예산 제약의 공통 승수 $\lambda$가 사라진다.
 
 $$
 \operatorname{Cov}(R_i,R_p)-\operatorname{Cov}(R_j,R_p)
-=\gamma(\mu_i-\mu_j).
+=\eta(\mu_i-\mu_j).
 $$
 
-자산 $j$의 비중을 $\varepsilon$만큼 줄여 $i$로 옮기면 기대수익은 $\varepsilon(\mu_i-\mu_j)$만큼 변한다. 분산의 절반은 일차 근사에서 왼쪽의 공분산 차이에 $\varepsilon$을 곱한 만큼 변한다. 두 자산의 기대수익률이 다를 때, 위험 변화량을 수익률 변화량으로 나누면 $\gamma$다. 이 승수는 목표수익률을 높이는 데 드는 **한계 위험비용**이다. 효율적 가지에서는 $\gamma\ge0$이다.
+자산 $j$에서 $i$로 조금 옮기면 기대수익은 $\mu_i-\mu_j$에, 분산의 절반은 두 공분산의 차이에 비례해 변한다. $\eta$는 기대수익률이 다른 두 종목을 고를 때 그 변화율의 비다. [경계의 분산](#s09)을 미분하면 이 값이 최적 목적함수의 한계변화 $d[\tfrac12v(m)]/dm$와 같음을 확인할 수 있다.
 
 ## 9. 평균·분산 경계의 방정식을 끝까지 유도하기
 
-목표 평균 $m$과 예산 제약을 만족하는 최적 비중에서는 $\Omega\mathbf w=\gamma\boldsymbol\mu+\lambda\mathbf1$이다. 양변에 $\mathbf w^\top$를 곱하면 $\sigma_p^2=\gamma\mathbf w^\top\boldsymbol\mu+\lambda\mathbf w^\top\mathbf1=\gamma m+\lambda$다. 승수를 넣고, $\Delta=AC-B^2>0$에서 평균에 관한 항을 완전제곱한다.
+최적 조건 $\Omega\mathbf w=\eta\boldsymbol\mu+\lambda\mathbf1$에 왼쪽에서 $\mathbf w^\top$를 곱하면 분산 $v(m)=\eta m+\lambda$가 된다. 이때 $\mathbf w^\top\boldsymbol\mu=m$, $\mathbf w^\top\mathbf1=1$이다. 승수를 대입해 완전제곱한다.
 
 $$
 \begin{aligned}
-\sigma_p^2(m)&=\frac{Am^2-2Bm+C}{\Delta}\\
+v(m)&=\frac{Am^2-2Bm+C}{\Delta}\\
 &=\frac1A+\frac{A}{\Delta}\left(m-\frac BA\right)^2.
 \end{aligned}
 $$
 
-분자의 완전제곱은 $A(m-B/A)^2+(AC-B^2)/A$다. 상수항을 $\Delta$로 나누면 $1/A$가 남는다. 최저 분산은 $\sigma_G^2=1/A$, 그때 평균은 $\mu_G=B/A$다. 따라서 목표 평균을 최소분산점에서 멀리 잡을수록 필요한 분산이 거리의 제곱으로 늘어난다.
+분자의 상수항 $(AC-B^2)/A$를 $\Delta$로 나누면 $1/A$가 남는다. 평균 $\mu_G=B/A$에서 분산이 가장 작고, 그 점에서 $m$이 멀어지는 거리의 제곱에 비례해 위험이 늘어난다. 실제로 $v'(m)=2A(m-\mu_G)/\Delta=2\eta$다.
 
 $$
 \frac{\sigma_p^2}{\sigma_G^2}
@@ -139,7 +132,7 @@ $$
 
 ## 10. 글로벌 최소분산 포트폴리오를 찾기
 
-앞의 완전제곱식에서 분산은 $m=B/A$일 때 가장 작다. 따라서 GMVP의 기대수익률은 $\mu_G=B/A$, 분산은 $\sigma_G^2=1/A$다. 이 평균을 승수식에 넣으면 $\gamma=0$, $\lambda=1/A$가 되고 비중도 구할 수 있다.
+앞의 완전제곱식에서 분산은 $m=B/A$일 때 가장 작다. 따라서 GMVP의 기대수익률은 $\mu_G=B/A$, 분산은 $\sigma_G^2=1/A$다. 이 평균을 승수식에 넣으면 $\eta=0$, $\lambda=1/A$가 되고 비중도 구할 수 있다.
 
 $$
 \mathbf w_G=\frac{\Omega^{-1}\mathbf1}{\mathbf1^\top\Omega^{-1}\mathbf1},
@@ -212,78 +205,64 @@ $$
 
 ## 13. 접점을 찾는 첫 단계: 초과수익의 위험 최소화
 
-무위험 수익률 $r_f$와 공분산 $\Omega$를 주고 차입·공매도를 허용하자. 위험자산의 초과 기대수익은 $\mathbf e=\boldsymbol\mu-r_f\mathbf1$이다. 위험자산 비중 $\mathbf w_c$로 목표 $e_c=\mathbf e^\top\mathbf w_c$를 달성하면서 분산을 최소화한다. 위험자산에 쓰고 남은 돈은 무위험자산에 들어가므로 $\mathbf w_c$의 합을 1로 묶지 않는다.
+무위험 수익률 $r_f$와 공분산 $\Omega$를 주고 차입·공매도를 허용하자. 위험자산의 초과 기대수익은 $\mathbf e=\boldsymbol\mu-r_f\mathbf1$이다. 위험자산 비중 $\mathbf z$로 목표 $e_c=\mathbf e^\top\mathbf z$를 달성하면서 분산을 최소화한다. 위험자산에 쓰고 남은 돈은 무위험자산에 들어가므로 $\mathbf z$의 합을 1로 묶지 않는다.
 
 $$
-L=\tfrac12\mathbf w_c^\top\Omega\mathbf w_c
-+\theta(e_c-\mathbf e^\top\mathbf w_c).
+L=\tfrac12\mathbf z^\top\Omega\mathbf z
++\theta(e_c-\mathbf e^\top\mathbf z).
 $$
 
 $$
-\nabla_{\mathbf w_c}L=\Omega\mathbf w_c-\theta\mathbf e=\mathbf0.
+\nabla_{\mathbf z}L=\Omega\mathbf z-\theta\mathbf e=\mathbf0.
 $$
 
-따라서 $\mathbf w_c=\theta\Omega^{-1}\mathbf e$다. 목표에 대입하면 $\theta=e_c/(\mathbf e^\top\Omega^{-1}\mathbf e)$이다. $\Omega$가 양의 정부호이고 $\mathbf e\ne\mathbf0$이면 분모가 양수이며 목적함수가 엄격히 볼록해 해가 유일하다.
+따라서 $\mathbf z=\theta\Omega^{-1}\mathbf e$다. 목표에 대입하면 $\theta=e_c/(\mathbf e^\top\Omega^{-1}\mathbf e)$이다. $\Omega$가 양의 정부호이고 $\mathbf e\ne\mathbf0$이면 분모가 양수이며 목적함수가 엄격히 볼록해 해가 유일하다.
 
-이 비중을 분산식에 대입하면 $\sigma_c^2=\theta^2\mathbf e^\top\Omega^{-1}\mathbf e=e_c^2/(\mathbf e^\top\Omega^{-1}\mathbf e)$다. 양의 목표 $e_c$를 두 배로 높이면 **위험자산 내부 비율은 같고 전체 보유량과 표준편차만 두 배**가 된다. 그래서 이 최적선의 샤프비율은 $\sqrt{\mathbf e^\top\Omega^{-1}\mathbf e}$로 일정하다.
+이 비중을 분산식에 넣으면 최소 분산은 $\sigma_c^2=e_c^2/(\mathbf e^\top\Omega^{-1}\mathbf e)$다. 양의 목표 $e_c$를 두 배로 높이면 종목별 비중과 표준편차가 함께 두 배가 된다. 보유 방향이 같으므로 이 최적선의 기울기 $e_c/\sigma_c=\sqrt{\mathbf e^\top\Omega^{-1}\mathbf e}$는 그대로다.
 
 ## 14. 둘째 단계: 위험자산 내부 비중을 1로 정규화하기
 
-앞의 $\Omega^{-1}\mathbf e$는 위험자산을 어떤 상대 비율로 담을지 알려 준다. 위험자산끼리만 놓고 비중 합을 1로 맞추려면 $\mathbf1^\top\mathbf w_P=1$이 되도록 벡터를 성분 합으로 나눈다.
+앞의 해 $\mathbf z$는 전체 계좌 기준의 위험자산 비중이다. 이 방향을 위험자산만으로 이루어진 접점 $T$의 내부 비중으로 나타내려면, $\Omega^{-1}\mathbf e$를 성분의 합으로 나눈다.
 
 $$
-\mathbf w_P=\frac{\Omega^{-1}(\boldsymbol\mu-r_f\mathbf1)}
+\mathbf w_T=\frac{\Omega^{-1}(\boldsymbol\mu-r_f\mathbf1)}
 {\mathbf1^\top\Omega^{-1}(\boldsymbol\mu-r_f\mathbf1)}
 =\frac{\Omega^{-1}(\boldsymbol\mu-r_f\mathbf1)}{B-Ar_f}.
 $$
 
-$B-Ar_f>0$이면 초과 기대수익이 양수고, 샤프비율 $\sqrt{\mathbf e^\top\Omega^{-1}\mathbf e}$를 달성하는 접점이다. 계좌에서 위험자산에 $y$를 배분하면 각 위험자산의 비중은 $y\mathbf w_P$, 무위험자산은 $1-y$다.
+$B-Ar_f>0$이면 양의 방향이 유지되어 $\mathbf w_T$가 최대 Sharpe 비율을 달성한다. 이 접점에 계좌의 $y$를 넣으면 전체 위험자산 비중은 $\mathbf z=y\mathbf w_T$, 무위험 비중은 $1-y$다.
 
-분모가 0이면 매수와 공매도 금액이 상쇄되어 비중 합을 1로 맞출 수 없다. 분모가 음수이면 정규화할 때 방향이 뒤집혀 $\mathbf w_P$의 기대 초과수익도 음수가 된다. 이때 [직전의 양의 목표 초과수익 문제](#s13)는 여전히 풀 수 있다. 다만 그 해에서는 위험자산 비중의 합이 음수라 무위험자산에 자기자본보다 많은 금액을 둔다. 공매도나 차입에 한도가 있다면 허용되는 조합에서 최적 비중을 다시 구한다.
+분모가 0이면 최적 방향에서 매수와 공매도 금액이 정확히 상쇄된다. 분모가 음수이면 합을 1로 만드는 순간 방향이 뒤집혀 기대 초과수익이 음수가 된다. 두 경우에도 $\mathbf e\ne\mathbf0$이면 [계좌의 최적 방향](#s13)은 존재한다. 분모가 음수일 때는 위험자산을 순공매도하고, 그 대금까지 무위험자산에 넣는 방향이다.
 
 ## 15. 두 위험자산 공식과 같은 답인지 검산하기
 
 두 자산에서 $\mathbf e=(e_1,e_2)^\top$, $\Omega=\begin{pmatrix}\sigma_1^2&\sigma_{12}\\\sigma_{12}&\sigma_2^2\end{pmatrix}$다. 역행렬을 곱하면 두 성분에 공통으로 행렬식 $\sigma_1^2\sigma_2^2-\sigma_{12}^2$의 역수가 붙는다. 공통분모를 빼고 적은 성분은 다음과 같다.
 
 $$
-q_1=\sigma_2^2e_1-\sigma_{12}e_2.
-$$
-
-$$
-q_2=\sigma_1^2e_2-\sigma_{12}e_1.
+\begin{aligned}
+q_1&=\sigma_2^2e_1-\sigma_{12}e_2,\\
+q_2&=\sigma_1^2e_2-\sigma_{12}e_1.
+\end{aligned}
 $$
 
 합계로 다시 나눌 때 공통분모가 약분된다.
 
 $$
-w_{P,1}=\frac{q_1}{q_1+q_2},\qquad
-w_{P,2}=\frac{q_2}{q_1+q_2}.
+w_{T,1}=\frac{q_1}{q_1+q_2},\qquad
+w_{T,2}=\frac{q_2}{q_1+q_2}.
 $$
 
 평균 $(.10,.14)$, $r_f=.05$, 표준편차 $.15,.20$, 상관 $.20$이면 공분산 $.006$, 초과수익 $.05,.09$가 들어간다. $q_1=.00146$, $q_1+q_2=.003185$이므로 비중은 약 45.84%와 54.16%다. 같은 조건에서 [두 자산의 샤프비율을 직접 미분한 답](03.html#s21)과 일치한다.
 
 ## 16. 두 프런티어를 한 그림에서 비교하기
 
-분홍 곡선은 위험자산만으로 만든 효율적 프런티어이며, $G$는 그중 위험이 가장 작은 점이다. 노란 직선은 무위험자산에서 출발해 접점 $P$를 지난다. 같은 금리로 저축하고 빌릴 수 있고 $P$의 기대 초과수익이 양수라면, 이 직선의 기울기는 $P$의 샤프비율이다.
+분홍 곡선은 위험자산만으로 만든 프런티어다. 노란 선은 무위험점에서 접점 $T$(그림의 $P$)를 지난다. 이 그림은 접점이 존재하는 경우($r_f<\mu_G$)다. 같은 금리에 차입·대출할 수 있고 공매도 제약이 없으면, [계좌의 최소분산 해](#s13)가 임의의 위험자산 비중 $\mathbf z$에 대해 $\mathbf e^\top\mathbf z\le S_T\sqrt{\mathbf z^\top\Omega\mathbf z}$라는 상한을 준다.
 
 $$
-\mu_c=r_f+\frac{\mu_P-r_f}{\sigma_P}\,\sigma_c
-\quad(y\ge0).
+\mu_c=r_f+\mathbf e^\top\mathbf z\le r_f+S_T\sigma_c.
 $$
 
-표준편차가 양수인 점에서는 다음 비율이 일정하다.
-
-$$
-\frac{\mu_c-r_f}{\sigma_c}=\frac{\mu_P-r_f}{\sigma_P}.
-$$
-
-다른 위험자산 조합 $Q$의 샤프비율은 접점의 $S_T$ 이하이므로 $\mu_Q-r_f\le S_T\sigma_Q$다. 계좌의 $y\ge0$를 $Q$에 배분한 뒤 전체 위험을 $\sigma_c=y\sigma_Q$로 맞추면 다음과 같다.
-
-$$
-\mu_c=r_f+y(\mu_Q-r_f)\le r_f+S_T\sigma_c.
-$$
-
-그래프에서 표준편차를 고정하고 세로로 비교하면 노란 직선에서 기대수익률이 가장 높다. 반대로 목표 기대수익률을 고정하고 가로로 비교하면 직선에서 필요한 표준편차가 가장 낮다. $P$의 오른쪽 직선은 위험자산에 자기자본보다 더 투자하는 구간이다. 같은 금리로 차입할 수 없다면 그 구간을 다시 계산해야 한다.
+$\mathbf z=y\mathbf w_T$, $y\ge0$에서 등호가 성립한다. 그래서 표준편차를 고정하고 세로로 비교하면 노란 선의 기대수익률이 가장 높다. 접점 오른쪽은 $y>1$인 차입 구간이다. 차입금리가 오르거나 한도가 생기면 도달할 수 있는 조합이 달라진다.
 
 ## 17. 평균·분산 선택에서 CAPM으로 넘어가기
 

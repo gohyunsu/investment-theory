@@ -96,7 +96,7 @@ def home(slides: list[dict]) -> str:
         count = sum(s["chapter"] == chapter["slug"] for s in slides)
         cards.append(f'''<a class="overview-card card-{('blue','teal','amber','purple','rose','teal','amber')[i]}" href="lecture/{chapter['number']}.html"><div class="overview-card-top"><span>{chapter['number']}</span><span>{count}개 슬라이드</span></div><h3>{e(chapter['title'])}</h3><p>{e(chapter['tagline'])}</p><div class="card-arrow">학습하기 <span>↗</span></div></a>''')
     refs = ''.join(f'<li><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a></li>' for label, url in REFERENCES)
-    content = f'''<main id="main" class="home-main"><section class="home-hero"><div class="eyebrow">주식, 채권, 파생금융상품 1: 이론</div><h1>투자의 원리부터<br><em>기업가치까지</em></h1><p>자산의 현금흐름을 수익률과 위험으로 비교하고, 최적 선택을 시장균형·운용성과·기업가치 평가로 연결한다. 각 슬라이드와 해설을 같은 자리에서 읽을 수 있다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><span>{len(CHAPTERS)}개 장 · {len(slides)}개 슬라이드</span></div><div class="hero-formula" aria-label="포트폴리오 분산">$$\\sigma_p^2=\\mathbf{{w}}^\\top\\Sigma\\mathbf{{w}}$$</div></section>
+    content = f'''<main id="main" class="home-main"><section class="home-hero"><div class="eyebrow">주식, 채권, 파생금융상품 1: 이론</div><h1>투자의 원리부터<br><em>기업가치까지</em></h1><p>자산의 현금흐름을 수익률과 위험으로 비교하고, 최적 선택을 시장균형·운용성과·기업가치 평가로 연결한다. 각 슬라이드와 해설을 같은 자리에서 읽을 수 있다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><span>{len(CHAPTERS)}개 장 · {len(slides)}개 슬라이드</span></div><div class="hero-formula" aria-label="포트폴리오 분산">$$\\sigma_p^2=\\mathbf{{w}}^\\top\\Omega\\mathbf{{w}}$$</div></section>
 <section class="learning-path"><div class="section-kicker">학습 경로</div><h2>선택에서 가치평가까지</h2><div class="path-line"><span>현금흐름</span><b>→</b><span>수익률과 위험</span><b>→</b><span>포트폴리오 선택</span><b>→</b><span>시장균형</span><b>→</b><span>견해와 성과</span><b>→</b><span>기업가치</span></div><div class="overview-grid">{''.join(cards)}</div></section>
 <section class="home-note"><h2>읽는 방법</h2><p>슬라이드와 해설을 함께 읽고, 표나 그래프는 이미지를 눌러 확대하세요. 긴 증명과 보충 사례는 필요한 곳에서 펼쳐 볼 수 있습니다.</p><details class="further-reading"><summary>더 읽을 자료</summary><ul>{refs}</ul></details></section>{footer('')}</main>'''
     return layout('', '전체 목차', f'투자와 금융자산, 수익률과 위험, 포트폴리오 선택을 {len(slides)}개 슬라이드에 따라 배우는 학습 가이드.', content)
@@ -128,19 +128,18 @@ def lecture(chapter: dict, slides: list[dict], chapter_index: int) -> str:
     next_ = CHAPTERS[chapter_index + 1] if chapter_index + 1 < len(CHAPTERS) else None
     pager = f'<a href="{prev["number"]}.html"><small>이전 장</small><strong>← {e(prev["title"])}</strong></a>' if prev else '<span></span>'
     pager += f'<a href="{next_["number"]}.html"><small>다음 장</small><strong>{e(next_["title"])} →</strong></a>' if next_ else '<span></span>'
-    content = f'''<div class="layout"><aside class="sidebar"><a class="sidebar-home" href="../index.html">← 전체 목차</a><div class="sidebar-label">강의</div><nav aria-label="강의 목록" class="chapter-nav">{''.join(chapter_links)}</nav><div class="sidebar-label sidebar-label-slides">이 장의 슬라이드</div><nav aria-label="슬라이드 목차" class="slide-nav">{slide_links}</nav></aside><main id="main" class="lecture-main"><section class="lecture-hero"><div class="eyebrow">CHAPTER {number} · {len(own)} SLIDES</div><h1>{e(chapter['title'])}</h1><div class="lecture-intro"><p>{e(chapter['intro'])}</p></div><div class="lecture-start"><a href="#s01">첫 슬라이드로 내려가기 ↓</a><span>{chapter_index + 1} / {len(CHAPTERS)}</span></div></section>{''.join(sections)}<nav class="chapter-pager" aria-label="이전·다음 장">{pager}</nav>{footer('../')}</main></div>'''
+    content = f'''<div class="layout"><aside class="sidebar"><a class="sidebar-home" href="../index.html">← 전체 목차</a><div class="sidebar-label">강의</div><nav aria-label="강의 목록" class="chapter-nav">{''.join(chapter_links)}</nav><div class="sidebar-label sidebar-label-slides">이 장의 슬라이드</div><nav aria-label="슬라이드 목차" class="slide-nav">{slide_links}</nav></aside><main id="main" class="lecture-main"><section class="lecture-hero"><h1>{e(chapter['title'])}</h1><div class="lecture-intro"><p>{e(chapter['intro'])}</p></div><div class="lecture-start"><a href="#s01">첫 슬라이드로 내려가기 ↓</a><span>{chapter_index + 1} / {len(CHAPTERS)}</span></div></section>{''.join(sections)}<nav class="chapter-pager" aria-label="이전·다음 장">{pager}</nav>{footer('../')}</main></div>'''
     return layout('../', chapter['title'], f'{chapter["title"]}: {chapter["intro"]}', content)
 
 
 def build_site(root: Path, slides: list[dict]) -> None:
     data = []
     for slide in slides:
-        item = {k: (v.replace(r'\boldsymbol', r'\mathbf') if k == 'html' else v)
-                for k, v in slide.items() if k not in ('raw', 'deep', 'case', 'supplement')}
+        item = {k: v for k, v in slide.items() if k not in ('raw', 'deep', 'case', 'supplement')}
         for key in ('deep', 'case', 'supplement'):
             note = slide.get(key)
             if note:
-                item[key] = {'title': note['title'], 'html': note['html'].replace(r'\boldsymbol', r'\mathbf')}
+                item[key] = {'title': note['title'], 'html': note['html']}
         data.append(item)
     (root / 'data.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (root / 'index.html').write_text(home(data), encoding='utf-8')
