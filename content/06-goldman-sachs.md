@@ -10,17 +10,17 @@ A가 B보다 높게 오를 것이라는 근거가 약하면, 두 자산의 기�
 
 ## 3. 네 단계의 계산 순서
 
-[시장 비중에 맞는 평균을 역산](#s07)한 뒤, [$P\boldsymbol\mu\approx Q$로 견해를 표현](#s10)한다. 각 전망의 불확실성을 반영해 [사후 평균을 구하고](#s11), 그 평균을 넣어 [위험자산 비중을 다시 계산](#s13)한다.
+[시장 비중에 맞는 평균을 역산](#s07)한 뒤, [$P\boldsymbol\mu\approx\mathbf Q$로 견해를 표현](#s10)한다. 전망의 불확실성을 반영한 [사후 평균](#s11)을 [비중 계산](#s13)에 사용한다.
 
 ## 4. 평균·분산 최적화가 평균 추정에 민감한 이유
 
-공분산 $\Omega$가 양의 정부호이고 차입·공매도 제약이 없을 때 [위험자산 수요](#s07)는 $\mathbf z^*=\delta^{-1}\Omega^{-1}(\boldsymbol\mu-r_f\mathbf1)$다. 양의 위험비용 계수 $\delta$와 공분산을 고정하면 기대수익률의 변화는 비중에 다음과 같이 전달된다.
+공분산 $\Omega$가 양의 정부호이고 차입·공매도 제약이 없을 때 [위험자산 수요](#s07)는 $\mathbf z^*=\gamma^{-1}\Omega^{-1}(\boldsymbol\mu-r_f\mathbf1)$다. 위험회피계수 $\gamma$와 공분산을 고정하면 전망의 변화는 다음과 같이 비중에 반영된다.
 
 $$
-\Delta\mathbf z^*=\delta^{-1}\Omega^{-1}\Delta\boldsymbol\mu.
+\Delta\mathbf z^*=\gamma^{-1}\Omega^{-1}\Delta\boldsymbol\mu.
 $$
 
-두 주식의 변동성이 비슷하고 함께 움직이면 한 종목을 사고 다른 종목을 같은 금액만큼 공매도할 때 공통 변동이 상쇄된다. 더 일반적으로 $\Omega\mathbf u=\lambda\mathbf u$인 방향에서 $\Omega^{-1}\mathbf u=\mathbf u/\lambda$다. 분산 $\lambda$가 작은 단위 방향 $\mathbf u$에서는 평균 전망의 작은 오차가 $1/\lambda$배 증폭된다.
+변동성이 비슷하고 상관이 높은 두 주식을 서로 반대 방향으로 담으면 공통 변동이 상쇄된다. 행렬로는 $\Omega\mathbf u=\lambda\mathbf u$인 단위 방향의 분산이 $\mathbf u^\top\Omega\mathbf u=\lambda$다. 그 방향의 전망을 $\varepsilon\mathbf u$만큼 바꾸면 $\Omega^{-1}\mathbf u=\mathbf u/\lambda$이므로 비중은 $\varepsilon\mathbf u/(\gamma\lambda)$만큼 바뀐다. 추정한 분산이 작을수록 같은 전망 오차가 더 큰 거래로 이어진다.
 
 ## 5. 시장 비중을 평균 추정의 기준점으로 삼기
 
@@ -28,14 +28,14 @@ $$
 
 ## 6. 수요에서 균형으로, 다시 새 수요로
 
-시장 비중에서 역산한 평균을 $\boldsymbol\pi$, 견해를 반영한 평균을 $\boldsymbol\mu_{GS}$라 하자. 같은 $\Omega$, $\delta$, 거래 조건을 쓸 때 두 최적 비중의 차이는 평균 전망을 수정한 효과다. 예컨대 B보다 C를 더 좋게 보는 견해가 들어오면, 이 차이에서 C 비중이 얼마나 달라지는지 확인할 수 있다.
+시장 비중에서 역산한 평균 $\boldsymbol\pi$와 견해를 반영한 평균 $\boldsymbol\mu_{GS}$를 비교한다. 공분산과 위험회피계수를 고정하면 비중의 변화는 $\gamma^{-1}\Omega^{-1}(\boldsymbol\mu_{GS}-\boldsymbol\pi)$다. B와 C에 대한 상대 견해도 $\Omega^{-1}$을 거쳐 계좌 전체의 비중에 영향을 준다.
 
 ## 7. 균형 기대수익률과 위험회피계수 유도
 
-위험자산에 $\mathbf z$, 무위험자산에 $1-\mathbf1^\top\mathbf z$를 배정한다. 평균·분산 투자자가 $\mathbf e=\boldsymbol\mu-r_f\mathbf1$를 전망하고 위험비용에 $\delta>0$을 적용하면, 목적함수는 $\mathbf z^\top\mathbf e-\tfrac{\delta}{2}\mathbf z^\top\Omega\mathbf z$다. $\Omega$가 양의 정부호이고 차입·공매도 제약이 없으므로 일계조건 $\mathbf e=\delta\Omega\mathbf z$가 유일한 최대를 준다. 일반 수요식을 풀고, 이를 시가총액 비중 $\mathbf w_M$과 같게 만드는 **총수익률**을 $\boldsymbol\pi$라 놓는다.
+위험자산에 $\mathbf z$, 무위험자산에 $1-\mathbf1^\top\mathbf z$를 배정한다. $\mathbf e=\boldsymbol\mu-r_f\mathbf1$라 하면 위험회피계수가 $\gamma>0$인 투자자는 $\mathbf z^\top\mathbf e-\gamma\mathbf z^\top\Omega\mathbf z/2$를 최대화한다. 공분산이 양의 정부호이고 거래 제약이 없으면 일계조건 $\mathbf e=\gamma\Omega\mathbf z$가 유일한 해를 준다. 시장을 대표하는 위험회피계수를 $\delta$로 놓고 수요가 시장 비중 $\mathbf w_M$과 일치하게 만드는 **균형 기대 총수익률**을 $\boldsymbol\pi$라 한다.
 
 $$
-\mathbf z^*=\delta^{-1}\Omega^{-1}\mathbf e,
+\mathbf z^*=\gamma^{-1}\Omega^{-1}\mathbf e,
 \qquad
 \boldsymbol\pi=r_f\mathbf1+\delta\Omega\mathbf w_M.
 $$
@@ -44,15 +44,15 @@ $$
 
 ## 8. 역산한 평균으로 원래 시장 비중을 복원하기
 
-역산할 때 $\boldsymbol\pi-r_f\mathbf1=\delta\Omega\mathbf w_M$가 되도록 평균을 골랐다. 이 평균을 **같은 공분산과 위험회피계수**로 최적 수요식에 넣으면 두 값이 각각 역행렬과 역수로 상쇄된다.
+균형 평균 $\boldsymbol\pi$를 같은 공분산의 수요식에 넣으면 $\Omega$가 역행렬과 상쇄된다.
 
 $$
 \mathbf z^*(\boldsymbol\pi)
-=\delta^{-1}\Omega^{-1}(\boldsymbol\pi-r_f\mathbf1)
-=\mathbf w_M.
+=\gamma^{-1}\Omega^{-1}(\delta\Omega\mathbf w_M)
+=\frac{\delta}{\gamma}\mathbf w_M.
 $$
 
-이 검산이 맞아야 시장 비중에서 벗어나는 정도를 견해의 효과로 읽을 수 있다. 기준 전망과 투자 결정에 서로 다른 공분산이나 위험회피계수를 쓰면, 견해가 없어도 계좌 전체에서 각 위험자산이 차지하는 비중이 달라질 수 있다.
+$\gamma=\delta$에서는 계좌 전체를 시장포트폴리오에 넣는다. $\gamma$가 달라지면 시장과 같은 구성으로 매수하되 위험자산 투자액만 바뀐다. 새 견해가 위험자산의 구성 자체를 어떻게 바꾸는지 비교할 때는 같은 공분산을 사용한다.
 
 ## 9. 세 자산의 균형 평균을 숫자로 검산하기
 
@@ -71,13 +71,13 @@ $$
 
 ## 10. 절대 견해와 상대 견해를 행렬로 표현하기
 
-자산이 $N$개이고 견해가 $J$개이면, $P$는 $J\times N$ 행렬이고 $Q$는 길이가 $J$인 열벡터다. $P$의 각 행에는 기대수익률을 뽑거나 비교하는 방법을, $Q$의 같은 위치에는 그 비교의 전망값을 적는다. 오차 $\boldsymbol\varepsilon\sim N(\mathbf0,\Sigma_v)$를 더해 $Q=P\boldsymbol\mu+\boldsymbol\varepsilon$로 쓴다.
+자산이 $N$개이고 견해가 $J$개이면, $P$는 $J\times N$ 행렬이고 $\mathbf Q$는 길이가 $J$인 열벡터다. $P$의 각 행에 비교할 자산을 지정하고, $\mathbf Q$에 전망값을 적는다. 오차 $\boldsymbol\varepsilon\sim N(\mathbf0,\Sigma_v)$를 더해 $\mathbf Q=P\boldsymbol\mu+\boldsymbol\varepsilon$로 쓴다.
 
-A의 기대수익률이 14%라는 절대 견해는 $P=(1,0,0)$, $Q=.14$다. 오차의 표준편차가 2%포인트라면 $\Sigma_v=(.02)^2$다. A가 B보다 2%포인트, B가 C보다 1%포인트 높다는 상대 견해에는 빼는 자산에 $-1$을 쓴다.
+A의 기대수익률이 14%라는 절대 견해에는 행 $(1,0,0)$과 값 $.14$를 넣는다. 견해 오차의 표준편차가 2%포인트라면 분산은 $.02^2$다. A가 B보다 2%포인트, B가 C보다 1%포인트 높다는 상대 견해에는 빼는 자산에 $-1$을 쓴다.
 
 $$
 P=\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix},
-\qquad Q=\begin{pmatrix}.02\\.01\end{pmatrix}.
+\qquad \mathbf Q=\begin{pmatrix}.02\\.01\end{pmatrix}.
 $$
 
 $$
@@ -97,8 +97,8 @@ $$
 \ell(\boldsymbol\mu)
 ={}&\frac12(\boldsymbol\mu-\boldsymbol\pi)^\top
 (\tau\Omega)^{-1}(\boldsymbol\mu-\boldsymbol\pi)\\
-&+\frac12(Q-P\boldsymbol\mu)^\top
-\Sigma_v^{-1}(Q-P\boldsymbol\mu).
+&+\frac12(\mathbf Q-P\boldsymbol\mu)^\top
+\Sigma_v^{-1}(\mathbf Q-P\boldsymbol\mu).
 \end{aligned}
 $$
 
@@ -108,7 +108,7 @@ $$
 \begin{aligned}
 \nabla\ell
 ={}&(\tau\Omega)^{-1}(\boldsymbol\mu-\boldsymbol\pi)\\
-&-P^\top\Sigma_v^{-1}(Q-P\boldsymbol\mu).
+&-P^\top\Sigma_v^{-1}(\mathbf Q-P\boldsymbol\mu).
 \end{aligned}
 $$
 
@@ -117,35 +117,32 @@ $$
 $$
 \begin{aligned}
 \Lambda&=(\tau\Omega)^{-1}+P^\top\Sigma_v^{-1}P,\\
-\mathbf h&=(\tau\Omega)^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}Q.
+\mathbf h&=(\tau\Omega)^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}\mathbf Q.
 \end{aligned}
 $$
 
 일계조건은 $\Lambda\boldsymbol\mu=\mathbf h$다. 양의 정부호인 prior 정밀도에 양의 준정부호인 견해 정밀도를 더했으므로 $\Lambda$는 양의 정부호다. 완전제곱하면 유일한 최빈점 $\Lambda^{-1}\mathbf h$을 중심으로 하는 정규밀도가 나온다. 따라서 그 점이 사후 평균이다.
 
 $$
-\boldsymbol\mu\mid Q\sim N(\boldsymbol\mu_{GS},\Lambda^{-1}),
+\boldsymbol\mu\mid\mathbf Q\sim N(\boldsymbol\mu_{GS},\Lambda^{-1}),
 \qquad \boldsymbol\mu_{GS}=\Lambda^{-1}\mathbf h.
 $$
 
 조정행렬 $K=\tau\Omega P^\top(P\tau\Omega P^\top+\Sigma_v)^{-1}$를 쓰면 같은 사후 평균을 균형 평균에서 얼마나 이동했는지로 읽을 수 있다.
 
 $$
-\boldsymbol\mu_{GS}=\boldsymbol\pi+K(Q-P\boldsymbol\pi).
+\boldsymbol\mu_{GS}=\boldsymbol\pi+K(\mathbf Q-P\boldsymbol\pi).
 $$
 
-$Q-P\boldsymbol\pi$는 새 견해와 기존 전망의 차이다. $K$는 견해의 불확실성과 자산들이 그 견해에 얼마나 함께 노출되는지를 반영한다. [견해가 하나인 예](#s12)에서는 그 견해가 정확하다고 볼수록 사후 평균이 해당 전망에 가까워진다.
+$\mathbf Q-P\boldsymbol\pi$는 기존 전망에서 얼마나 벗어난 견해인지, $K$는 그 차이 중 얼마를 각 자산의 평균에 반영할지를 나타낸다. 기존 전망과 견해가 같으면 평균은 그대로다. [견해 하나를 반영하는 경우](#s12)에는 견해 오차의 분산을 줄이면 해당 전망에 더 가까워진다.
 
-## 12. 두 견해를 반영한 사후 평균의 계산
+## 12. 절대·상대 견해를 숫자로 반영하기
 
-이 예에서는 $T=251$로 놓고 $\tau=1/(T-1)=.004$를 사용한다. 관측기간이 길수록 평균 추정의 불확실성을 작게 두려는 선택이며, 모형에서 반드시 이 값을 써야 하는 것은 아니다. A의 평균이 14%라는 견해는 prior의 A 평균 약 12%보다 2%포인트 높다. $\mathbf e_A=(1,0,0)^\top$라 두면 이 견해에 따른 조정계수 벡터와 사후 평균은
-
-$$
-\mathbf k_A=\frac{\tau\Omega\mathbf e_A}{\tau\Omega_{AA}+.02^2}.
-$$
+이 예는 $T=251$에서 $\tau=1/(T-1)=.004$를 사용한다. 같은 분포의 독립 관측치로 표본평균을 구하면 공분산은 $\Omega/T$다. 여기서는 그 크기를 참고해 prior의 불확실성을 정했다. A의 평균이 14%라는 견해는 prior의 A 평균 약 12%보다 2%포인트 높다. 단위벡터 $\mathbf u_A=(1,0,0)^\top$를 쓰면 조정계수와 사후 평균은
 
 $$
-\boldsymbol\mu_{GS}=\boldsymbol\pi+\mathbf k_A(.14-\pi_A).
+\mathbf k_A=\frac{\tau\Omega\mathbf u_A}{\tau\Omega_{AA}+.02^2},
+\qquad \boldsymbol\mu_{GS}=\boldsymbol\pi+\mathbf k_A(.14-\pi_A).
 $$
 
 분모는 **A 평균의 prior 분산과 견해 오차분산의 합**이다. A 자신의 조정계수만 계산하면
@@ -199,7 +196,7 @@ $$
 
 기간별로 무위험수익률을 빼서 $x_{p,t}=r_{p,t}-r_{f,t}$를 만든다. 표본 Sharpe ratio는 $\widehat S_p=\bar x_p/s_{x,p}$이며 $s_{x,p}>0$이어야 한다. $r_{f,t}$가 모든 기간에 같으면 같은 상수를 빼므로 분모는 총수익률의 표준편차 $s_p$와 같다.
 
-같은 무위험금리로 조달하고 위험자산 비중 $y>0$를 매 기간 고정하면, 계좌의 초과수익 $x_{c,t}=y x_{p,t}$의 평균과 표준편차가 모두 $y$배가 된다. 이 경우 Sharpe 비율은 그대로다. 차입금리 차이, 변동하는 비중, 옵션처럼 비선형인 손익은 이 비례 관계를 바꾼다. 가격이 드물게 갱신되는 자산은 표준편차가 작게 측정될 수도 있다.
+같은 무위험금리로 조달하며 동일한 전략에 매기 고정 비중 $y>0$를 적용하면 $x_{c,t}=y x_{p,t}$다. 평균과 표준편차가 함께 $y$배가 되어 Sharpe ratio는 같다. 옵션을 포함한 전략에도 포지션 전체를 같은 배수로 늘리면 이 성질이 적용된다. 차입금리가 더 높거나 비중이 시기마다 바뀌면 초과수익을 같은 상수 $y$로 묶을 수 없다.
 
 ## 18. Jensen의 alpha: 시장위험을 감안한 초과수익
 
@@ -219,7 +216,7 @@ $$
 
 벤치마크 대비 평균 수익률 $\bar a$를 [tracking error](#s16) $s_a>0$으로 나누면 표본 information ratio $\widehat{IR}=\bar a/s_a$다. 같은 양의 초과성과를 냈다면 벤치마크와의 차이가 더 안정적인 전략의 IR이 높다.
 
-같은 자산에 투자하는 펀드와 벤치마크의 비중 차이를 $\mathbf d=\mathbf w_p-\mathbf w_b$라 하자. 액티브 수익률 $R_p-R_b=\mathbf d^\top\mathbf R$의 평균과 표준편차로 사전 IR을 구한다. 분모가 양수라면
+기초 비중을 고정한 펀드와 벤치마크가 같은 자산으로 구성되고 각각의 비중 합이 1이라 하자. 차이 $\mathbf d=\mathbf w_p-\mathbf w_b$의 합은 0이다. 더 담은 종목이 덜 담은 종목보다 높은 수익을 내면 액티브 수익률 $R_p-R_b=\mathbf d^\top\mathbf R$가 높아진다. 그 표준편차가 양수일 때 사전 IR은
 
 $$
 IR=\frac{\mathbf d^\top\boldsymbol\mu}
@@ -230,33 +227,25 @@ Jensen의 alpha는 시장 beta로 설명한 수익을 먼저 뺀다. IR에서는
 
 ## 20. Treynor–Mazuy: 수익률 곡선의 볼록성
 
-시장 초과수익을 $x_t=r_{M,t}-r_{f,t}$라 하면 이 모형은 포트폴리오 초과수익을 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\kappa x_t^2+\varepsilon_t$로 회귀한다. 시장 초과수익을 고정했을 때 평균 오차가 0이라는 $E[\varepsilon_t\mid x_t]=0$을 가정한다. 이 가정 아래 이차식이 시장수익률별 조건부 평균이고, 기울기와 그 변화율은 다음과 같다.
+시장과 포트폴리오의 한 기간 초과수익을 $X=R_M-r_f$, $Y=R_p-r_f$로 둔다. 시장 움직임별 평균 펀드 수익률이 이차식이라고 가정하면, $f(x)=E[Y\mid X=x]=\alpha+\beta x+\kappa x^2$이다. 관측한 두 수익률에서 이 식을 적합한다.
 
 $$
-\frac{\partial E[r_{p,t}-r_{f,t}\mid x_t]}{\partial x_t}
-=\beta+2\kappa x_t.
+f'(x)=\beta+2\kappa x,\qquad f''(x)=2\kappa.
 $$
 
-$$
-\frac{\partial^2 E[r_{p,t}-r_{f,t}\mid x_t]}{\partial x_t^2}=2\kappa.
-$$
-
-그림의 파란 직선은 $\kappa=0$이라 시장이 오르든 내리든 기울기가 같다. 주황 곡선은 $\kappa>0$이다. 같은 $\alpha,\beta$에서 $\kappa x_t^2$만큼 높아지므로 두 선은 $x_t=0$에서 만나고, 양쪽으로 멀어질수록 벌어진다. 이런 볼록성은 상승 전에 시장 노출을 높이고 하락 전에 낮추는 운용과 일치할 수 있다. 옵션을 계속 보유해도 비슷한 곡선이 나올 수 있으므로 실제로 시장 노출을 조정했는지 확인한다. 시장과 포트폴리오 초과수익률을 둘 다 소수에서 % 숫자로 바꾸면 $\beta$는 같고 $\kappa$의 수치는 $1/100$로 줄어든다. 두 펀드의 $\kappa$를 비교할 때 수익률 단위를 맞추는 이유다.
+$\kappa>0$이면 시장 초과수익이 높은 상태에서 펀드의 기울기가 가팔라진다. 같은 $\alpha,\beta$를 가진 직선과는 $x=0$에서 만나고, 거기서 멀어질수록 $\kappa x^2$만큼 벌어진다. 이 패턴은 사전에 시장 노출을 조정한 운용과 옵션을 계속 보유한 운용에서 모두 나타날 수 있다. 시장과 펀드 수익률을 소수에서 % 숫자로 바꾸면 $100f(x/100)$이 새 식이 되어 $\kappa$의 값은 $1/100$로 줄어든다.
 
 ## 21. Henriksson–Merton: 상승·하락 구간의 두 beta
 
-시장 초과수익률을 $x_t$라 두고 $r_{p,t}-r_{f,t}=\alpha+\beta x_t+\kappa\max(x_t,0)+\varepsilon_t$로 표현한다. $E[\varepsilon_t\mid x_t]=0$이면 오차를 뺀 식이 조건부 평균이다. $x_t<0$에서는 추가 항이 0이고, $x_t>0$에서는 $\kappa x_t$가 더해진다.
+앞과 같은 시장·펀드 초과수익 $X,Y$를 쓰되, 조건부 평균을 $f(x)=\alpha+\beta x+\kappa\max(x,0)$로 놓는다. $x<0$에서는 추가 항이 0이고, $x>0$에서는 $\kappa x$가 더해진다.
 
 $$
 \beta_{\mathrm{down}}=\beta,\qquad
-\beta_{\mathrm{up}}=\beta+\kappa.
-$$
-
-$$
+\beta_{\mathrm{up}}=\beta+\kappa,\qquad
 \kappa=\beta_{\mathrm{up}}-\beta_{\mathrm{down}}.
 $$
 
-그림의 파란 선은 $x_t=0$을 지나면서 더 가팔라진다. 기울기가 바뀌는 기준점은 **시장수익률이 무위험 수익률과 같은 때**다. 시장 초과수익률이 0이면 어느 구간의 식을 써도 예측한 펀드 초과수익은 $\alpha$다. 옵션처럼 시장 방향에 따라 손익이 달라지는 자산도 이런 기울기 차이를 만들 수 있다.
+두 직선은 시장수익률이 무위험금리와 같은 $x=0$에서 만난다. 그때 펀드의 예측 초과수익률은 $\alpha$다. 그림처럼 $\kappa>0$이면 그 기준을 넘을 때 기울기가 더 커진다.
 
 ## 22. 다음 단계: 현금흐름 전망과 가치평가
 

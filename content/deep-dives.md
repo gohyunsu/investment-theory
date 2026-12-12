@@ -139,13 +139,16 @@ $$
 
 $T-1$로 나누는 것은 표본을 반복할 때 생기는 평균적 오차를 보정한다. 수익률에 시계열 의존성이 있으면 $\operatorname{Var}(\bar R)$에 기간 사이의 공분산도 들어가므로 보정의 근거를 다시 확인해야 한다.
 
-## 02-risk-return/18 | 회귀 설명력의 수학적 연결
+## 02-risk-return/18 | 회귀의 설명변동과 잔차변동
 
-절편이 있는 단순회귀에서 기울기는 $b=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$다. 예측값의 분산은 $b^2\operatorname{Var}(X)=\operatorname{Cov}(X,Y)^2/\operatorname{Var}(X)$이므로 이를 $\operatorname{Var}(Y)$로 나누면 $R^2=\operatorname{Cov}(X,Y)^2/[\operatorname{Var}(X)\operatorname{Var}(Y)]=\rho^2$가 된다. $\rho=.2$일 때 4%라는 숫자가 나오는 과정을 한 단계씩 확인할 수 있다.
+절편을 넣어 $y_t=\alpha+\beta x_t+u_t$를 적합한다. 잔차제곱합을 절편과 기울기로 각각 미분하면 $\sum_t\widehat u_t=0$, $\sum_t x_t\widehat u_t=0$이다. 첫 조건으로 $\widehat\alpha=\bar y-\widehat\beta\bar x$를 구하고, 둘째 조건에 대입한다.
 
-표본에서 $Y_t=a+bX_t+u_t$의 잔차제곱합을 최소화하면 정규방정식 $\sum_tu_t=0$과 $\sum_tX_tu_t=0$이 나온다. 첫 식은 $a=\bar Y-b\bar X$, 둘째 식은 $b=\sum_t(X_t-\bar X)(Y_t-\bar Y)/\sum_t(X_t-\bar X)^2$를 준다. 이 직교성 때문에 설명변동과 잔차변동의 합이 총변동이 되며, 위의 $R^2=\rho^2$가 성립한다. 절편이나 동일 표본 조건이 빠지면 이 등식은 일반적으로 보장되지 않는다.
+$$
+\widehat\beta=\frac{\sum_t(x_t-\bar x)(y_t-\bar y)}
+{\sum_t(x_t-\bar x)^2}.
+$$
 
-이 4%는 **해당 표본의 선형 회귀 설명력**이다. $X$의 변화가 $Y$의 변화를 일으킨다는 인과관계나, 미래 예측 정확도가 4%라는 뜻은 아니다. 기간을 바꾸거나 추가 변수를 넣으면 설명력도 달라질 수 있다.
+따라서 예측값의 편차는 $\widehat y_t-\bar y=\widehat\beta(x_t-\bar x)$이며, 잔차와의 곱을 더하면 0이다. $y_t-\bar y=(\widehat y_t-\bar y)+\widehat u_t$를 제곱해 더할 때 이 교차항이 사라진다. 설명변동과 잔차변동의 합이 총변동이 되는 이유다. 설명변동의 비중 $R^2$는 이 표본에서 직선으로 요약한 변동의 비율이다. 인과효과나 다른 기간의 예측력은 따로 확인해야 한다.
 
 ## 02-risk-return/19 | 상관 0의 구체적 반례
 
@@ -169,20 +172,20 @@ $X$가 $-1,0,1$을 같은 확률로 갖고 $Y=X^2$라고 하자. $Y$는 $X$를 �
 
 레버리지의 실행 가능성에는 담보도 들어간다. 가격 하락으로 추가 증거금을 내야 하면 만기 손익이 회복되더라도 중간에 강제 매도될 수 있다. 투자자의 유동성 제약은 기대수익·표준편차 두 숫자만으로 표현되지 않는다.
 
-## 03-two-assets/13 | 공매도 제약과 퇴화하는 경우
+## 03-two-assets/13 | 공매도 제약과 분산이 일정한 경우
 
-본문의 두 해 $w_G\pm\sqrt{(v-\sigma_G^2)/D}$는 공매도를 허용할 때의 수학적 해다. 공매도를 금지하면 $0\le w\le1$에 들어오는 해만 실제 투자할 수 있다. 예컨대 목표 분산을 매우 높게 잡으면 한 해가 음수, 다른 해가 1보다 커져 두 해 모두 허용되지 않을 수 있다. 그림에서는 원래 쌍곡선 중 두 단일 자산을 잇는 부분만 남는다.
+완전제곱식에서 분산을 $v>\sigma_G^2$로 고정하고 제곱근을 취하면 $w=w_G\pm\sqrt{(v-\sigma_G^2)/D}$다. 공매도를 금지하면 두 해 중 $[0,1]$에 들어오는 비중만 남는다.
 
-$D=0$이면 $R_1-R_2$가 일정해 비중을 바꿔도 분산이 변하지 않는다. $\mu_1=\mu_2$이면 비중을 바꿔도 평균이 변하지 않는다. 이 두 경우에는 일반적인 포물선·쌍곡선 그림 대신 실제로 움직이는 좌표를 먼저 확인해야 한다.
+$D=0$이면 $R_1-R_2$가 확정적이어서 비중을 바꿔도 분산이 그대로다. 이 차이가 0이 아니고 거래에 제약과 비용이 없다면, 수익률이 더 높은 자산을 매수하고 다른 자산을 같은 금액만큼 공매도해 초기 순투자금 없이 확정적 이익을 얻는다. $\mu_1=\mu_2$이면 비중에 따라 평균이 변하지 않아, 같은 평균에서 분산이 가장 작은 조합만 효율적이다.
 
 ## 03-two-assets/14 | 공분산 추정이 비중을 바꾸는 방향
 
-개별 분산을 고정하고 공분산 $c$만 조금 바꾼다면 $w_G=(\sigma_2^2-c)/(\sigma_1^2+\sigma_2^2-2c)$의 민감도는
+개별 분산을 고정하고 공분산 $\sigma_{12}$만 조금 바꾼다면 $w_G=(\sigma_2^2-\sigma_{12})/(\sigma_1^2+\sigma_2^2-2\sigma_{12})$의 민감도는
 
 $$
-\frac{\partial w_G}{\partial c}
+\frac{\partial w_G}{\partial\sigma_{12}}
 =\frac{\sigma_2^2-\sigma_1^2}
-{(\sigma_1^2+\sigma_2^2-2c)^2}.
+{(\sigma_1^2+\sigma_2^2-2\sigma_{12})^2}.
 $$
 
 둘째 자산의 분산이 더 크면 공분산 전망이 높아질수록 첫째 자산의 최소분산 비중도 높아진다. 두 자산이 비슷하게 움직인다는 정보가 강해질수록 상대적으로 덜 흔들리는 자산에 기댄다는 해석이다. $D$가 작으면 분모가 작아져 비중이 입력 오차에 민감해진다.
@@ -219,7 +222,7 @@ $$
 
 ### 두 자산에서 이차항이 사라지는 과정
 
-$d=e_1-e_2$, $h=c-\sigma_2^2$라 놓으면 $e=e_2+dw$, $v=Dw^2+2hw+\sigma_2^2$, $v'/2=Dw+h$다. 샤프비율 도함수의 분자 $e'v-ev'/2$를 전개하면
+$d=e_1-e_2$, $h=\sigma_{12}-\sigma_2^2$라 놓으면 $e=e_2+dw$, $v=Dw^2+2hw+\sigma_2^2$, $v'/2=Dw+h$다. 샤프비율 도함수의 분자 $e'v-ev'/2$를 전개하면
 
 $$
 \begin{aligned}
@@ -241,14 +244,14 @@ $$
 \le\sqrt{\mathbf e^\top\Omega^{-1}\mathbf e}.
 $$
 
-등호는 $\mathbf a$가 $\mathbf b$의 **양의 배수**일 때 성립한다. 즉 $\mathbf w=k\Omega^{-1}\mathbf e$, $k>0$이다. 위험자산 내부 비중의 합을 1로 맞추려면 $d=\mathbf1^\top\Omega^{-1}\mathbf e>0$에서 $k=1/d$를 택한다. 따라서
+등호는 $\mathbf a$가 $\mathbf b$의 **양의 배수**일 때 성립한다. 즉 $\mathbf w=k\Omega^{-1}\mathbf e$, $k>0$이다. 위험자산 내부 비중의 합을 1로 맞추려면 $d_f=\mathbf1^\top\Omega^{-1}\mathbf e>0$에서 $k=1/d_f$를 택한다. 따라서
 
 $$
-\mathbf w_T=\frac{\Omega^{-1}\mathbf e}{d},
-\qquad d=\mathbf1^\top\Omega^{-1}\mathbf e.
+\mathbf w_T=\frac{\Omega^{-1}\mathbf e}{d_f},
+\qquad d_f=\mathbf1^\top\Omega^{-1}\mathbf e.
 $$
 
-$d\le0$이면 합계 1이라는 제약과 상한을 달성하는 양의 방향이 맞지 않는다. 이 경우 위의 정규화식을 접점 최대해로 읽을 수 없다. 두 자산 예에서는 $d>0$이며, 행렬 공식으로 계산한 비중은 본문의 $(.45840,.54160)$과 일치한다.
+$d_f\le0$이면 합계 1이라는 제약과 상한을 달성하는 양의 방향이 맞지 않는다. 이 경우 위의 정규화식을 접점 최대해로 읽을 수 없다. 두 자산 예에서는 $d_f>0$이며, 행렬 공식으로 계산한 비중은 본문의 $(.45840,.54160)$과 일치한다.
 
 ## 04-mean-variance/5 | 분산의 미분을 성분별로 검산하기
 
@@ -303,17 +306,7 @@ $$
 
 기준 펀드의 기대수익률이 각각 8%, 12%이고 목표가 14%라면, 첫 펀드의 비중은 $t=(.12-.14)/(.12-.08)=-.5$다. 첫 펀드를 자기자본의 절반만큼 공매도하면 두 번째 펀드에 150%를 투자할 수 있다. 무위험자산을 추가하면 [두 기준 펀드의 구성이 바뀐다](05.html#s13).
 
-## 05-capm/15 | 투자자별 수요가 시장 비중으로 합쳐지는 식
-
-투자자 $h$의 재산을 $W_h$, 위험자산에 투입하는 비율을 $y_h$, 공통 내부 비중을 $w_{T,i}$라 하자. 자산 $i$의 전체 수요액은 $\sum_h W_hy_hw_{T,i}=w_{T,i}\sum_hW_hy_h$다. 시장청산으로 이 금액이 자산 $i$의 시가총액 $P_iQ_i$와 같고, 위험자산의 전체 시가총액이 $\sum_hW_hy_h$라면
-
-$$
-w_{M,i}=\frac{P_iQ_i}{\sum_jP_jQ_j}=w_{T,i}.
-$$
-
-이 등식은 투자자들이 같은 내부 위험자산 비중을 택한다는 가정과 모든 위험자산의 시장청산을 사용한다. 투자자별 위험회피 정도가 달라 $y_h$가 달라도 공통 비중 $w_{T,i}$는 합산 과정에서 그대로 남는다.
-
-### 기대수익률 전망이 다를 때
+## 05-capm/15 | 전망이 다를 때 시장이 반영하는 기대수익률
 
 투자자가 모두 같은 양의 정부호 공분산행렬 $\Omega$를 사용하고, 무위험수익률 $r_f$에 차입·대출하며 공매도 제약은 없다고 하자. 투자자 $h$의 기대 초과수익 벡터는 $\mathbf e_h=\boldsymbol\mu_h-r_f\mathbf1$이다. 무위험 비중을 $1-\mathbf1^\top\mathbf z_h$로 두면, 위험자산 비중 $\mathbf z_h$에서 오는 기대 초과수익은 $\mathbf e_h^\top\mathbf z_h$다. 평균·분산 목적함수의 일계조건은 다음과 같다.
 
@@ -341,15 +334,17 @@ $$
 
 시장포트폴리오는 합의 전망에서 최대 Sharpe 방향인 $\Omega^{-1}\bar{\mathbf e}$를 따른다. 개별 투자자가 보는 최대 Sharpe 방향은 $\Omega^{-1}\mathbf e_h$다. 두 방향이 양의 배수 관계일 때 그 투자자에게도 시장이 접점이 된다. [숫자로 확인하기](../exam.html#q-f01)
 
-## 05-capm/16 | 한계 위험비용으로 CAPM 다시 유도하기
+## 05-capm/16 | 시장의 위험 보상과 투자자의 위험감내도
 
-투자자 $h$가 전체 재산 중 위험자산 비중 벡터 $\mathbf z_h$를 선택하고 평균·분산 목적함수 $r_f+\mathbf e^\top\mathbf z_h-\tfrac{\gamma_h}{2}\mathbf z_h^\top\Omega\mathbf z_h$를 극대화한다고 하자. $\gamma_h>0$는 위험회피계수이고 $\mathbf e=\boldsymbol\mu-r_f\mathbf1$이다. 자산 $i$를 조금 늘릴 때 기대 초과수익의 한계 증가는 $e_i$, 위험비용의 한계 증가는 $\gamma_h[\Omega\mathbf z_h]_i$다. 내부 최적해의 일계조건은
+모든 투자자가 시장포트폴리오를 위험자산 조합으로 선택한다면, [각자의 최적 투자 규모](#s13)는 $y_h=\delta/\gamma_h$다. 종목별 수요를 금액으로 합산하면 위험자산에 들어가는 총액은 $\sum_h W_h y_h$다. 시장청산에서는 이 금액이 위험자산의 총시가 $V_M$과 같으므로
 
 $$
-\mathbf e=\gamma_h\Omega\mathbf z_h.
+V_M=\delta\sum_h\frac{W_h}{\gamma_h}
+\quad\Longrightarrow\quad
+\delta=\frac{V_M}{\sum_h W_h/\gamma_h}.
 $$
 
-시장이 공통 접점이므로 $\mathbf z_h=y_h\mathbf w_M$다. 양변에 $\mathbf w_M^\top$를 곱하면 $\mu_M-r_f=\gamma_h y_h\sigma_M^2$이고, 따라서 $y_h=\delta/\gamma_h$다. 시장이 정하는 위험 보상의 가격 $\delta$가 주어지면, 위험회피도가 높을수록 같은 조합을 더 적게 보유한다.
+무위험자산의 순공급이 0이면 $V_M=\sum_hW_h$다. 이 경우 $1/\delta$는 개인의 위험감내도 $1/\gamma_h$를 재산으로 가중한 평균이다. 위험감내도가 높은 투자자가 더 많은 자금을 관리하면, 같은 시장분산을 떠안는 데 필요한 위험프리미엄이 낮아진다. 이 비교에서는 위험자산의 총시가와 시장분산을 고정한다.
 
 ## 05-capm/24 | 선형 투영의 beta와 잔차 직교성
 
@@ -405,43 +400,43 @@ $$
 -\mathbf h^\top\boldsymbol\mu+c_0.
 $$
 
-$\mathbf h=\Lambda\widehat{\boldsymbol\mu}$와 대칭성 $\Lambda^\top=\Lambda$를 이용해 가운데 항을 묶으면
+$\mathbf h=\Lambda\boldsymbol\mu_{GS}$와 대칭성 $\Lambda^\top=\Lambda$를 이용해 가운데 항을 묶으면
 
 $$
 \ell(\boldsymbol\mu)
-=\tfrac12(\boldsymbol\mu-\widehat{\boldsymbol\mu})^\top
-\Lambda(\boldsymbol\mu-\widehat{\boldsymbol\mu})+c_1.
+=\tfrac12(\boldsymbol\mu-\boldsymbol\mu_{GS})^\top
+\Lambda(\boldsymbol\mu-\boldsymbol\mu_{GS})+c_1.
 $$
 
-$\ell$에 마이너스를 붙여 지수로 올리면 사후밀도의 정규분포 꼴이 나온다. 중심은 $\widehat{\boldsymbol\mu}$이고, 이차항의 행렬 $\Lambda$는 사후 공분산의 역행렬이다. 그래서 최빈점 $\widehat{\boldsymbol\mu}$가 사후 평균과 같다.
+$\ell$에 마이너스를 붙여 지수로 올리면 사후밀도의 정규분포 꼴이 나온다. 중심은 $\boldsymbol\mu_{GS}$이고, 이차항의 행렬 $\Lambda$는 사후 공분산의 역행렬이다. 그래서 최빈점 $\boldsymbol\mu_{GS}$가 사후 평균과 같다.
 
 ### 균형 평균에 조정분을 더하는 식
 
-본문의 두 사후 평균 식이 같은지 일계조건으로 확인할 수 있다. $H=\tau\Omega$, $V=PHP^\top+\Sigma_v$, $d=Q-P\boldsymbol\pi$라 두면 조정행렬은 $K=HP^\top V^{-1}$이다. 정밀도 행렬 $\Lambda=H^{-1}+P^\top\Sigma_v^{-1}P$에 $HP^\top$를 곱해 정리하면
+본문의 두 사후 평균 식이 같은지 일계조건으로 확인할 수 있다. $H=\tau\Omega$, $V=PHP^\top+\Sigma_v$, $\mathbf d=\mathbf Q-P\boldsymbol\pi$라 두면 조정행렬은 $K=HP^\top V^{-1}$이다. 정밀도 행렬 $\Lambda=H^{-1}+P^\top\Sigma_v^{-1}P$에 $HP^\top$를 곱해 정리하면
 
 $$
 \Lambda HP^\top=P^\top\Sigma_v^{-1}V.
 $$
 
-따라서 $\Lambda K=P^\top\Sigma_v^{-1}$다. 한편 $\mathbf h=H^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}Q$이므로 $\Lambda\boldsymbol\pi-\mathbf h=-P^\top\Sigma_v^{-1}d$다. 두 결과를 더하면
+따라서 $\Lambda K=P^\top\Sigma_v^{-1}$다. 한편 $\mathbf h=H^{-1}\boldsymbol\pi+P^\top\Sigma_v^{-1}\mathbf Q$이므로 $\Lambda\boldsymbol\pi-\mathbf h=-P^\top\Sigma_v^{-1}\mathbf d$다. 두 결과를 더하면
 
 $$
-\Lambda(\boldsymbol\pi+Kd)-\mathbf h=0.
+\Lambda(\boldsymbol\pi+K\mathbf d)-\mathbf h=0.
 $$
 
-$\Lambda$가 양의 정부호여서 해는 유일하다. 결국 $\Lambda^{-1}\mathbf h=\boldsymbol\pi+K(Q-P\boldsymbol\pi)$다. 견해 $Q$가 균형 예측 $P\boldsymbol\pi$와 같다면 $d=0$이므로 사후 평균도 균형 평균 그대로다.
+$\Lambda$가 양의 정부호여서 해는 유일하다. 결국 $\Lambda^{-1}\mathbf h=\boldsymbol\pi+K(\mathbf Q-P\boldsymbol\pi)$다.
 
 ## 06-goldman-sachs/13 | 평균의 불확실성까지 투자위험에 포함할 때
 
-본문의 비중은 사후 평균을 점추정치로 넣고 공분산 $\Omega$를 유지한다. 평균 추정의 불확실성까지 투자자가 부담하는 위험으로 포함하려면 예측분포를 별도로 구해야 한다. 예를 들어 미래 수익률을 $\mathbf R=\boldsymbol\mu+\mathbf u$로 놓고, $\mathbf u$가 평균과 견해 오차에서 독립이며 $E[\mathbf u]=0$, $\operatorname{Cov}(\mathbf u)=\Omega$라고 가정하자. 그러면 $E[\mathbf R\mid\boldsymbol\mu,Q]=\boldsymbol\mu$이고 $\operatorname{Cov}(\mathbf R\mid\boldsymbol\mu,Q)=\Omega$다.
+본문의 비중은 사후 평균을 점추정치로 넣고 공분산 $\Omega$를 유지한다. 평균 추정의 불확실성까지 투자자가 부담하는 위험으로 포함하려면 예측분포를 별도로 구해야 한다. 예를 들어 미래 수익률을 $\mathbf R=\boldsymbol\mu+\mathbf u$로 놓고, $\mathbf u$가 평균과 견해 오차에서 독립이며 $E[\mathbf u]=0$, $\operatorname{Cov}(\mathbf u)=\Omega$라고 가정하자. 그러면 $E[\mathbf R\mid\boldsymbol\mu,\mathbf Q]=\boldsymbol\mu$이고 $\operatorname{Cov}(\mathbf R\mid\boldsymbol\mu,\mathbf Q)=\Omega$다.
 
 전체 공분산 법칙을 적용하면
 
 $$
 \begin{aligned}
-\operatorname{Cov}(\mathbf R\mid Q)
-={}&E[\operatorname{Cov}(\mathbf R\mid\boldsymbol\mu,Q)\mid Q]\\
-&+\operatorname{Cov}(E[\mathbf R\mid\boldsymbol\mu,Q]\mid Q)\\
+\operatorname{Cov}(\mathbf R\mid \mathbf Q)
+={}&E[\operatorname{Cov}(\mathbf R\mid\boldsymbol\mu,\mathbf Q)\mid \mathbf Q]\\
+&+\operatorname{Cov}(E[\mathbf R\mid\boldsymbol\mu,\mathbf Q]\mid \mathbf Q)\\
 ={}&\Omega+\Lambda^{-1}.
 \end{aligned}
 $$
@@ -474,3 +469,24 @@ $$
 각 단계는 중간 매수자가 지불할 가격을 그 이후의 배당과 재판매 가격으로 풀어 쓰는 과정이다. $N\to\infty$에서 마지막 항이 0으로 수렴한다는 **no-bubble 조건**을 추가하면 무한 배당의 현재가치만 남는다. 이 조건은 일기간 가격식만으로 자동 보장되지 않는 별도의 경계조건이다.
 
 Gordon 모형에서는 오늘 예상한 배당을 일정한 비율로 성장시킨다. $-1<g<k$여서 공비가 1보다 작을 때 배당의 합이 수렴한다. $g\ge k$를 영구히 유지한다고 두면 양의 배당의 현재가치 합이 발산한다. 고성장이 몇 년 지속된 뒤 안정되는 모형으로 바꾸면, 각 구간의 현금흐름을 나누어 평가할 수 있다.
+
+## 07-fundamental-valuation/36 | 장부가치와 경제적 이익을 더하는 방식
+
+장부가치와 배당의 관계에서 주주의 기회비용 $k\,BPS_{t-1}$를 더했다가 빼면 배당을 두 부분으로 쓸 수 있다.
+
+$$
+D_t=\underbrace{(EPS_t-k\,BPS_{t-1})}_{\text{잔여이익}}
++(1+k)BPS_{t-1}-BPS_t.
+$$
+
+마지막 두 항을 $t$기부터 할인해 더하면 앞뒤 시점의 장부가치가 상쇄된다.
+
+$$
+\sum_{t=1}^T\frac{D_t}{(1+k)^t}
+=BPS_0+\sum_{t=1}^T\frac{EPS_t-k\,BPS_{t-1}}{(1+k)^t}
+-\frac{BPS_T}{(1+k)^T}.
+$$
+
+Gordon 모형에서는 $BPS_T=BPS_0(1+g)^T$이고 $k>g$여서 마지막 항이 0으로 수렴한다. 따라서 주가는 오늘의 장부가치와 미래 잔여이익의 현재가치를 더한 값이다. 잔여이익의 첫 값이 $(ROE-k)BPS_0$이고 매년 $g$로 자라므로, $P_0-BPS_0=(ROE-k)BPS_0/(k-g)$가 되어 [P/B 식](#s35)과 일치한다.
+
+$P_0-BPS_0$는 장부의 자본을 기준으로 얼마나 더 가치가 있는지 보여 준다. $PVGO$의 기준은 앞으로 재투자하지 않고 기존 사업만 운영했을 때의 가치 $AIP$다. 새 투자가 없어도 기존 사업이 요구수익률보다 많이 벌면 주가는 장부가치를 웃돌 수 있다.
