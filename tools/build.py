@@ -63,6 +63,19 @@ def render_markdown(source: str) -> str:
         elif block.startswith("- "):
             items = [f"<li>{inline(line[2:])}</li>" for line in block.splitlines() if line.startswith("- ")]
             output.append("<ul>" + "".join(items) + "</ul>")
+        elif block.startswith("| "):
+            rows = [[cell.strip() for cell in line.strip("|").split("|")] for line in block.splitlines()]
+            headers, divider, *body = rows
+            if (not body or any(len(row) != len(headers) for row in rows)
+                    or not all(re.fullmatch(r"-{3,}", cell) for cell in divider)):
+                raise ValueError(f"Invalid Markdown table: {block}")
+            head = "".join(f'<th scope="col">{inline(cell)}</th>' for cell in headers)
+            body_rows = [
+                f'<tr><th scope="row">{inline(label)}</th>'
+                + "".join(f"<td>{inline(cell)}</td>" for cell in cells) + "</tr>"
+                for label, *cells in body
+            ]
+            output.append(f"<table><thead><tr>{head}</tr></thead><tbody>{''.join(body_rows)}</tbody></table>")
         else:
             output.append(f"<p>{inline(' '.join(block.splitlines()))}</p>")
     return "\n".join(output)

@@ -72,14 +72,19 @@ assert all(episode_outline(episode) in video_page for episode in episodes)
 segments = [chapter for episode in episodes for chapter in episode["chapters"]]
 assert video_page.count('class="replay-transcript"') == len(segments)
 assert video_page.count('class="replay-board"') == len(segments)
+assert video_page.count('class="replay-problem"') == len(episodes)
 assert 'href="solution-videos.html" target="_blank" rel="noopener"' in exam
-for episode in episodes:
+for episode, part_count in zip(episodes, (4, 3, 3, 5, 5), strict=True):
     number = episode["number"]
+    problem_id = f"v{number}-problem"
+    assert re.findall(r"<strong>\(([a-e])\)</strong>", episode["problem"]) == list("abcde"[:part_count])
+    assert video_page.index(f'id="{problem_id}"') < video_page.index(f'id="v{number}-t0000"')
+    assert video_page.count(f'href="#{problem_id}"') == 2
     assert f'href="solution-videos.html#v{number}" target="_blank" rel="noopener"' in exam
     assert f'id="q-f{number}"' in exam
-assert not re.search(r"<(?:video|audio|source)\b|type=[\"']file|\b(?:href|src)=[\"'][^\"']+\.(?:mp4|mp3|webm)", video_page, re.I)
+assert not re.search(r"<(?:video|audio|source)\b|type=[\"']file|\b(?:href|src)=[\"'][^\"']+\.(?:pdf|mp4|mp3|webm)", video_page, re.I)
 assert "MATHPLACEHOLDER" not in video_page and "\ufffd" not in video_page
-print(f"{len(episodes)} transcribed replays and {len(segments)} board sections verified")
+print(f"{len(episodes)} example problems and their {len(segments)} replay sections verified")
 
 assert not list(root.rglob("*_original.txt"))
 assert not list(path for path in root.rglob("*.pdf") if "_build" not in path.parts and "_site" not in path.parts)

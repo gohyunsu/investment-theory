@@ -37,10 +37,13 @@ def load_video_guides(path: Path, transcript_path: Path, slides: list[dict], que
         end = headings[i+1].start() if i+1 < len(headings) else len(source)
         body = source[heading.end():end]
         segments = list(SEGMENT_RE.finditer(body))
-        if not segments or len(segments) != len(re.findall(r"^### ", body, re.M)):
+        if not segments or len(segments) + 1 != len(re.findall(r"^### ", body, re.M)):
             raise ValueError(f"Missing or invalid timestamps in video {number}")
         times = [seconds(segment[1]) for segment in segments]
-        intro = body[:segments[0].start()].strip()
+        intro, problem_heading, problem = body[:segments[0].start()].partition("\n### 문제\n")
+        intro, problem = intro.strip(), problem.strip()
+        if not problem_heading or not problem:
+            raise ValueError(f"Missing problem in video {number}")
         if not intro or times[0] != 0 or times != sorted(set(times)) or times[-1] >= duration_seconds:
             raise ValueError(f"Video {number} must have an introduction and ordered timestamps inside its duration")
         transcript = speech[number]
@@ -75,7 +78,7 @@ def load_video_guides(path: Path, transcript_path: Path, slides: list[dict], que
 
         episodes.append({
             "number": number, "duration": duration, "title": title, "intro": render(intro),
-            "chapters": chapters, "links": links,
+            "problem": render(problem), "chapters": chapters, "links": links,
         })
     return episodes
 
@@ -85,11 +88,12 @@ def transcript_cue(at: int, text: str) -> str:
     return f'<li><time datetime="PT{at}S">{label}</time><p>{e(text)}</p></li>'
 
 
-def segment_section(chapter: dict) -> str:
+def segment_section(chapter: dict, problem_id: str | None = None) -> str:
     segment_id = chapter["id"]
     transcript = "".join(transcript_cue(at, text) for at, text in chapter["speech"])
+    problem_link = f'<a class="replay-problem-link" href="#{problem_id}">문제 보기 ↑</a>' if problem_id else ""
     return f'''<li class="replay-segment" id="{segment_id}">
-  <header class="replay-segment-head"><a href="#{segment_id}" class="replay-time">{chapter["stamp"]}</a><h3>{e(chapter["title"])}</h3></header>
+  <header class="replay-segment-head"><a href="#{segment_id}" class="replay-time">{chapter["stamp"]}</a><h3>{e(chapter["title"])}</h3>{problem_link}</header>
   <div class="replay-pair">
     <section class="replay-board" aria-labelledby="{segment_id}-board"><h4 id="{segment_id}-board">판서와 해설</h4><div class="explanation">{chapter["board"]}</div></section>
     <section class="replay-transcript" aria-labelledby="{segment_id}-speech"><h4 id="{segment_id}-speech">발화 전사</h4><ol tabindex="0" aria-labelledby="{segment_id}-speech">{transcript}</ol></section>
@@ -103,15 +107,21 @@ def episode_outline(episode: dict) -> str:
         f'<li><a href="#{chapter["id"]}"><span>{chapter["stamp"]}</span>{e(chapter["title"])}</a></li>'
         for chapter in episode["chapters"]
     )
-    return f'<nav class="replay-outline" data-replay-outline="v{number}" aria-label="{int(number)}편 구간 목록"><ol>{links}</ol></nav>'
+    return (f'<nav class="replay-outline" data-replay-outline="v{number}" aria-label="{int(number)}번 문제와 풀이 구간">'
+            f'<ol><li><a href="#v{number}-problem">문제 보기</a></li>{links}</ol></nav>')
 
 
 def episode_section(episode: dict) -> str:
     number = episode["number"]
     links = "".join(f'<li><a href="{url}">{e(title)}</a></li>' for url, title in episode["links"])
-    segments = "".join(segment_section(chapter) for chapter in episode["chapters"])
+    problem_id = f"v{number}-problem"
+    segments = "".join(segment_section(chapter, problem_id if i == 0 else None)
+                       for i, chapter in enumerate(episode["chapters"]))
     return f'''<section class="replay-guide" id="v{number}" data-replay-guide aria-labelledby="video-title-{number}">
   <header><h2 id="video-title-{number}">{e(episode["title"])}</h2><div class="explanation">{episode["intro"]}</div></header>
+  <section class="replay-problem" id="{problem_id}" aria-labelledby="{problem_id}-title">
+    <h3 id="{problem_id}-title">문제 {int(number)}</h3><div class="explanation">{episode["problem"]}</div>
+  </section>
   <ol class="replay-segments">{segments}</ol>
   <nav class="replay-reading" aria-label="연결되는 강의와 연습문제">
     <h3>관련 강의</h3><ul>{links}</ul>
@@ -129,7 +139,7 @@ def build_video_page(path: Path, episodes: list[dict]) -> None:
   <header class="replay-intro">
     <a class="replay-back" href="exam.html">← 기말고사 대비</a>
     <h1>기출 풀이 다시보기</h1>
-    <p>시간대별 발화와 판서를 함께 읽고, 같은 풀이에 쓰인 강의 개념을 확인할 수 있습니다.</p>
+    <p>문제의 조건과 소문항을 먼저 읽고, 시간대별 판서와 발화로 풀이를 따라가세요.</p>
   </header>
   <div class="replay-layout">
     <aside class="replay-sidebar" aria-label="풀이 탐색">
@@ -141,4 +151,4 @@ def build_video_page(path: Path, episodes: list[dict]) -> None:
   {footer('')}
 </main>
 <script src="solution-replay.js"></script>'''
-    path.write_text(layout("", "기출 풀이 다시보기", "기출 풀이의 시간대별 전사, 판서 수식과 강의 해설.", content), encoding="utf-8")
+    path.write_text(layout("", "기출 풀이 다시보기", "기말고사 예시 문제 5개와 시간대별 판서, 전사, 해설.", content), encoding="utf-8")
