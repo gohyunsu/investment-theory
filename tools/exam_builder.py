@@ -62,7 +62,7 @@ def question_card(question: dict) -> str:
     refs = ''.join(f'<li><a href="{e(url)}">{e(label)}</a></li>' for url, label in question['refs'])
     mock = 'true' if key in MOCK_IDS else 'false'
     video_link = (
-        f'<a class="exam-video-link" href="solution-videos.html#v{key[1:]}" target="_blank" rel="noopener" aria-label="{key} 풀이 다시보기 (별도 창)">풀이 다시보기 ↗</a>'
+        f'<a class="exam-video-link" href="solution-videos.html#v{key[1:]}" target="_blank" rel="noopener" aria-label="관련 예시 {int(key[1:])}번 문제와 풀이 (별도 창)">관련 예시 문제와 풀이 ↗</a>'
         if key.startswith("F") else ""
     )
     return f'''<article id="q-{key.lower()}" class="exam-question" data-kind="{question['kind']}" data-chapter="{question['chapter']}" data-mock="{mock}">
