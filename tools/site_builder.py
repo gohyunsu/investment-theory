@@ -69,12 +69,12 @@ def e(value: str) -> str:
     return html.escape(str(value), quote=True)
 
 
-def layout(prefix: str, title: str, description: str, content: str) -> str:
+def layout(prefix: str, title: str, description: str, content: str, *, stylesheet: str = "style.css") -> str:
     exam_current = ' aria-current="page"' if title == '기말고사 대비' else ''
     return f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{e(description)}"><title>{e(title)} · 주식, 채권, 파생금융상품 1: 이론</title>
-<link rel="stylesheet" href="{prefix}style.css"><link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{prefix}{e(stylesheet)}"><link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
 <script>window.MathJax={{tex:{{inlineMath:[['$','$']],displayMath:[['$$','$$']]}},options:{{skipHtmlTags:['script','noscript','style','textarea','pre','code']}}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <script defer src="{prefix}app.js"></script></head>

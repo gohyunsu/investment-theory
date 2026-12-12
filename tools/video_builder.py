@@ -151,4 +151,6 @@ def build_video_page(path: Path, episodes: list[dict]) -> None:
   {footer('')}
 </main>
 <script src="solution-replay.js"></script>'''
-    path.write_text(layout("", "기출 풀이 다시보기", "기말고사 예시 문제 5개와 시간대별 판서, 전사, 해설.", content), encoding="utf-8")
+    page = layout("", "기출 풀이 다시보기", "기말고사 예시 문제 5개와 시간대별 판서, 전사, 해설.",
+                  content, stylesheet="style.css?v=replay-questions")
+    path.write_text(page, encoding="utf-8")
